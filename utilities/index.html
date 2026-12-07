@@ -1,0 +1,165 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex, nofollow">
+<title>Utilities</title>
+<style>
+  :root { --bg:#f7f7f5; --card:#fff; --ink:#1d1d1b; --mute:#6b6b66; --line:#e6e5e0;
+          --accent:#2f5d8a; --ok:#2e7d4f; --warn:#b26b00; --bad:#b3261e; }
+  * { box-sizing:border-box; }
+  body { margin:0; font:15px/1.45 system-ui,-apple-system,Segoe UI,Roboto,sans-serif; background:var(--bg); color:var(--ink); }
+  .wrap { max-width:1100px; margin:0 auto; padding:24px 16px 48px; }
+  h1 { font-size:22px; margin:0; }
+  .mute { color:var(--mute); font-size:13px; }
+  .card { background:var(--card); border:1px solid var(--line); border-radius:10px; padding:16px; }
+  #gate { max-width:340px; margin:15vh auto; text-align:center; }
+  #gate input { width:100%; padding:10px; font-size:15px; border:1px solid var(--line); border-radius:8px; margin:12px 0; }
+  button { background:var(--accent); color:#fff; border:0; border-radius:8px; padding:9px 16px; font-size:14px; cursor:pointer; }
+  button.ghost { background:none; color:var(--accent); border:1px solid var(--line); }
+  #err { color:var(--bad); font-size:13px; min-height:18px; }
+  header { display:flex; justify-content:space-between; align-items:center; margin-bottom:16px; gap:12px; flex-wrap:wrap; }
+  .filters { display:flex; gap:8px; flex-wrap:wrap; margin-bottom:16px; }
+  select { padding:7px 10px; border:1px solid var(--line); border-radius:8px; background:#fff; font-size:14px; }
+  .kpis { display:grid; grid-template-columns:repeat(auto-fit,minmax(180px,1fr)); gap:12px; margin-bottom:16px; }
+  .kpi .v { font-size:24px; font-weight:600; margin-top:4px; font-variant-numeric:tabular-nums; }
+  #chart { margin-bottom:16px; }
+  #chart svg { width:100%; height:auto; display:block; }
+  table { width:100%; border-collapse:collapse; font-size:14px; }
+  th, td { text-align:left; padding:8px 6px; border-bottom:1px solid var(--line); white-space:nowrap; }
+  th { color:var(--mute); font-weight:500; font-size:12px; text-transform:uppercase; letter-spacing:.03em; }
+  td.n, th.n { text-align:right; font-variant-numeric:tabular-nums; }
+  .tbl { overflow-x:auto; }
+  .badge { display:inline-block; padding:2px 8px; border-radius:999px; font-size:12px; font-weight:500; }
+  .Paid { background:#e6f2ea; color:var(--ok); } .Overpaid { background:#e6eef7; color:var(--accent); }
+  .Partial, .Unpaid { background:#fbf0de; color:var(--warn); } .Overdue { background:#f9e3e1; color:var(--bad); }
+  details summary { cursor:pointer; color:var(--accent); font-size:13px; }
+  details div { font-size:12px; color:var(--mute); white-space:normal; }
+</style>
+</head>
+<body>
+<div class="wrap">
+
+  <div id="gate" class="card">
+    <h1>Utilities</h1>
+    <p class="mute">Enter the dashboard password.</p>
+    <form id="f"><input id="pw" type="password" autocomplete="current-password" autofocus>
+    <button type="submit">Unlock</button></form>
+    <div id="err"></div>
+  </div>
+
+  <div id="app" hidden>
+    <header>
+      <div><h1>Utilities</h1><div class="mute" id="upd"></div></div>
+      <button class="ghost" id="lock">Lock</button>
+    </header>
+    <div class="filters">
+      <select id="fVendor"></select><select id="fService"></select><select id="fYear"></select>
+    </div>
+    <div class="kpis">
+      <div class="card kpi"><div class="mute">Total billed</div><div class="v" id="kTotal"></div></div>
+      <div class="card kpi"><div class="mute">Avg per month</div><div class="v" id="kAvg"></div></div>
+      <div class="card kpi"><div class="mute">Latest month</div><div class="v" id="kLast"></div></div>
+      <div class="card kpi"><div class="mute">Open / overdue</div><div class="v" id="kOpen"></div></div>
+    </div>
+    <div class="card" id="chart"></div>
+    <div class="card tbl">
+      <table>
+        <thead><tr><th>Month</th><th>Vendor</th><th>Service</th><th>Acct</th><th>Bill date</th>
+          <th class="n">Amount</th><th>Due</th><th class="n">Paid</th><th>Paid date</th><th>Status</th><th>More</th></tr></thead>
+        <tbody id="rows"></tbody>
+      </table>
+    </div>
+  </div>
+</div>
+
+<script>
+const $ = id => document.getElementById(id);
+const usd = n => n == null ? "" : n.toLocaleString("en-US", {style:"currency", currency:"USD"});
+const esc = s => String(s ?? "").replace(/[&<>"]/g, c => ({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;"}[c]));
+const b64 = s => Uint8Array.from(atob(s), c => c.charCodeAt(0));
+let BILLS = [];
+
+async function decrypt(pw) {
+  const enc = await (await fetch("bills.enc.json", {cache:"no-store"})).json();
+  const base = await crypto.subtle.importKey("raw", new TextEncoder().encode(pw), "PBKDF2", false, ["deriveKey"]);
+  const key = await crypto.subtle.deriveKey(
+    {name:"PBKDF2", hash:"SHA-256", salt:b64(enc.salt), iterations:enc.iter},
+    base, {name:"AES-GCM", length:256}, false, ["decrypt"]);
+  const plain = await crypto.subtle.decrypt({name:"AES-GCM", iv:b64(enc.iv)}, key, b64(enc.ct));
+  return JSON.parse(new TextDecoder().decode(plain));
+}
+
+async function unlock(pw) {
+  try {
+    const data = await decrypt(pw);
+    try { sessionStorage.setItem("ud_pw", pw); } catch (e) {}
+    BILLS = data.bills;
+    $("upd").textContent = "Updated " + (data.updated || "").replace("T", " ");
+    $("gate").hidden = true; $("app").hidden = false;
+    setupFilters(); render();
+  } catch (e) {
+    $("err").textContent = "Wrong password, or the data isn't published yet.";
+  }
+}
+
+function opts(el, label, values) {
+  el.innerHTML = `<option value="">All ${label}</option>` +
+    [...new Set(values)].sort().map(v => `<option>${esc(v)}</option>`).join("");
+}
+function setupFilters() {
+  opts($("fVendor"), "vendors", BILLS.map(b => b.vendor));
+  opts($("fService"), "services", BILLS.map(b => b.service));
+  opts($("fYear"), "years", BILLS.map(b => b.month.slice(0, 4)));
+  const years = [...$("fYear").options].map(o => o.value).filter(Boolean);
+  $("fYear").value = years[years.length - 1] || "";
+  ["fVendor", "fService", "fYear"].forEach(id => $(id).onchange = render);
+}
+
+function render() {
+  const v = $("fVendor").value, s = $("fService").value, y = $("fYear").value;
+  const rows = BILLS.filter(b => (!v || b.vendor === v) && (!s || b.service === s) && (!y || b.month.startsWith(y)));
+
+  const byMonth = {};
+  rows.forEach(b => byMonth[b.month] = (byMonth[b.month] || 0) + (b.amount || 0));
+  const months = Object.keys(byMonth).sort();
+  const total = rows.reduce((a, b) => a + (b.amount || 0), 0);
+  const open = rows.filter(b => ["Unpaid", "Overdue", "Partial"].includes(b.status));
+  $("kTotal").textContent = usd(total);
+  $("kAvg").textContent = usd(months.length ? total / months.length : 0);
+  $("kLast").textContent = months.length ? usd(byMonth[months.at(-1)]) : "–";
+  $("kOpen").textContent = usd(open.reduce((a, b) => a + b.amount - (b.paid_amount || 0), 0));
+
+  drawChart(months, byMonth);
+
+  $("rows").innerHTML = rows.map(b => {
+    const extras = Object.entries(b.extras || {}).filter(([, x]) => x !== null && x !== "")
+      .map(([k, x]) => `${esc(k.replace(/_/g, " "))}: ${esc(x)}`).join("<br>");
+    return `<tr><td>${b.month}</td><td>${esc(b.vendor)}</td><td>${esc(b.service)}</td><td>…${esc(b.account_last4)}</td>
+      <td>${b.bill_date}</td><td class="n">${usd(b.amount)}</td><td>${b.due_date || ""}</td>
+      <td class="n">${usd(b.paid_amount)}</td><td>${b.paid_date || ""}</td>
+      <td><span class="badge ${b.status}">${b.status}</span></td>
+      <td>${extras ? `<details><summary>view</summary><div>${extras}</div></details>` : ""}</td></tr>`;
+  }).join("");
+}
+
+function drawChart(months, byMonth) {
+  if (!months.length) { $("chart").innerHTML = '<div class="mute">No bills for this filter.</div>'; return; }
+  const W = 1000, H = 220, pad = 30, max = Math.max(...months.map(m => byMonth[m])) * 1.1;
+  const bw = (W - pad * 2) / months.length;
+  const bars = months.map((m, i) => {
+    const h = (byMonth[m] / max) * (H - 50), x = pad + i * bw + bw * 0.15, yy = H - 25 - h;
+    return `<rect x="${x}" y="${yy}" width="${bw * 0.7}" height="${h}" rx="3" fill="#2f5d8a"><title>${m}: ${usd(byMonth[m])}</title></rect>
+      <text x="${x + bw * 0.35}" y="${H - 8}" font-size="12" text-anchor="middle" fill="#6b6b66">${m.slice(2)}</text>`;
+  }).join("");
+  $("chart").innerHTML = `<div class="mute" style="margin-bottom:6px">Billed per month</div>
+    <svg viewBox="0 0 ${W} ${H}" role="img" aria-label="Billed per month">${bars}</svg>`;
+}
+
+$("f").onsubmit = e => { e.preventDefault(); $("err").textContent = ""; unlock($("pw").value); };
+$("lock").onclick = () => { try { sessionStorage.removeItem("ud_pw"); } catch (e) {} location.reload(); };
+try { const pw = sessionStorage.getItem("ud_pw"); if (pw) unlock(pw); } catch (e) {}
+</script>
+</body>
+</html>
