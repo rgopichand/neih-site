@@ -340,6 +340,22 @@ Invoke-RestMethod -Uri $uri -Credential $cred `
     el.removeAttribute('textLength'); el.removeAttribute('lengthAdjust');
     try { if(el.getComputedTextLength() > max){ el.setAttribute('textLength', max); el.setAttribute('lengthAdjust', 'spacingAndGlyphs'); } } catch(_){}
   }
+  // Fit "CITY ★ STATE ★ ZIP" on the top ring: shrink the type a little first,
+  // then use the state's short code (e.g. MA) if it still doesn't fit, then squeeze.
+  function ringFit(place){
+    var tp = document.getElementById('ps-loc'), txt = document.getElementById('ps-loc-t'), MAXW = 150;
+    txt.style.fontSize = ''; tp.removeAttribute('textLength'); tp.removeAttribute('lengthAdjust');
+    var len = function(){ try { return tp.getComputedTextLength(); } catch(_){ return 0; } };
+    var size = 10.5;
+    while(len() > MAXW && size > 8.5){ size -= 0.5; txt.style.fontSize = size + 'px'; }
+    var n = window._lastNet;
+    if(len() > MAXW && n && n.regionCode && n.regionCode !== n.region){
+      tp.textContent = [n.city, n.regionCode, n.postal].filter(Boolean).join('  \u2605  ');
+      size = 10.5; txt.style.fontSize = '';
+      while(len() > MAXW && size > 8.5){ size -= 0.5; txt.style.fontSize = size + 'px'; }
+    }
+    fit(tp, MAXW);
+  }
   function setText(id, t){ document.getElementById(id).textContent = t; }
   var stEl = document.getElementById('rfi-stamp'), slot = document.getElementById('rfi-stamp-slot');
   function hideStamp(){ stEl.classList.remove('show'); slot.classList.remove('show'); dlg.classList.remove('sent'); }
@@ -361,8 +377,10 @@ Invoke-RestMethod -Uri $uri -Credential $cred `
         st.classList.add('anon'); setText('ps-loc', 'Digital Postmark'); fit(document.getElementById('ps-loc'), 146); return;
       }
       st.classList.remove('anon');
-      var place = [net.city, net.region].filter(Boolean);
+      window._lastNet = net;
+      var place = [net.city, net.region, net.postal].filter(Boolean);
       setText('ps-loc', place.length ? place.join('  \u2605  ') : 'Digital Postmark');
+      ringFit(place);
       var ipEl = document.getElementById('ps-ip'), ip = String(net.ip);
       ipEl.textContent = ''; ipEl.removeAttribute('textLength'); ipEl.classList.remove('ip6');
       if(ip.indexOf(':') > -1 && ip.length > 15){     // long IPv6: two lines
@@ -374,7 +392,6 @@ Invoke-RestMethod -Uri $uri -Credential $cred `
         ipEl.classList.add('ip6');
       } else ipEl.textContent = ip;
       setText('ps-country', net.country || '');
-      fit(document.getElementById('ps-loc'), 146);
       if(!ipEl.classList.contains('ip6')) fit(ipEl, 64);
       else [].forEach.call(ipEl.childNodes, function(t){ fit(t, 66); });
       fit(document.getElementById('ps-country'), 66);
@@ -417,11 +434,11 @@ Invoke-RestMethod -Uri $uri -Credential $cred `
   function lookupIP(){
     return withTimeout('https://ipapi.co/json/', 4000).then(function(d){
       if(!d || d.error || !d.ip) throw new Error('ipapi');
-      return { ip: d.ip, city: d.city, region: d.region, country: d.country_name, loc: [d.city, d.region, d.country_name].filter(Boolean).join(', '), org: d.org || '' };
+      return { ip: d.ip, city: d.city, region: d.region, regionCode: d.region_code, postal: d.postal, country: d.country_name, loc: [d.city, [d.region, d.postal].filter(Boolean).join(' '), d.country_name].filter(Boolean).join(', '), org: d.org || '' };
     }).catch(function(){
       return withTimeout('https://ipwho.is/', 4000).then(function(d){
         if(!d || d.success === false) throw new Error('ipwho');
-        return { ip: d.ip, city: d.city, region: d.region, country: d.country, loc: [d.city, d.region, d.country].filter(Boolean).join(', '), org: (d.connection && d.connection.isp) || '' };
+        return { ip: d.ip, city: d.city, region: d.region, regionCode: d.region_code, postal: d.postal, country: d.country, loc: [d.city, [d.region, d.postal].filter(Boolean).join(' '), d.country].filter(Boolean).join(', '), org: (d.connection && d.connection.isp) || '' };
       });
     }).catch(function(){ return { ip: 'Unavailable', loc: 'Unavailable', org: '' }; });
   }
