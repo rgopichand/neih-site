@@ -74,7 +74,7 @@
   .rfi .status.err{color:#b42318}
   .rfi .note{position:relative}
   .rfi .postmark{cursor:help;outline:none}
-  .rfi .postmark .tip{position:absolute;left:0;bottom:calc(100% + 6px);max-width:300px;
+  .rfi .postmark .tip{position:absolute;right:0;bottom:calc(100% + 6px);max-width:300px;
     padding:6px 9px;border-radius:6px;background:var(--code);color:#fff;font-size:.7rem;line-height:1.4;text-align:left;
     opacity:0;visibility:hidden;transition:opacity .15s;pointer-events:none;z-index:2}
   .rfi .postmark:hover .tip,.rfi .postmark:focus .tip{opacity:1;visibility:visible}
@@ -98,8 +98,8 @@
   .rfi .roundstamp:not(.anon) .mask{display:none}
   .rfi .roundstamp.show{visibility:visible;animation:stamp-in .45s cubic-bezier(.2,1.4,.4,1) both}
   @keyframes stamp-in{0%{opacity:0;transform:rotate(-24deg) scale(1.7)}100%{opacity:.92;transform:rotate(-12deg) scale(1)}}
-  .rfi .note{transition:opacity .3s} .rfi.sent .note{opacity:0}
-  @media (max-width:640px){ .rfi .status.ok{font-size:.85rem} .rfi .stamp-slot.show{height:auto;display:flex;justify-content:center;padding:10px 0 2px} .rfi .roundstamp{position:relative;top:auto;left:auto;width:104px;height:104px} .rfi.sent .note{display:none} }
+  .rfi .note{transition:opacity .3s;position:absolute;right:5.5%;bottom:7.5%;max-width:46%;margin:0;text-align:right} .rfi.sent .note{opacity:0}
+  @media (max-width:640px){ .rfi .note{position:static;max-width:none;margin:14px 0 0} .rfi .status.ok{font-size:.85rem} .rfi .stamp-slot.show{height:auto;display:flex;justify-content:center;padding:10px 0 2px} .rfi .roundstamp{position:relative;top:auto;left:auto;width:104px;height:104px} .rfi.sent .note{display:none} }
   .rfi .hp{position:absolute;left:-9999px;width:1px;height:1px;overflow:hidden}
 </style>
 </head>
@@ -314,13 +314,13 @@ Invoke-RestMethod -Uri $uri -Credential $cred `
     </div>
     </div>
     <div class="hp" aria-hidden="true"><label for="rfi-hp">Leave this empty</label><input id="rfi-hp" name="_honey" type="text" tabindex="-1" autocomplete="off"></div>
-    <p class="note">To keep spam away and replies personal, this message travels with a <span class="postmark" tabindex="0" aria-describedby="postmark-tip">digital postmark<span class="tip" id="postmark-tip" role="tooltip">Visitor identification using web logs and digital fingerprint details are included with your message.</span></span>.</p>
     <div class="actions">
       <div class="send-wrap">
         <button type="submit" class="btn" id="rfi-submit">Send</button>
         <p class="status" id="rfi-status" role="status" aria-live="polite"></p>
       </div>
     </div>
+    <p class="note">To keep spam away and replies personal, this message travels with a <span class="postmark" tabindex="0" aria-describedby="postmark-tip">digital postmark<span class="tip" id="postmark-tip" role="tooltip">Visitor identification using web logs and digital fingerprint details are included with your message.</span></span>.</p>
   </form>
 </dialog>
 
