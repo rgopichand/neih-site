@@ -69,7 +69,9 @@
   .rfi button[type=submit]{border:0;cursor:pointer;margin-top:0;font:inherit;font-weight:600}
   .rfi button[disabled]{opacity:.6;cursor:wait}
   .rfi .status{font-size:.9rem;margin:0}
-  .rfi .status.ok{color:#1d7a46} .rfi .status.err{color:#b42318}
+  .rfi .status.ok{color:#00a86b;font-family:"Roboto Condensed","Arial Narrow","Helvetica Neue",Arial,sans-serif;font-stretch:condensed;
+    font-weight:700;text-transform:uppercase;letter-spacing:.05em;font-size:1rem}
+  .rfi .status.err{color:#b42318}
   .rfi .note{position:relative}
   .rfi .postmark{cursor:help;outline:none}
   .rfi .postmark .tip{position:absolute;left:0;bottom:calc(100% + 6px);max-width:300px;
@@ -79,9 +81,8 @@
   /* Circular post-office stamp, styled after the round NEIH cancellation on the envelope */
   .rfi .actions{justify-content:space-between;align-items:flex-end}
   .rfi .send-wrap{display:flex;gap:10px;align-items:center}
-  .rfi .note{padding-right:130px}
-  .rfi-col-msg .count{text-align:left}
-  .rfi .roundstamp{position:absolute;right:6.5%;bottom:6.5%;width:112px;height:112px;transform:rotate(-12deg);
+  .rfi .stamp-slot{position:relative;height:0}
+  .rfi .roundstamp{position:absolute;top:10px;left:6px;width:112px;height:112px;transform:rotate(-12deg);visibility:hidden;z-index:1;
     color:#6e7d85;opacity:.92;pointer-events:none;user-select:none;mix-blend-mode:multiply}
   .rfi .roundstamp svg{display:block;width:100%;height:100%;overflow:visible}
   .rfi .roundstamp text{fill:currentColor;font-family:"Roboto Condensed","Arial Narrow","Helvetica Neue",Arial,sans-serif;
@@ -95,7 +96,10 @@
   .rfi .roundstamp .mask path{fill:none;stroke:currentColor;stroke-width:1.7;stroke-linecap:round;stroke-linejoin:round}
   .rfi .roundstamp.anon .known{display:none}
   .rfi .roundstamp:not(.anon) .mask{display:none}
-  @media (max-width:640px){ .rfi .note{padding-right:0} .rfi-col-msg .count{text-align:right} .rfi .roundstamp{position:relative;right:auto;bottom:auto;width:104px;height:104px;margin:-10px 4px 0 0} }
+  .rfi .roundstamp.show{visibility:visible;animation:stamp-in .45s cubic-bezier(.2,1.4,.4,1) both}
+  @keyframes stamp-in{0%{opacity:0;transform:rotate(-24deg) scale(1.7)}100%{opacity:.92;transform:rotate(-12deg) scale(1)}}
+  .rfi .note{transition:opacity .3s} .rfi.sent .note{opacity:0}
+  @media (max-width:640px){ .rfi .status.ok{font-size:.85rem} .rfi .stamp-slot.show{height:auto;display:flex;justify-content:center;padding:10px 0 2px} .rfi .roundstamp{position:relative;top:auto;left:auto;width:104px;height:104px} .rfi.sent .note{display:none} }
   .rfi .hp{position:absolute;left:-9999px;width:1px;height:1px;overflow:hidden}
 </style>
 </head>
@@ -273,6 +277,35 @@ Invoke-RestMethod -Uri $uri -Credential $cred `
     <input id="rfi-phone" name="phone" type="tel" autocomplete="tel" maxlength="30">
     <label for="rfi-email">Email</label>
     <input id="rfi-email" name="email" type="email" autocomplete="email" maxlength="150" required>
+    <div class="stamp-slot" id="rfi-stamp-slot">
+    <div class="roundstamp anon" id="rfi-stamp" role="img" aria-label="Digital postmark">
+      <svg viewBox="0 0 128 128" aria-hidden="true">
+        <defs>
+          <path id="ps-top" d="M 13,64 A 51,51 0 0 1 115,64"/>
+          <path id="ps-bot" d="M 17,64 A 47,47 0 0 0 111,64"/>
+        </defs>
+        <circle cx="64" cy="64" r="61" fill="none" stroke="currentColor" stroke-width="2.6"/>
+        <circle cx="64" cy="64" r="40" fill="none" stroke="currentColor" stroke-width="1.6"/>
+        <text class="ring" id="ps-loc-t"><textPath href="#ps-top" startOffset="50%" text-anchor="middle" id="ps-loc">Digital Postmark</textPath></text>
+        <text class="ring-sm" id="ps-when-t"><textPath href="#ps-bot" startOffset="50%" text-anchor="middle" id="ps-when"></textPath></text>
+        <text class="star" x="7.5" y="68" text-anchor="middle">&#9733;</text>
+        <text class="star" x="120.5" y="68" text-anchor="middle">&#9733;</text>
+        <g class="known">
+          <line x1="36" y1="66" x2="92" y2="66" stroke="currentColor" stroke-width="1"/>
+          <text class="ip" id="ps-ip" x="64" y="61" text-anchor="middle"></text>
+          <text class="country" id="ps-country" x="64" y="77" text-anchor="middle"></text>
+        </g>
+        <g class="mask" transform="translate(64 64) scale(1.02) translate(-64 -65)">
+          <path d="M64,40 C78,40 84,50 83,62 C82,76 74,88 64,90 C54,88 46,76 45,62 C44,50 50,40 64,40 Z"/>
+          <path d="M50,55 Q56,51 61,55 M67,55 Q72,51 78,55"/>
+          <path d="M51,60 Q56,64 60,60 M68,60 Q72,64 77,60"/>
+          <path d="M50,69 Q52,73 57,72 Q61,70 64,72 Q67,70 71,72 Q76,73 78,69"/>
+          <path d="M57,77 Q64,81 71,77"/>
+          <path d="M62,82 L64,87 L66,82"/>
+        </g>
+      </svg>
+    </div>
+    </div>
     </div>
     <div class="rfi-col rfi-col-msg">
     <label for="rfi-message">Message</label>
@@ -286,33 +319,6 @@ Invoke-RestMethod -Uri $uri -Credential $cred `
       <div class="send-wrap">
         <button type="submit" class="btn" id="rfi-submit">Send</button>
         <p class="status" id="rfi-status" role="status" aria-live="polite"></p>
-      </div>
-      <div class="roundstamp anon" id="rfi-stamp" role="img" aria-label="Digital postmark">
-        <svg viewBox="0 0 128 128" aria-hidden="true">
-          <defs>
-            <path id="ps-top" d="M 13,64 A 51,51 0 0 1 115,64"/>
-            <path id="ps-bot" d="M 17,64 A 47,47 0 0 0 111,64"/>
-          </defs>
-          <circle cx="64" cy="64" r="61" fill="none" stroke="currentColor" stroke-width="2.6"/>
-          <circle cx="64" cy="64" r="40" fill="none" stroke="currentColor" stroke-width="1.6"/>
-          <text class="ring" id="ps-loc-t"><textPath href="#ps-top" startOffset="50%" text-anchor="middle" id="ps-loc">Digital Postmark</textPath></text>
-          <text class="ring-sm" id="ps-when-t"><textPath href="#ps-bot" startOffset="50%" text-anchor="middle" id="ps-when"></textPath></text>
-          <text class="star" x="7.5" y="68" text-anchor="middle">&#9733;</text>
-          <text class="star" x="120.5" y="68" text-anchor="middle">&#9733;</text>
-          <g class="known">
-            <line x1="36" y1="66" x2="92" y2="66" stroke="currentColor" stroke-width="1"/>
-            <text class="ip" id="ps-ip" x="64" y="61" text-anchor="middle"></text>
-            <text class="country" id="ps-country" x="64" y="77" text-anchor="middle"></text>
-          </g>
-          <g class="mask" transform="translate(64 64) scale(1.02) translate(-64 -65)">
-            <path d="M64,40 C78,40 84,50 83,62 C82,76 74,88 64,90 C54,88 46,76 45,62 C44,50 50,40 64,40 Z"/>
-            <path d="M50,55 Q56,51 61,55 M67,55 Q72,51 78,55"/>
-            <path d="M51,60 Q56,64 60,60 M68,60 Q72,64 77,60"/>
-            <path d="M50,69 Q52,73 57,72 Q61,70 64,72 Q67,70 71,72 Q76,73 78,69"/>
-            <path d="M57,77 Q64,81 71,77"/>
-            <path d="M62,82 L64,87 L66,82"/>
-          </g>
-        </svg>
       </div>
     </div>
   </form>
@@ -335,15 +341,22 @@ Invoke-RestMethod -Uri $uri -Credential $cred `
     try { if(el.getComputedTextLength() > max){ el.setAttribute('textLength', max); el.setAttribute('lengthAdjust', 'spacingAndGlyphs'); } } catch(_){}
   }
   function setText(id, t){ document.getElementById(id).textContent = t; }
-  function stamp(){
+  var stEl = document.getElementById('rfi-stamp'), slot = document.getElementById('rfi-stamp-slot');
+  function hideStamp(){ stEl.classList.remove('show'); slot.classList.remove('show'); dlg.classList.remove('sent'); }
+  function showStamp(net){
+    stamp(net);
+    stEl.classList.remove('show'); void stEl.offsetWidth;   // restart the stamp animation
+    slot.classList.add('show'); stEl.classList.add('show'); dlg.classList.add('sent');
+  }
+  function stamp(net){
     var now = new Date();
     var d = now.toLocaleDateString('en-US', { day: '2-digit', month: 'short', year: 'numeric' }).replace(',', '');
     var t = new Intl.DateTimeFormat('en-US', { hour: 'numeric', minute: '2-digit', hour12: true, timeZoneName: 'short' })
       .formatToParts(now).map(function(p){ return p.value; }).join('');
     setText('ps-when', d + '  \u00b7  ' + t);
     fit(document.getElementById('ps-when'), 128);
-    var st = document.getElementById('rfi-stamp');
-    getNet().then(function(net){
+    var st = stEl;
+    (function(){
       if(!net || net.ip === 'Unavailable'){         // lookup failed: anonymous postmark
         st.classList.add('anon'); setText('ps-loc', 'Digital Postmark'); fit(document.getElementById('ps-loc'), 146); return;
       }
@@ -365,14 +378,15 @@ Invoke-RestMethod -Uri $uri -Credential $cred `
       if(!ipEl.classList.contains('ip6')) fit(ipEl, 64);
       else [].forEach.call(ipEl.childNodes, function(t){ fit(t, 66); });
       fit(document.getElementById('ps-country'), 66);
-    });
+    })();
   }
-  function open(e){ if(e) e.preventDefault(); setStatus(''); stamp(); dlg.showModal(); document.getElementById('rfi-name').focus(); }
+  function open(e){ if(e) e.preventDefault(); setStatus(''); hideStamp(); dlg.showModal(); document.getElementById('rfi-name').focus(); }
   document.getElementById('rfi-open').addEventListener('click', open);
   document.getElementById('rfi-close').addEventListener('click', function(){ dlg.close(); });
   dlg.addEventListener('click', function(e){ if(e.target === dlg) dlg.close(); });
   if(location.hash === '#request-info') open();
 
+  form.addEventListener('input', function(){ if(stEl.classList.contains('show')){ hideStamp(); setStatus(''); } });
   msg.addEventListener('input', function(){
     if(msg.value.length > MAX) msg.value = msg.value.slice(0, MAX);
     count.textContent = msg.value.length + ' / ' + MAX;
@@ -416,9 +430,11 @@ Invoke-RestMethod -Uri $uri -Credential $cred `
     e.preventDefault();
     if(document.getElementById('rfi-hp').value) return;               // bot trap
     if(!form.checkValidity()){ form.reportValidity(); return; }
-    submit.disabled = true; setStatus('Sending…');
+    submit.disabled = true; setStatus('Sending…'); hideStamp();
+    var sentNet = null;
 
     getNet().then(function(net){
+      sentNet = net;
       var br = browserInfo();
       var payload = {
         _subject: 'Request Information: ' + val('rfi-name'),
@@ -449,7 +465,8 @@ Invoke-RestMethod -Uri $uri -Credential $cred `
       });
     }).then(function(){
       form.reset(); count.textContent = '0 / ' + MAX;
-      setStatus('Thank you. Your request has been sent.', 'ok');
+      setStatus('Thank you, your message has been sent.', 'ok');
+      showStamp(sentNet);
     }).catch(function(){
       setStatus('Sorry, it could not be sent. Please email info@neih.technology.', 'err');
     }).then(function(){ submit.disabled = false; });
