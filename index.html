@@ -256,7 +256,7 @@ Invoke-RestMethod -Uri $uri -Credential $cred `
     <h2>Contact</h2>
     <p>Open to conversations about CMDB, automation, integrations and new opportunities.</p>
     <ul>
-      <li>Email: <a href="mailto:info@neih.technology">info@neih.technology</a></li>
+      <li>Email: use the <a href="#request-info" class="rfi-link">Request Information form</a></li>
       <li>LinkedIn: <a href="https://www.linkedin.com/in/neih">linkedin.com/in/neih</a></li>
       <li>Based in the Greater Boston Area</li>
     </ul>
@@ -324,7 +324,9 @@ Invoke-RestMethod -Uri $uri -Credential $cred `
 
 <script>
 (function(){
-  var ENDPOINT = 'https://formsubmit.co/ajax/info@neih.technology';
+  // Delivery address is assembled at runtime so it never appears as plain text in the page.
+  // Swap for FormSubmit's private alias when available: 'https://formsubmit.co/ajax/<alias>'.
+  var ENDPOINT = 'https://formsubmit.co/ajax/' + atob('aW5mb0BuZWloLnRlY2hub2xvZ3k=');
   var MAX = 1000;
   var dlg = document.getElementById('rfi'), form = document.getElementById('rfi-form');
   var msg = document.getElementById('rfi-message'), count = document.getElementById('rfi-count');
@@ -413,6 +415,7 @@ Invoke-RestMethod -Uri $uri -Credential $cred `
   }
   function open(e){ if(e) e.preventDefault(); setStatus(''); hideStamp(); dlg.showModal(); document.getElementById('rfi-name').focus(); }
   document.getElementById('rfi-open').addEventListener('click', open);
+  [].forEach.call(document.querySelectorAll('.rfi-link'), function(a){ a.addEventListener('click', open); });
   document.getElementById('rfi-close').addEventListener('click', function(){ dlg.close(); });
   dlg.addEventListener('click', function(e){ if(e.target === dlg) dlg.close(); });
   if(location.hash === '#request-info') open();
@@ -499,7 +502,7 @@ Invoke-RestMethod -Uri $uri -Credential $cred `
       setStatus('Thank you, your message has been sent.', 'ok');
       showStamp(sentNet);
     }).catch(function(){
-      setStatus('Sorry, it could not be sent. Please email info@neih.technology.', 'err');
+      setStatus('Sorry, it could not be sent. Please try again shortly, or reach out on LinkedIn.', 'err');
     }).then(function(){ submit.disabled = false; });
   });
 })();
