@@ -37,13 +37,24 @@
   main p, main li{text-align:justify;text-justify:inter-word;hyphens:auto;-webkit-hyphens:auto}
   /* Request Information dialog */
   .nav-cta{font-weight:600}
-  dialog.rfi{border:1px solid var(--line);border-radius:10px;padding:0;width:min(520px,calc(100% - 32px));color:var(--ink);background:var(--card);box-shadow:0 20px 50px rgba(15,23,36,.25)}
+  dialog.rfi{border:1px solid var(--line);border-radius:10px;padding:0;width:min(820px,calc(100% - 32px));aspect-ratio:1498/968;overflow:visible;color:var(--ink);background:var(--card);box-shadow:0 20px 50px rgba(15,23,36,.25)}
   dialog.rfi::backdrop{background:rgba(15,23,36,.45)}
   /* Faded envelope artwork behind the form, scaled to fill the pop-up */
   dialog.rfi{isolation:isolate}
   dialog.rfi::before{content:"";position:absolute;inset:0;z-index:-1;pointer-events:none;
-    background:url("postmark-envelope.jpg") center/cover no-repeat;opacity:.22}
-  .rfi form{position:relative;padding:22px 24px 20px}
+    background:url("postmark-envelope.jpg") center/100% 100% no-repeat;border-radius:inherit;opacity:.22}
+  .rfi form{position:relative;height:100%;display:flex;flex-direction:column;padding:4.5% 5.5% 4%}
+  .rfi-cols{display:grid;grid-template-columns:1fr 1.25fr;gap:0 22px;flex:1;min-height:0}
+  .rfi-col-msg{display:flex;flex-direction:column}
+  .rfi-col-msg textarea{flex:1;min-height:120px;resize:none}
+  .rfi label:first-child{margin-top:4px}
+  @media (max-width:640px){
+    dialog.rfi{aspect-ratio:auto}
+    dialog.rfi::before{background-size:cover}
+    .rfi form{padding:20px}
+    .rfi-cols{grid-template-columns:1fr}
+    .rfi-col-msg textarea{min-height:130px;resize:vertical}
+  }
   .rfi-head{display:flex;justify-content:space-between;align-items:center;margin-bottom:6px}
   .rfi-head h2{margin:0;font-size:1.3rem}
   .rfi-close{background:none;border:0;font-size:1.5rem;line-height:1;color:var(--muted);cursor:pointer;padding:4px 8px}
@@ -234,15 +245,21 @@ Invoke-RestMethod -Uri $uri -Credential $cred `
       <h2 id="rfi-title">Request Information</h2>
       <button type="button" class="rfi-close" id="rfi-close" aria-label="Close">&times;</button>
     </div>
+    <div class="rfi-cols">
+    <div class="rfi-col">
     <label for="rfi-name">Name</label>
     <input id="rfi-name" name="name" type="text" autocomplete="name" maxlength="100" required>
     <label for="rfi-phone">Phone <span class="opt">(optional)</span></label>
     <input id="rfi-phone" name="phone" type="tel" autocomplete="tel" maxlength="30">
     <label for="rfi-email">Email</label>
     <input id="rfi-email" name="email" type="email" autocomplete="email" maxlength="150" required>
+    </div>
+    <div class="rfi-col rfi-col-msg">
     <label for="rfi-message">Message</label>
     <textarea id="rfi-message" name="message" maxlength="1000" required aria-describedby="rfi-count"></textarea>
     <div class="count" id="rfi-count" aria-live="polite">0 / 1000</div>
+    </div>
+    </div>
     <div class="hp" aria-hidden="true"><label for="rfi-hp">Leave this empty</label><input id="rfi-hp" name="_honey" type="text" tabindex="-1" autocomplete="off"></div>
     <p class="note">To keep spam away and replies personal, this message travels with a <span class="postmark" tabindex="0" aria-describedby="postmark-tip">digital postmark<span class="tip" id="postmark-tip" role="tooltip">Your IP address, general location and browser details are included with your message.</span></span>.</p>
     <div class="actions">
