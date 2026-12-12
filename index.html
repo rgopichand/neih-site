@@ -324,9 +324,8 @@ Invoke-RestMethod -Uri $uri -Credential $cred `
 
 <script>
 (function(){
-  // Delivery address is assembled at runtime so it never appears as plain text in the page.
-  // Swap for FormSubmit's private alias when available: 'https://formsubmit.co/ajax/<alias>'.
-  var ENDPOINT = 'https://formsubmit.co/ajax/' + atob('aW5mb0BuZWloLnRlY2hub2xvZ3k=');
+  // FormSubmit private alias (stands in for the delivery address, which stays out of the page)
+  var ENDPOINT = 'https://formsubmit.co/ajax/312c6093d7549c366b610566529cfae9';
   var MAX = 1000;
   var dlg = document.getElementById('rfi'), form = document.getElementById('rfi-form');
   var msg = document.getElementById('rfi-message'), count = document.getElementById('rfi-count');
