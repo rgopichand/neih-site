@@ -59,6 +59,12 @@
   .rfi button[disabled]{opacity:.6;cursor:wait}
   .rfi .status{font-size:.9rem;margin:0}
   .rfi .status.ok{color:#1d7a46} .rfi .status.err{color:#b42318}
+  .rfi .note{position:relative}
+  .rfi .postmark{border-bottom:1px dotted var(--muted);cursor:help;outline:none}
+  .rfi .postmark .tip{position:absolute;left:0;bottom:calc(100% + 6px);max-width:300px;
+    padding:6px 9px;border-radius:6px;background:var(--code);color:#fff;font-size:.7rem;line-height:1.4;text-align:left;
+    opacity:0;visibility:hidden;transition:opacity .15s;pointer-events:none;z-index:2}
+  .rfi .postmark:hover .tip,.rfi .postmark:focus .tip{opacity:1;visibility:visible}
   .rfi .hp{position:absolute;left:-9999px;width:1px;height:1px;overflow:hidden}
 </style>
 </head>
@@ -238,7 +244,7 @@ Invoke-RestMethod -Uri $uri -Credential $cred `
     <textarea id="rfi-message" name="message" maxlength="1000" required aria-describedby="rfi-count"></textarea>
     <div class="count" id="rfi-count" aria-live="polite">0 / 1000</div>
     <div class="hp" aria-hidden="true"><label for="rfi-hp">Leave this empty</label><input id="rfi-hp" name="_honey" type="text" tabindex="-1" autocomplete="off"></div>
-    <p class="note">To keep spam away and replies personal, this message travels with a digital postmark.</p>
+    <p class="note">To keep spam away and replies personal, this message travels with a <span class="postmark" tabindex="0" aria-describedby="postmark-tip">digital postmark<span class="tip" id="postmark-tip" role="tooltip">Your IP address, general location and browser details are included with your message.</span></span>.</p>
     <div class="actions">
       <button type="submit" class="btn" id="rfi-submit">Send</button>
       <p class="status" id="rfi-status" role="status" aria-live="polite"></p>
