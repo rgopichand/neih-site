@@ -1,92 +1,195 @@
-<!doctype html>
+<!DOCTYPE html>
 <html lang="en">
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title> New England Innovation Hub </title>
-<meta name="description" content="IT infrastructure, ITSM and automation — ServiceNow, CMDB, ITOM, integrations.">
+<title>New England Innovation Hub | Vijetha Ramini</title>
+<meta name="description" content="IT infrastructure and automation leader with 25 years in ITSM, CMDB, ITOM and enterprise integrations.">
 <style>
-:root{--bg:#0d1117;--card:#161b22;--line:#30363d;--text:#e6edf3;--muted:#8b949e;--accent:#3fb6a8}
-@media (prefers-color-scheme:light){:root{--bg:#f6f8fa;--card:#fff;--line:#d0d7de;--text:#1f2328;--muted:#57606a;--accent:#0f766e}}
-*{box-sizing:border-box}
-body{margin:0;background:var(--bg);color:var(--text);font:16px/1.6 system-ui,-apple-system,Segoe UI,Roboto,sans-serif}
-a{color:var(--accent);text-decoration:none}
-.wrap{max-width:960px;margin:0 auto;padding:0 20px}
-header{border-bottom:1px solid var(--line);position:sticky;top:0;background:var(--bg);z-index:1}
-nav{display:flex;align-items:center;justify-content:space-between;height:60px;gap:12px}
-nav .logo{font-weight:700;color:var(--text)}
-nav .links{display:flex;gap:18px;flex-wrap:wrap;font-size:15px}
-.btn{display:inline-block;padding:8px 16px;border:1px solid var(--accent);border-radius:6px;font-weight:600}
-.btn.solid{background:var(--accent);color:#fff}
-.hero{padding:72px 0 48px}
-.hero h1{font-size:clamp(28px,5vw,44px);margin:0 0 8px}
-.hero p{color:var(--muted);font-size:18px;max-width:640px}
-section{padding:40px 0;border-top:1px solid var(--line)}
-h2{font-size:22px;margin:0 0 20px}
-.grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(260px,1fr));gap:16px}
-.card{background:var(--card);border:1px solid var(--line);border-radius:10px;padding:18px}
-.card h3{margin:0 0 6px;font-size:17px}
-.card p{margin:0;color:var(--muted);font-size:15px}
-.tag{display:inline-block;font-size:12px;color:var(--accent);margin-bottom:6px}
-.chips{display:flex;flex-wrap:wrap;gap:8px}
-.chips span{background:var(--card);border:1px solid var(--line);border-radius:20px;padding:4px 12px;font-size:14px}
-footer{padding:30px 0;color:var(--muted);font-size:14px;border-top:1px solid var(--line)}
+  :root{--bg:#f7f7f5;--card:#fff;--ink:#1d2433;--muted:#5b6475;--accent:#1f5f8b;--line:#e3e5e8;--code:#0f1724}
+  *{box-sizing:border-box}
+  body{margin:0;font-family:system-ui,-apple-system,"Segoe UI",Roboto,sans-serif;color:var(--ink);background:var(--bg);line-height:1.6}
+  a{color:var(--accent);text-decoration:none} a:hover{text-decoration:underline}
+  header{position:sticky;top:0;background:rgba(247,247,245,.95);border-bottom:1px solid var(--line);z-index:10}
+  nav{max-width:960px;margin:auto;display:flex;justify-content:space-between;align-items:center;padding:14px 20px;flex-wrap:wrap;gap:8px}
+  nav .brand{font-weight:700;color:var(--ink)}
+  nav ul{list-style:none;display:flex;gap:18px;margin:0;padding:0;flex-wrap:wrap}
+  main{max-width:960px;margin:auto;padding:0 20px}
+  section{padding:56px 0;border-bottom:1px solid var(--line)}
+  h1{font-size:clamp(1.8rem,4vw,2.6rem);line-height:1.2;margin:0 0 12px}
+  h2{font-size:1.5rem;margin:0 0 18px}
+  h3{font-size:1.05rem;margin:0 0 8px}
+  .lead{font-size:1.15rem;color:var(--muted);max-width:680px}
+  .btn{display:inline-block;margin-top:18px;padding:10px 18px;border-radius:6px;background:var(--accent);color:#fff;font-weight:600}
+  .btn:hover{text-decoration:none;opacity:.9}
+  .stats{display:flex;gap:28px;flex-wrap:wrap;margin-top:28px}
+  .stats div{min-width:120px} .stats b{display:block;font-size:1.6rem;color:var(--accent)}
+  .stats span{color:var(--muted);font-size:.9rem}
+  .grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(260px,1fr));gap:18px}
+  .card{background:var(--card);border:1px solid var(--line);border-radius:8px;padding:20px}
+  .card ul{margin:0;padding-left:18px} .card li{margin:4px 0}
+  .tags{display:flex;flex-wrap:wrap;gap:8px;margin-top:10px}
+  .tags span{background:#eaf1f6;color:var(--accent);padding:3px 10px;border-radius:999px;font-size:.85rem}
+  pre{background:var(--code);color:#e6edf3;padding:14px;border-radius:6px;overflow-x:auto;font-size:.82rem;margin:12px 0 0}
+  .muted{color:var(--muted)}
+  footer{max-width:960px;margin:auto;padding:28px 20px;color:var(--muted);font-size:.9rem}
 </style>
 </head>
 <body>
-<header><div class="wrap"><nav>
-  <a class="logo" href="#">neih.technology</a>
-  <div class="links">
-    <a href="#about">About</a><a href="#expertise">Expertise</a><a href="#ideas">Ideas</a><a href="#contact">Contact</a>
-    <a class="btn" href="https://mail.neih.technology" target="_blank" rel="noopener">Webmail</a>
-  </div>
-</nav></div></header>
+<header>
+  <nav>
+    <a class="brand" href="#">New England Innovation Hub</a>
+    <ul>
+      <li><a href="#about">About</a></li>
+      <li><a href="#expertise">Expertise</a></li>
+      <li><a href="#ideas">Ideas</a></li>
+      <li><a href="#contact">Contact</a></li>
+      <li><a href="https://mail.neih.technology">Webmail</a></li>
+    </ul>
+  </nav>
+</header>
 
-<main class="wrap">
-  <div class="hero">
-    <h1> New England Innovation Hub</h1>
-    <p>IT infrastructure and automation leader with ~25 years across ITSM, CMDB, ITOM and enterprise integrations, connecting tools so operations teams see the full picture.</p>
-    <a class="btn solid" href="#contact">Get in touch</a>
-  </div>
+<main>
+  <section>
+    <h1>Making IT operations visible, connected and automated.</h1>
+    <p class="lead">I'm Vijetha Ramini, an IT infrastructure and automation leader with 25 years across ITSM, CMDB, ITOM and enterprise integrations. I build the plumbing that keeps asset data accurate and teams out of spreadsheets.</p>
+    <a class="btn" href="#contact">Get in touch</a>
+    <div class="stats">
+      <div><b>25</b><span>years in IT</span></div>
+      <div><b>15+</b><span>IT domains covered</span></div>
+      <div><b>ServiceNow</b><span>CMDB · ITOM · ITSM</span></div>
+    </div>
+  </section>
 
   <section id="about">
     <h2>About</h2>
-    <p>I work at the intersection of IT operations and automation, from Linux, Windows and network administration to monitoring, asset management, security operations, IAM and DevOps. Today I focus on ServiceNow, discovery and integrations that keep the CMDB accurate and useful.</p>
+    <p>My career started hands-on with servers and networks and grew into connecting every part of IT operations. Today I focus on ServiceNow, discovery and integrations.</p>
+    <div class="grid">
+      <div class="card">
+        <h3>What I do</h3>
+        <ul>
+          <li>Keep the CMDB accurate with discovery and integrations</li>
+          <li>Automate asset intake, from purchase order to CI record</li>
+          <li>Connect vulnerability data to the assets that carry it</li>
+          <li>Turn manual ops tasks into repeatable scripts</li>
+        </ul>
+      </div>
+      <div class="card">
+        <h3>How I work</h3>
+        <ul>
+          <li>Start from the data model, then the tooling</li>
+          <li>Automate the boring parts first</li>
+          <li>Build for the people who run it after go-live</li>
+          <li>Measure: if it isn't visible, it isn't done</li>
+        </ul>
+      </div>
+      <div class="card">
+        <h3>Where I've worked across IT</h3>
+        <ul>
+          <li>Linux, Windows and network administration</li>
+          <li>Monitoring: servers, network, apps, databases, firewalls, cloud</li>
+          <li>Security operations, IAM and MDM</li>
+          <li>DevOps, HRSD, CSM/FSM, capex/opex cost management</li>
+        </ul>
+      </div>
+    </div>
   </section>
 
   <section id="expertise">
     <h2>Expertise</h2>
-    <div class="chips">
-      <span>ServiceNow ITSM / ITOM / CMDB</span><span>PowerShell automation</span><span>Device42</span><span>NetBox</span>
-      <span>AWS discovery</span><span>Nutanix</span><span>IBM AIX / VIOS</span><span>IT asset management</span>
-      <span>Vulnerability management</span><span>IAM &amp; MDM</span><span>HRSD / CSM / FSM</span><span>Capex / opex cost management</span>
+    <div class="grid">
+      <div class="card">
+        <h3>ServiceNow</h3>
+        <ul>
+          <li>CMDB design, health and reconciliation</li>
+          <li>ITOM Discovery and Service Mapping</li>
+          <li>ITSM processes: incident, change, problem</li>
+          <li>Vulnerability Response, HRSD, CSM/FSM</li>
+        </ul>
+      </div>
+      <div class="card">
+        <h3>Automation &amp; integration</h3>
+        <ul>
+          <li>PowerShell for APIs, reporting and bulk updates</li>
+          <li>REST integrations between ITSM, asset and vendor tools</li>
+          <li>Scheduled jobs that sync data without manual work</li>
+        </ul>
+      </div>
+      <div class="card">
+        <h3>Infrastructure &amp; discovery</h3>
+        <ul>
+          <li>Device42 and NetBox for asset and network data</li>
+          <li>AWS cloud discovery</li>
+          <li>Nutanix discovery into the CMDB</li>
+          <li>IBM AIX / VIOS administration</li>
+        </ul>
+      </div>
+      <div class="card">
+        <h3>Governance &amp; cost</h3>
+        <ul>
+          <li>IT asset management, hardware and software</li>
+          <li>IAM and MDM</li>
+          <li>Capex/opex tracking and cost visibility</li>
+        </ul>
+      </div>
+    </div>
+    <div class="tags">
+      <span>ServiceNow</span><span>CMDB</span><span>ITOM</span><span>ITSM</span><span>PowerShell</span><span>Device42</span><span>NetBox</span><span>AWS</span><span>Nutanix</span><span>AIX/VIOS</span><span>REST APIs</span><span>Vulnerability Mgmt</span>
     </div>
   </section>
 
   <section id="ideas">
     <h2>Ideas &amp; Notes</h2>
-    <div class="grid" id="ideaGrid"></div>
+    <p class="muted">Things I'm building or thinking about. Updated as they evolve.</p>
+    <div class="grid">
+      <div class="card">
+        <h3>Change as the connecting thread</h3>
+        <ul>
+          <li>Most change processes stop at approval</li>
+          <li>Link each change to the CIs, incidents and services it touches</li>
+          <li>Result: see the upstream cause and downstream impact in one view</li>
+        </ul>
+      </div>
+      <div class="card">
+        <h3>From purchase order to CMDB</h3>
+        <ul>
+          <li>Pull vendor order data automatically</li>
+          <li>Create or update asset records with serials and warranty</li>
+          <li>No re-keying, fewer orphan assets</li>
+        </ul>
+      </div>
+      <div class="card">
+        <h3>Vulnerabilities with context</h3>
+        <ul>
+          <li>Combine CVE/NVD and CISA KEV feeds</li>
+          <li>Match them to real assets in the CMDB</li>
+          <li>Fix what is exploited and exposed first</li>
+        </ul>
+      </div>
+      <div class="card">
+        <h3>Snippet: query CMDB servers</h3>
+        <p class="muted">A quick PowerShell call to the ServiceNow Table API.</p>
+<pre>$cred = Get-Credential
+$uri  = "https://&lt;instance&gt;.service-now.com/api/now/table/cmdb_ci_server" +
+        "?sysparm_fields=name,ip_address,os&amp;sysparm_limit=10"
+Invoke-RestMethod -Uri $uri -Credential $cred `
+  -Headers @{Accept="application/json"} |
+  Select-Object -ExpandProperty result</pre>
+      </div>
+    </div>
   </section>
 
   <section id="contact">
     <h2>Contact</h2>
-    <p>Email: <a href="mailto:info@neih.technology">info@neih.technology</a><br>
-    LinkedIn: <a href="https://www.linkedin.com/in/neih" target="_blank" rel="noopener">linkedin.com/in/neih</a></p>
+    <p>Open to conversations about CMDB, automation, integrations and new opportunities.</p>
+    <ul>
+      <li>Email: <a href="mailto:info@neih.technology">info@neih.technology</a></li>
+      <li>LinkedIn: <a href="https://www.linkedin.com/in/neih">linkedin.com/in/neih</a></li>
+      <li>Based in the Shrewsbury, MA area</li>
+    </ul>
   </section>
 </main>
 
-<footer><div class="wrap">© <span id="yr"></span> NEIH Technology</div></footer>
-
-<script>
-/* ===== ADD NEW IDEAS HERE: copy a line, edit, commit. Newest first. ===== */
-const ideas = [
-  {tag:"Concept",  title:"Change-to-operations visibility", text:"Linking change records to the services, assets and teams they touch."},
-  {tag:"Automation", title:"Self-healing CMDB", text:"Discovery and procurement data reconciling assets automatically."},
-  {tag:"Security", title:"CVE to CI in minutes", text:"Joining NVD and CISA KEV feeds to the assets actually exposed."}
-];
-document.getElementById("ideaGrid").innerHTML = ideas.map(i =>
-  `<div class="card"><span class="tag">${i.tag}</span><h3>${i.title}</h3><p>${i.text}</p></div>`).join("");
-document.getElementById("yr").textContent = new Date().getFullYear();
-</script>
+<footer>© NEIH Technology · New England Innovation Hub</footer>
 </body>
 </html>
