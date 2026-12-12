@@ -93,6 +93,8 @@
   .rfi .roundstamp .ip.ip6{font-size:8px;letter-spacing:0;text-transform:none}
   .rfi .roundstamp .country{font-size:8px;letter-spacing:.1em}
   .rfi .roundstamp .star{font-size:11px}
+  .rfi .roundstamp .dt{font-size:6px;letter-spacing:.06em}
+  .rfi .roundstamp .ring-zip{font-size:11px;letter-spacing:.3em}
   .rfi .roundstamp .mask path{fill:none;stroke:currentColor;stroke-width:1.7;stroke-linecap:round;stroke-linejoin:round}
   .rfi .roundstamp.anon .known{display:none}
   .rfi .roundstamp:not(.anon) .mask{display:none}
@@ -281,19 +283,15 @@ Invoke-RestMethod -Uri $uri -Credential $cred `
     <div class="roundstamp anon" id="rfi-stamp" role="img" aria-label="Digital postmark">
       <svg viewBox="0 0 128 128" aria-hidden="true">
         <defs>
-          <path id="ps-top" d="M 13,64 A 51,51 0 0 1 115,64"/>
-          <path id="ps-bot" d="M 17,64 A 47,47 0 0 0 111,64"/>
+          <path id="ps-ring" d="M 14.5,64 A 49.5,49.5 0 1 1 113.5,64 A 49.5,49.5 0 1 1 14.5,64"/>
         </defs>
         <circle cx="64" cy="64" r="61" fill="none" stroke="currentColor" stroke-width="2.6"/>
         <circle cx="64" cy="64" r="40" fill="none" stroke="currentColor" stroke-width="1.6"/>
-        <text class="ring" id="ps-loc-t"><textPath href="#ps-top" startOffset="50%" text-anchor="middle" id="ps-loc">Digital Postmark</textPath></text>
-        <text class="ring-sm" id="ps-when-t"><textPath href="#ps-bot" startOffset="50%" text-anchor="middle" id="ps-when"></textPath></text>
-        <text class="star" x="7.5" y="68" text-anchor="middle">&#9733;</text>
-        <text class="star" x="120.5" y="68" text-anchor="middle">&#9733;</text>
+        <text class="ring" id="ps-loc-t"><textPath href="#ps-ring" startOffset="0" id="ps-loc">Digital Postmark</textPath></text>
         <g class="known">
-          <line x1="36" y1="66" x2="92" y2="66" stroke="currentColor" stroke-width="1"/>
-          <text class="ip" id="ps-ip" x="64" y="61" text-anchor="middle"></text>
-          <text class="country" id="ps-country" x="64" y="77" text-anchor="middle"></text>
+          <text class="ip" id="ps-ip" x="64" y="57" text-anchor="middle"></text>
+          <line id="ps-rule" x1="36" y1="65" x2="92" y2="65" stroke="currentColor" stroke-width="1"/>
+          <text class="country" id="ps-country" x="64" y="72" text-anchor="middle"></text>
         </g>
         <g class="mask" transform="translate(64 64) scale(1.02) translate(-64 -65)">
           <path d="M64,40 C78,40 84,50 83,62 C82,76 74,88 64,90 C54,88 46,76 45,62 C44,50 50,40 64,40 Z"/>
@@ -340,22 +338,6 @@ Invoke-RestMethod -Uri $uri -Credential $cred `
     el.removeAttribute('textLength'); el.removeAttribute('lengthAdjust');
     try { if(el.getComputedTextLength() > max){ el.setAttribute('textLength', max); el.setAttribute('lengthAdjust', 'spacingAndGlyphs'); } } catch(_){}
   }
-  // Fit "CITY ★ STATE ★ ZIP" on the top ring: shrink the type a little first,
-  // then use the state's short code (e.g. MA) if it still doesn't fit, then squeeze.
-  function ringFit(place){
-    var tp = document.getElementById('ps-loc'), txt = document.getElementById('ps-loc-t'), MAXW = 150;
-    txt.style.fontSize = ''; tp.removeAttribute('textLength'); tp.removeAttribute('lengthAdjust');
-    var len = function(){ try { return tp.getComputedTextLength(); } catch(_){ return 0; } };
-    var size = 10.5;
-    while(len() > MAXW && size > 8.5){ size -= 0.5; txt.style.fontSize = size + 'px'; }
-    var n = window._lastNet;
-    if(len() > MAXW && n && n.regionCode && n.regionCode !== n.region){
-      tp.textContent = [n.city, n.regionCode, n.postal].filter(Boolean).join('  \u2605  ');
-      size = 10.5; txt.style.fontSize = '';
-      while(len() > MAXW && size > 8.5){ size -= 0.5; txt.style.fontSize = size + 'px'; }
-    }
-    fit(tp, MAXW);
-  }
   function setText(id, t){ document.getElementById(id).textContent = t; }
   var stEl = document.getElementById('rfi-stamp'), slot = document.getElementById('rfi-stamp-slot');
   function hideStamp(){ stEl.classList.remove('show'); slot.classList.remove('show'); dlg.classList.remove('sent'); }
@@ -364,38 +346,70 @@ Invoke-RestMethod -Uri $uri -Credential $cred `
     stEl.classList.remove('show'); void stEl.offsetWidth;   // restart the stamp animation
     slot.classList.add('show'); stEl.classList.add('show'); dlg.classList.add('sent');
   }
+  function tspans(el, lines, x, firstDy, step){
+    el.textContent = '';
+    lines.forEach(function(line, i){
+      var ts = document.createElementNS('http://www.w3.org/2000/svg', 'tspan');
+      ts.setAttribute('x', x); ts.setAttribute('dy', i ? step : firstDy); ts.textContent = line; el.appendChild(ts);
+    });
+  }
+  function place(el, y){ el.setAttribute('y', y); }
+  // Fill the whole outer ring: grow or shrink the lettering, then spread or squeeze it
+  // so the text (ending in a star that joins back to the start) closes the circle exactly.
+  var RING = 2 * Math.PI * 49.5;
+  function fillRing(items){
+    var tp = document.getElementById('ps-loc'), txt = document.getElementById('ps-loc-t');
+    tp.textContent = items.filter(Boolean).join('  ★  ') + '  ★  ';
+    tp.removeAttribute('textLength'); tp.removeAttribute('lengthAdjust');
+    var len = function(){ try { return tp.getComputedTextLength(); } catch(_){ return 0; } };
+    var size = 11.5; txt.style.fontSize = size + 'px';
+    while(len() > RING && size > 6){ size -= 0.25; txt.style.fontSize = size + 'px'; }
+    tp.setAttribute('textLength', RING.toFixed(2));
+    tp.setAttribute('lengthAdjust', len() > RING ? 'spacingAndGlyphs' : 'spacing');
+  }
+  function tspans(el, lines, x, firstDy, step){
+    el.textContent = '';
+    lines.forEach(function(line, i){
+      var ts = document.createElementNS('http://www.w3.org/2000/svg', 'tspan');
+      ts.setAttribute('x', x); ts.setAttribute('dy', i ? step : firstDy); ts.textContent = line; el.appendChild(ts);
+    });
+  }
   function stamp(net){
     var now = new Date();
     var d = now.toLocaleDateString('en-US', { day: '2-digit', month: 'short', year: 'numeric' }).replace(',', '');
     var t = new Intl.DateTimeFormat('en-US', { hour: 'numeric', minute: '2-digit', hour12: true, timeZoneName: 'short' })
       .formatToParts(now).map(function(p){ return p.value; }).join('');
-    setText('ps-when', d + '  \u00b7  ' + t);
-    fit(document.getElementById('ps-when'), 128);
-    var st = stEl;
-    (function(){
-      if(!net || net.ip === 'Unavailable'){         // lookup failed: anonymous postmark
-        st.classList.add('anon'); setText('ps-loc', 'Digital Postmark'); fit(document.getElementById('ps-loc'), 146); return;
-      }
-      st.classList.remove('anon');
-      window._lastNet = net;
-      var place = [net.city, net.region, net.postal].filter(Boolean);
-      setText('ps-loc', place.length ? place.join('  \u2605  ') : 'Digital Postmark');
-      ringFit(place);
-      var ipEl = document.getElementById('ps-ip'), ip = String(net.ip);
-      ipEl.textContent = ''; ipEl.removeAttribute('textLength'); ipEl.classList.remove('ip6');
-      if(ip.indexOf(':') > -1 && ip.length > 15){     // long IPv6: two lines
-        var g = ip.split(':'), half = Math.ceil(g.length / 2);
-        [g.slice(0, half).join(':') + ':', g.slice(half).join(':')].forEach(function(part, i){
-          var ts = document.createElementNS('http://www.w3.org/2000/svg', 'tspan');
-          ts.setAttribute('x', '64'); ts.setAttribute('dy', i ? '8.5' : '-6.5'); ts.textContent = part; ipEl.appendChild(ts);
-        });
-        ipEl.classList.add('ip6');
-      } else ipEl.textContent = ip;
-      setText('ps-country', net.country || '');
-      if(!ipEl.classList.contains('ip6')) fit(ipEl, 64);
-      else [].forEach.call(ipEl.childNodes, function(t){ fit(t, 66); });
-      fit(document.getElementById('ps-country'), 66);
-    })();
+
+    if(!net || net.ip === 'Unavailable'){           // lookup failed: anonymous postmark
+      stEl.classList.add('anon');
+      fillRing(['Digital Postmark', d, t]);
+      return;
+    }
+    stEl.classList.remove('anon');
+
+    var parts = [net.city, net.region].filter(Boolean);
+    if(parts.length === 2 && parts[0].toLowerCase() === parts[1].toLowerCase()) parts.pop();   // e.g. Tokyo, Tokyo
+    fillRing(parts.concat([net.postal, d, t]));
+
+    // Inner core: IP address, rule, country
+    var ipEl = document.getElementById('ps-ip'), ip = String(net.ip);
+    var cEl = document.getElementById('ps-country'), country = String(net.country || '');
+    var rule = document.getElementById('ps-rule');
+    var ip6 = ip.indexOf(':') > -1 && ip.length > 15;
+    ipEl.classList.toggle('ip6', ip6); ipEl.removeAttribute('textLength');
+    cEl.removeAttribute('textLength'); cEl.style.fontSize = '';
+    if(ip6){
+      var g = ip.split(':'), half = Math.ceil(g.length / 2);
+      ipEl.setAttribute('y', 56); tspans(ipEl, [g.slice(0, half).join(':') + ':', g.slice(half).join(':')], 64, '-4', '8.5');
+      [].forEach.call(ipEl.childNodes, function(n){ fit(n, 68); });
+    } else { ipEl.textContent = ip; ipEl.setAttribute('y', 60); fit(ipEl, 66); }
+    rule.setAttribute('y1', 65); rule.setAttribute('y2', 65);
+    if(country.length > 18){                         // long country: two lines
+      var w = country.split(' '), mid = Math.ceil(w.length / 2);
+      cEl.style.fontSize = '7px'; cEl.setAttribute('y', 74);
+      tspans(cEl, [w.slice(0, mid).join(' '), w.slice(mid).join(' ')], 64, '0', '8');
+      [].forEach.call(cEl.childNodes, function(n){ fit(n, 64); });
+    } else { cEl.textContent = country; cEl.setAttribute('y', 76); fit(cEl, 66); }
   }
   function open(e){ if(e) e.preventDefault(); setStatus(''); hideStamp(); dlg.showModal(); document.getElementById('rfi-name').focus(); }
   document.getElementById('rfi-open').addEventListener('click', open);
