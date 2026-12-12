@@ -71,11 +71,21 @@
   .rfi .status{font-size:.9rem;margin:0}
   .rfi .status.ok{color:#1d7a46} .rfi .status.err{color:#b42318}
   .rfi .note{position:relative}
-  .rfi .postmark{border-bottom:1px dotted var(--muted);cursor:help;outline:none}
+  .rfi .postmark{cursor:help;outline:none}
   .rfi .postmark .tip{position:absolute;left:0;bottom:calc(100% + 6px);max-width:300px;
     padding:6px 9px;border-radius:6px;background:var(--code);color:#fff;font-size:.7rem;line-height:1.4;text-align:left;
     opacity:0;visibility:hidden;transition:opacity .15s;pointer-events:none;z-index:2}
   .rfi .postmark:hover .tip,.rfi .postmark:focus .tip{opacity:1;visibility:visible}
+  /* Post-office date stamp, styled after the envelope's slate "Digital Network" lettering */
+  .rfi .actions{justify-content:space-between}
+  .rfi .send-wrap{display:flex;gap:10px;align-items:center}
+  .rfi .datestamp{--ink:#6e7d85;color:var(--ink);font-family:"Roboto Condensed","Arial Narrow","Helvetica Neue",Arial,sans-serif;
+    font-stretch:condensed;font-weight:700;text-transform:uppercase;letter-spacing:.06em;text-align:center;line-height:1.25;
+    padding:3px 10px;border-top:4px double var(--ink);border-bottom:4px double var(--ink);
+    transform:rotate(-6deg);opacity:.9;margin-right:6px;white-space:nowrap;user-select:none}
+  .rfi .datestamp .ds-top{display:block;font-size:.62rem;letter-spacing:.14em}
+  .rfi .datestamp .ds-date{display:block;font-size:.9rem}
+  .rfi .datestamp .ds-time{display:block;font-size:.72rem}
   .rfi .hp{position:absolute;left:-9999px;width:1px;height:1px;overflow:hidden}
 </style>
 </head>
@@ -263,8 +273,15 @@ Invoke-RestMethod -Uri $uri -Credential $cred `
     <div class="hp" aria-hidden="true"><label for="rfi-hp">Leave this empty</label><input id="rfi-hp" name="_honey" type="text" tabindex="-1" autocomplete="off"></div>
     <p class="note">To keep spam away and replies personal, this message travels with a <span class="postmark" tabindex="0" aria-describedby="postmark-tip">digital postmark<span class="tip" id="postmark-tip" role="tooltip">Visitor identification using web logs and digital fingerprint details are included with your message.</span></span>.</p>
     <div class="actions">
-      <button type="submit" class="btn" id="rfi-submit">Send</button>
-      <p class="status" id="rfi-status" role="status" aria-live="polite"></p>
+      <div class="send-wrap">
+        <button type="submit" class="btn" id="rfi-submit">Send</button>
+        <p class="status" id="rfi-status" role="status" aria-live="polite"></p>
+      </div>
+      <div class="datestamp" id="rfi-stamp" aria-label="Date and time this form was opened">
+        <span class="ds-top">Digital Postmark</span>
+        <span class="ds-date" id="rfi-stamp-date"></span>
+        <span class="ds-time" id="rfi-stamp-time"></span>
+      </div>
     </div>
   </form>
 </dialog>
@@ -279,7 +296,15 @@ Invoke-RestMethod -Uri $uri -Credential $cred `
   function val(id){ return document.getElementById(id).value.trim(); }
 
   function setStatus(text, cls){ status.textContent = text; status.className = 'status' + (cls ? ' ' + cls : ''); }
-  function open(e){ if(e) e.preventDefault(); setStatus(''); dlg.showModal(); document.getElementById('rfi-name').focus(); }
+  function stamp(){
+    var now = new Date();
+    document.getElementById('rfi-stamp-date').textContent =
+      now.toLocaleDateString('en-US', { day: '2-digit', month: 'short', year: 'numeric' });
+    var t = new Intl.DateTimeFormat('en-US', { hour: 'numeric', minute: '2-digit', hour12: true, timeZoneName: 'short' })
+      .formatToParts(now).map(function(p){ return p.value; }).join('');
+    document.getElementById('rfi-stamp-time').textContent = t;
+  }
+  function open(e){ if(e) e.preventDefault(); setStatus(''); stamp(); dlg.showModal(); document.getElementById('rfi-name').focus(); }
   document.getElementById('rfi-open').addEventListener('click', open);
   document.getElementById('rfi-close').addEventListener('click', function(){ dlg.close(); });
   dlg.addEventListener('click', function(e){ if(e.target === dlg) dlg.close(); });
