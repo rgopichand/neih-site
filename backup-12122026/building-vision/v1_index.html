@@ -1,0 +1,613 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0" />
+<title>Building Vision — 4D Enterprise Pyramix</title>
+<meta name="description" content="Interactive 4D Enterprise Pyramix exploring how a founder's vision scales through capital, human roles, authoritative CMDB truth, AI-native autonomy rungs, and legal guardrails." />
+<style>
+  :root {
+    --bg: #0b0f17;
+    --panel: #111827;
+    --border: #1f2937;
+    --text: #e5e7eb;
+    --muted: #9ca3af;
+    --accent: #38bdf8;
+    --accent-glow: rgba(56, 189, 248, 0.25);
+    --green: #34d399;
+    --amber: #fbbf24;
+    --purple: #c084fc;
+    --red: #f87171;
+  }
+
+  * { box-sizing: border-box; }
+  html { scroll-behavior: smooth; }
+  body {
+    margin: 0;
+    background: var(--bg);
+    color: var(--text);
+    font-family: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, "Liberation Mono", monospace;
+    line-height: 1.5;
+  }
+
+  header {
+    position: sticky;
+    top: 0;
+    z-index: 100;
+    background: rgba(11, 15, 23, 0.95);
+    border-bottom: 1px solid var(--border);
+    padding: 12px 24px;
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    justify-content: space-between;
+    gap: 12px;
+  }
+
+  .brand-wrap {
+    display: flex;
+    flex-direction: column;
+    gap: 2px;
+  }
+
+  .brand {
+    font-weight: 700;
+    color: var(--accent);
+    letter-spacing: 0.04em;
+    font-size: 0.95rem;
+  }
+
+  .breadcrumb {
+    font-size: 0.76rem;
+    color: var(--muted);
+  }
+
+  .breadcrumb a {
+    color: var(--muted);
+    text-decoration: none;
+  }
+
+  .breadcrumb a:hover {
+    color: var(--accent);
+    text-decoration: underline;
+  }
+
+  .nav-controls {
+    display: flex;
+    gap: 8px;
+    flex-wrap: wrap;
+  }
+
+  button {
+    background: #162032;
+    color: var(--text);
+    border: 1px solid #2d3b55;
+    padding: 6px 12px;
+    border-radius: 6px;
+    font-family: inherit;
+    font-size: 0.82rem;
+    cursor: pointer;
+    transition: all 0.15s ease;
+  }
+
+  button:hover {
+    border-color: var(--accent);
+    background: #1e2d47;
+    box-shadow: 0 0 12px var(--accent-glow);
+  }
+
+  button.primary-top {
+    background: #0c4a6e;
+    border-color: var(--accent);
+    color: #fff;
+    font-weight: 700;
+  }
+
+  main {
+    max-width: 1180px;
+    margin: 0 auto;
+    padding: 24px 16px 80px;
+  }
+
+  .subtitle {
+    color: var(--muted);
+    font-size: 0.88rem;
+    margin-bottom: 18px;
+    text-align: center;
+  }
+
+  .pyramid-wrapper {
+    background: var(--panel);
+    border: 1px solid var(--border);
+    border-radius: 10px;
+    padding: 24px 20px;
+    overflow-x: auto;
+    box-shadow: 0 10px 30px rgba(0, 0, 0, 0.45);
+  }
+
+  pre.ascii-tree {
+    margin: 0 auto;
+    width: fit-content;
+    font-size: 13.5px;
+    line-height: 1.45;
+    color: #cbd5e1;
+    user-select: none;
+  }
+
+  .node-link {
+    display: inline-block;
+    color: var(--accent);
+    font-weight: 700;
+    cursor: pointer;
+    padding: 1px 6px;
+    border-radius: 4px;
+    background: rgba(56, 189, 248, 0.08);
+    border: 1px solid rgba(56, 189, 248, 0.35);
+    transition: all 0.15s ease;
+  }
+
+  .node-link:hover, .node-link.active {
+    background: var(--accent);
+    color: #06101d;
+    box-shadow: 0 0 14px var(--accent-glow);
+  }
+
+  .node-link.green { color: var(--green); border-color: rgba(52, 211, 153, 0.4); background: rgba(52, 211, 153, 0.08); }
+  .node-link.green:hover, .node-link.green.active { background: var(--green); color: #051b11; }
+
+  .node-link.amber { color: var(--amber); border-color: rgba(251, 191, 36, 0.4); background: rgba(251, 191, 36, 0.08); }
+  .node-link.amber:hover, .node-link.amber.active { background: var(--amber); color: #1c1302; }
+
+  .node-link.purple { color: var(--purple); border-color: rgba(192, 132, 252, 0.4); background: rgba(192, 132, 252, 0.08); }
+  .node-link.purple:hover, .node-link.purple.active { background: var(--purple); color: #19072b; }
+
+  .node-link.red { color: var(--red); border-color: rgba(248, 113, 113, 0.4); background: rgba(248, 113, 113, 0.08); }
+  .node-link.red:hover, .node-link.red.active { background: var(--red); color: #240707; }
+
+  #sme-panel {
+    margin-top: 28px;
+    background: var(--panel);
+    border: 1px solid var(--accent);
+    border-radius: 10px;
+    padding: 24px;
+    box-shadow: 0 0 28px rgba(56, 189, 248, 0.12);
+    scroll-margin-top: 82px;
+  }
+
+  .sme-header {
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: space-between;
+    align-items: center;
+    gap: 12px;
+    border-bottom: 1px solid var(--border);
+    padding-bottom: 14px;
+    margin-bottom: 18px;
+  }
+
+  .sme-badge {
+    font-size: 0.75rem;
+    text-transform: uppercase;
+    letter-spacing: 0.08em;
+    padding: 3px 8px;
+    border-radius: 4px;
+    background: rgba(56, 189, 248, 0.15);
+    color: var(--accent);
+    border: 1px solid rgba(56, 189, 248, 0.3);
+  }
+
+  .sme-title {
+    margin: 6px 0 0;
+    font-size: 1.3rem;
+    color: #fff;
+  }
+
+  .sme-summary {
+    color: #d1d5db;
+    font-size: 0.92rem;
+    margin: 0 0 16px;
+  }
+
+  .sme-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(290px, 1fr));
+    gap: 16px;
+    margin-top: 16px;
+  }
+
+  .sme-box {
+    background: #0d131f;
+    border: 1px solid var(--border);
+    border-radius: 8px;
+    padding: 14px 16px;
+  }
+
+  .sme-box h4 {
+    margin: 0 0 8px;
+    font-size: 0.88rem;
+    color: var(--accent);
+    text-transform: uppercase;
+    letter-spacing: 0.04em;
+  }
+
+  .sme-box ul {
+    margin: 0;
+    padding-left: 18px;
+    font-size: 0.86rem;
+    color: #d1d5db;
+  }
+
+  .sme-box li { margin-bottom: 6px; }
+
+  .anchor-box {
+    margin-top: 16px;
+    background: #0d131f;
+    border-left: 3px solid var(--amber);
+    border-top: 1px solid var(--border);
+    border-right: 1px solid var(--border);
+    border-bottom: 1px solid var(--border);
+    border-radius: 6px;
+    padding: 12px 16px;
+    font-size: 0.86rem;
+    color: #e5e7eb;
+  }
+
+  .anchor-box strong {
+    color: var(--amber);
+    display: block;
+    margin-bottom: 4px;
+    text-transform: uppercase;
+    font-size: 0.78rem;
+    letter-spacing: 0.05em;
+  }
+
+  .flow-bar {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 10px;
+    margin-top: 16px;
+    padding-top: 14px;
+    border-top: 1px dashed var(--border);
+    font-size: 0.82rem;
+  }
+
+  .flow-pill {
+    background: #162032;
+    padding: 8px 12px;
+    border-radius: 6px;
+    border: 1px solid #28354d;
+    flex: 1 1 320px;
+  }
+
+  .flow-pill strong { color: var(--green); }
+  .flow-pill.down strong { color: var(--amber); }
+
+  .kbd {
+    background: #1f2937;
+    border: 1px solid #374151;
+    border-radius: 4px;
+    padding: 1px 5px;
+    font-size: 0.75rem;
+    color: #e5e7eb;
+  }
+
+  footer {
+    text-align: center;
+    padding: 20px;
+    border-top: 1px solid var(--border);
+    color: var(--muted);
+    font-size: 0.8rem;
+  }
+
+  footer a {
+    color: var(--accent);
+    text-decoration: none;
+  }
+</style>
+</head>
+<body id="top-of-tree">
+
+<header>
+  <div class="brand-wrap">
+    <div class="brand">◈ 4D ENTERPRISE PYRAMIX // BUILDING VISION</div>
+    <div class="breadcrumb">
+      <a href="../">neih.technology</a> / <span>building-vision</span>
+    </div>
+  </div>
+  <div class="nav-controls">
+    <button onclick="selectNode('apex', true)">[1] Apex</button>
+    <button onclick="selectNode('capital', true)">[2] Capital &amp; FinOps</button>
+    <button onclick="selectNode('human', true)">[3] Human &amp; RACI</button>
+    <button onclick="selectNode('cmdb', true)">[4] Floor &amp; CMDB</button>
+    <button onclick="selectNode('ai', true)">[5] AI-Native Rungs</button>
+    <button onclick="selectNode('ventures', true)">[6] Venture Mesh</button>
+    <button onclick="selectNode('guardrails', true)">[7] Laws &amp; Audit</button>
+    <button class="primary-top" onclick="backToTop()">▲ TOP OF TREE (ESC)</button>
+  </div>
+</header>
+
+<main>
+  <p class="subtitle">
+    Click any highlighted node in the ASCII Pyramix below (or press keys <span class="kbd">1</span>–<span class="kbd">7</span>) to deep-dive into its Subject Matter Expert (SME) architecture, upstream/downstream flows, and governance rules.
+  </p>
+
+  <div class="pyramid-wrapper">
+<pre class="ascii-tree">
+                                    <span class="node-link active" id="node-apex" onclick="selectNode('apex', true)">[ 1. APEX: FOUNDER VISION &amp; DECISION POWER ]</span>
+                                      (First Principles &amp; Status-Quo Disruption)
+                                                         ▲
+                                                        /|                                                       / |                                                       /  |                              UPSTREAM REALITY         /   |   \         DOWNSTREAM MANDATE
+                         (Telemetry, Drift,         /    |    \       (Capital, Architecture,
+                          Audit &amp; Floor Truth)     /     |     \       Schema &amp; Execution)
+                                                  /      |                                                       /       |                                                       /        |                                                       /_________|_________                                              /          |                                                       /           |                                   <span class="node-link amber" id="node-capital" onclick="selectNode('capital', true)">[ 2. CAPITAL &amp; FINOPS ENGINE ]</span>   |   <span class="node-link green" id="node-human" onclick="selectNode('human', true)">[ 3. HUMAN POWER &amp; RACI ROLES ]</span>
+                       (Seed -&gt; Public -&gt; GPU/Launch     |     (Engineers, Analysts, Stewards,
+                        Cost Allocation &amp; Reinvest)      |      Named Human Write-Control)
+                                           /_____________|_____________                                          /              |                                                       /               |                                   <span class="node-link" id="node-cmdb" onclick="selectNode('cmdb', true)">[ 4. PHYSICAL FLOOR &amp; AUTHORITATIVE CMDB ]</span>   |   <span class="node-link purple" id="node-ai" onclick="selectNode('ai', true)">[ 5. AI-NATIVE OPS &amp; AUTONOMY RUNGS ]</span>
+                   (NetBox System of Record, Racks, GPU  |    (Draft -&gt; Read -&gt; Confirm -&gt; Audit,
+                    Fabrics, Power, "The Floor Wins")    |     Drift Triage &amp; Evidence Packs)
+                                       /_________________|_________________                                      /                  |                                                       /                   |                                                       /  <span class="node-link" id="node-ventures" onclick="selectNode('ventures', true)">[ 6. MULTI-VENTURE ECOSYSTEM MESH ]</span>                                       /  [SpaceX / Starlink] &lt;--&gt; [Tesla / Cybercab]                                   /   [xAI / X.com] &lt;--&gt; [Optimus / Neuralink / DOGE]                                  /_______________________|_______________________                                /                        |                                                       /   <span class="node-link red" id="node-guardrails" onclick="selectNode('guardrails', true)">[ 7. IMMUTABLE GUARDRAILS: LAWS &amp; AUDIT ]</span>                                 /  (Physics, FAA/FDA/SEC, ISO 27001, SOC 2, Chain-of-                                /    Custody, Zero-Stale Access &amp; Named Accountability)                               /____________________________|____________________________</pre>
+  </div>
+
+  <section id="sme-panel" aria-live="polite"></section>
+</main>
+
+<footer>
+  <a href="../">neih.technology</a> &bull; /building-vision &bull; Press 1–7 to inspect SME nodes or ESC to return to top.
+</footer>
+
+<script>
+const SME_DATA = {
+  apex: {
+    badge: "Dimension 1 // Intent & First Principles",
+    title: "1. Apex: Founder Vision & Status-Quo Decision Power",
+    summary: "The origin point of the 4D Pyramix. A founder identifies an existential or civilizational bottleneck, strips problems down to first-principles physics, and exercises decisive authority to bypass legacy industry assumptions.",
+    pillars: [
+      {
+        heading: "First-Principles Execution",
+        items: [
+          "Rejects 'we have always done it this way' across aerospace, automotive, energy, neural interfaces, and compute.",
+          "Converts long-horizon moonshots (multi-planetary life, sustainable energy, AGI, autonomous fleets) into immediate engineering milestones.",
+          "Treats manual bureaucratic friction ('a person did this by hand again') as a system bug."
+        ]
+      },
+      {
+        heading: "Decision Power & Architecture",
+        items: [
+          "Holds ultimate authority to re-architect org charts, capital deployment, and technical schemas when reality shifts.",
+          "Insists on direct signal from the physical floor rather than filtered middle-management summaries.",
+          "Balances radical speed with non-negotiable physical and legal boundaries."
+        ]
+      }
+    ],
+    upstream: "Receives unfiltered KPI scorecards, drift aging trends, launch/factory telemetry, and audit posture.",
+    downstream: "Issues strategic mandates, capital priorities, and architectural north-stars to all ventures.",
+    enterpriseExample: "Elon Musk unifying reusable rockets (SpaceX), grid/EV autonomy (Tesla/Cybercab), hyperscale AI compute (xAI), and radical efficiency audits (DOGE)."
+  },
+  capital: {
+    badge: "Dimension 2A // Resource Fuel & Unit Economics",
+    title: "2. Capital Flow & FinOps Engine",
+    summary: "Capital is the lifeblood pushed downstream from the Apex to acquire grid-connected land, power infrastructure, manufacturing gigafactories, and GPU clusters—then validated upstream through rigorous FinOps unit economics.",
+    pillars: [
+      {
+        heading: "Capital Formation & Reinvestment",
+        items: [
+          "Stages funding from founder seed and venture rounds into public equity, debt facilities, and self-sustaining operating cash flow.",
+          "Deploys high-CapEx bets into vertically integrated assets: land, high-voltage substations, liquid-cooled data centers, and tooling."
+        ]
+      },
+      {
+        heading: "FinOps & Cost-Per-Unit Precision",
+        items: [
+          "Allocates cost per GPU-hour, per kilowatt-hour, and per kilogram-to-orbit by site, cluster, and hardware generation.",
+          "Relies directly on verified CMDB records—if the hardware location or generation is wrong in the record, financial cost lines are wrong.",
+          "Delivers standing, automated FinOps reports rather than end-of-month manual spreadsheet scrambles."
+        ]
+      }
+    ],
+    upstream: "Consumes verified site, rack, cluster, and GPU-generation CI records from the Authoritative CMDB.",
+    downstream: "Funds hardware procurement, site expansion, R&D headcount, and tooling engineering.",
+    enterpriseExample: "Funding Colossus GPU clusters at xAI, Gigafactory tooling at Tesla, and Starlink satellite deployment while tracking exact unit cost per compute/launch cycle."
+  },
+  human: {
+    badge: "Dimension 2B // Execution Force & Governance",
+    title: "3. Human Power, Roles & RACI Accountability",
+    summary: "Vision and capital only materialize through disciplined human teams organized with crystal-clear ownership, cross-functional RACI agreements, and strict human-in-the-loop control over authoritative records.",
+    pillars: [
+      {
+        heading: "Role Separation & RACI Clarity",
+        items: [
+          "Practice Owner / Sr. Manager: Owns CMDB policy, data model, CI lifecycle, KPIs, and cross-functional RACI contracts.",
+          "Data Quality Analyst: Runs daily drift audits, ingestion checks, access reviews, and tracks discrepancies to closure under 30 days.",
+          "Architecture & Tooling Engineers: Build the ingestion pipelines, NetBox schemas, and Jira/Slack integrations specified by the practice."
+        ]
+      },
+      {
+        heading: "The Hand on the Write-Key",
+        items: [
+          "Automation is cheap; human judgment is not. Named humans distinguish a harmless typo from an unrecorded rack move.",
+          "No AI agent writes directly to the CMDB—a named accountable person approves and executes every authoritative change.",
+          "Site data stewards bridge physical floor operations with logical configuration records."
+        ]
+      }
+    ],
+    upstream: "Escalates source-level pipeline bugs, unauthorized changes, and monthly health scorecards to leadership.",
+    downstream: "Enforces schema-to-lights-on validation, CAB change verification, and quarterly access reviews.",
+    enterpriseExample: "Cross-functional RACI linking SRE, Hardware Engineering, Critical Facilities, Supply Chain, Finance, and Security across Starbase, Gigafactories, and AI Data Centers."
+  },
+  cmdb: {
+    badge: "Dimension 3A // Physical Reality & System of Record",
+    title: "4. Physical Floor & Authoritative CMDB (NetBox)",
+    summary: "The CMDB is not a passive spreadsheet of what we think we have—it is the authoritative, machine-readable model of what is physically racked, powered, cabled, and serving workloads. When the record and the floor disagree, the floor wins.",
+    pillars: [
+      {
+        heading: "NetBox System of Record Architecture",
+        items: [
+          "Models full hierarchy: Region -> Site -> Location -> Rack -> Power -> Device -> Cabling -> VRF/IPAM -> Custom Fields.",
+          "Captures high-density AI infrastructure: GPU servers, InfiniBand & Ethernet high-speed fabrics, BMC/out-of-band management, and PDUs.",
+          "Defines strict boundaries between authoritative NetBox attributes and federated sources (ERP, DCIM/BMS, orchestration)."
+        ]
+      },
+      {
+        heading: "Closed-Loop Drift & Lifecycle Control",
+        items: [
+          "Tracks full CI lifecycle: procurement receipt, asset tagging, schema-to-lights-on go-live, moves, RMAs/spares, and chain-of-custody disposal.",
+          "When physical-to-logical drift is detected, the record is fixed immediately AND the upstream ingestion pipeline is repaired at root cause.",
+          "Exposes CMDB data via REST/GraphQL/pynetbox APIs for instant incident blast-radius and change impact analysis."
+        ]
+      }
+    ],
+    upstream: "Ingests telemetry, LLDP/SNMP/BMC discovery, orchestration state, and physical floor audit findings.",
+    downstream: "Serves verified topology and asset truth to Incident, Problem, Change, Capacity, FinOps, and Compliance.",
+    enterpriseExample: "Modeling tens of thousands of liquid-cooled GPUs, spine-leaf InfiniBand fabrics, Starlink ground stations, or factory robotics cells in NetBox."
+  },
+  ai: {
+    badge: "Dimension 3B // Force Multiplication & Autonomy Rungs",
+    title: "5. AI-Native Operations & Structured Autonomy Rungs",
+    summary: "Every repeated manual check is a candidate for a script or AI agent. AI accelerates drift triage, anomaly summarization, natural-language impact queries, and audit evidence packs—governed by strict quality gates and four autonomy rungs.",
+    pillars: [
+      {
+        heading: "The Four Autonomy Rungs",
+        items: [
+          "Rung 1 — Draft Only: Assistant drafts drift reports, anomaly summaries, and evidence packs; human verifies 100% of CIs before sending.",
+          "Rung 2 — Read with Tools: Agents query NetBox, Jira, discovery, and telemetry sources via MCP/APIs to correlate mismatches.",
+          "Rung 3 — Write with Confirmation: Agent prepares exact remediation payloads/tickets; named human reviews and approves execution.",
+          "Rung 4 — Unattended & Audited: Low-risk read/triage workflows run continuously with full audit logging (CMDB write stays human-owned)."
+        ]
+      },
+      {
+        heading: "Evidence Before Action & Feedback Loop",
+        items: [
+          "A failed query reads 'not found'—never guessed or hallucinated. Anything looking 'too clean' is re-verified.",
+          "Promotion rule: A workflow moves up one rung only after its quality metric holds steady for a full month.",
+          "Every AI output is logged (Confirm / Correct / Escalate) to drive down manual draft corrections quarter over quarter."
+        ]
+      }
+    ],
+    upstream: "Feeds error patterns and hallucination logs back to tooling engineers to refine prompts, schemas, and guardrails.",
+    downstream: "Retires repetitive manual toil across daily drift comparisons, stale-source scans, and audit pack assembly.",
+    enterpriseExample: "xAI / Grok agents querying live telemetry and NetBox APIs to triage cluster anomalies in seconds while engineers retain final write-approval."
+  },
+  ventures: {
+    badge: "Dimension 4A // Cross-Venture Portfolio Mesh",
+    title: "6. Multi-Venture Ecosystem (Cross-Pollinating Nodes)",
+    summary: "Like rotating a Pyramix puzzle so colors align across every face, each venture acts as both an upstream capability supplier and a downstream consumer within a unified industrial and digital ecosystem.",
+    pillars: [
+      {
+        heading: "Physical & Orbital Infrastructure",
+        items: [
+          "SpaceX & Starlink: Heavy orbital lift + global low-latency satellite mesh connectivity for remote sites, vehicles, and aircraft.",
+          "Tesla, Cybercab & Optimus: Mass-manufactured EVs, autonomous robotaxis, grid-scale Megapacks, and humanoid factory/home robotics."
+        ]
+      },
+      {
+        heading: "Intelligence, Interfaces & Efficiency",
+        items: [
+          "xAI & X.com: Hyperscale AI training clusters + real-time global information firehose and multimodal reasoning models.",
+          "Neuralink: High-bandwidth implantable brain-computer interfaces restoring autonomy and linking human intent to digital systems.",
+          "DOGE (Efficiency Pattern): Zero-based auditing of legacy systems, eliminating manual waste, and enforcing transparent accountability."
+        ]
+      }
+    ],
+    upstream: "Shares manufacturing breakthroughs, battery tech, AI inference, satellite backhaul, and telemetry across sister companies.",
+    downstream: "Consumes shared engineering talent, power infrastructure, silicon supply, and cross-platform data.",
+    enterpriseExample: "Starlink providing backhaul to Tesla Cybercabs; xAI models powering Optimus and Grok; SpaceX materials science informing Tesla cyber-alloys."
+  },
+  guardrails: {
+    badge: "Dimension 4B // Immutable Base & Compliance Boundaries",
+    title: "7. Outer Boundary: Laws, Compliance, Audit & Accountability",
+    summary: "The base that keeps the entire Pyramix from collapsing. No matter how fast the Founder innovates or how capable AI agents become, four hard boundaries govern every action.",
+    pillars: [
+      {
+        heading: "Continuous Compliance & Audit Readiness",
+        items: [
+          "ISO 27001 & SOC 2: Standing, self-service evidence packs proving CI completeness, drift resolution history, and change-to-CI traceability.",
+          "Access Governance: Quarterly NetBox/ITSM access reviews against active role assignments—finishing with zero stale accounts at audit time.",
+          "Chain of Custody: Verifiable records from hardware receipt through secure disposal and media sanitization."
+        ]
+      },
+      {
+        heading: "Statutory, Physical & Ethical Limits",
+        items: [
+          "Laws of Physics: Thermodynamics, orbital mechanics, power density, and bandwidth cannot be negotiated.",
+          "Regulatory Authorities: FAA (launch/airspace), NHTSA (autonomous vehicles), FDA (Neuralink clinical trials), FCC (spectrum), and SEC (governance).",
+          "Instinctive Discretion: Protecting non-public customer deployments, site capacities, and sensitive infrastructure topologies."
+        ]
+      }
+    ],
+    upstream: "Delivers auditable proof of control to external auditors, regulators, boards, and customers.",
+    downstream: "Constrains all engineering, deployment, and AI automation within legal, safety, and compliance guardrails.",
+    enterpriseExample: "Passing SOC 2 / ISO 27001 infrastructure audits with zero stale accounts while satisfying FAA, FDA, and NHTSA regulatory approvals."
+  }
+};
+
+function selectNode(key, shouldScroll = false) {
+  const data = SME_DATA[key];
+  if (!data) return;
+
+  if (history.replaceState) {
+    history.replaceState(null, "", "#" + key);
+  }
+
+  document.querySelectorAll('.node-link').forEach(el => el.classList.remove('active'));
+  const activeEl = document.getElementById('node-' + key);
+  if (activeEl) activeEl.classList.add('active');
+
+  const panel = document.getElementById('sme-panel');
+  panel.innerHTML = `
+    <div class="sme-header">
+      <div>
+        <span class="sme-badge">${data.badge}</span>
+        <h2 class="sme-title">${data.title}</h2>
+      </div>
+      <button class="primary-top" onclick="backToTop()">▲ Back to Top of Tree</button>
+    </div>
+    <p class="sme-summary">${data.summary}</p>
+    <div class="sme-grid">
+      ${data.pillars.map(p => `
+        <div class="sme-box">
+          <h4>${p.heading}</h4>
+          <ul>${p.items.map(item => `<li>${item}</li>`).join('')}</ul>
+        </div>
+      `).join('')}
+    </div>
+    <div class="anchor-box">
+      <strong>Enterprise Story Anchor (Tesla / SpaceX / xAI / Neuralink / DOGE)</strong>
+      ${data.enterpriseExample}
+    </div>
+    <div class="flow-bar">
+      <div class="flow-pill"><strong>▲ UPSTREAM SIGNAL:</strong> ${data.upstream}</div>
+      <div class="flow-pill down"><strong>▼ DOWNSTREAM ACTION:</strong> ${data.downstream}</div>
+    </div>
+  `;
+
+  if (shouldScroll) {
+    panel.scrollIntoView({ behavior: 'smooth', block: 'nearest' });
+  }
+}
+
+function backToTop() {
+  if (history.replaceState) {
+    history.replaceState(null, "", window.location.pathname);
+  }
+  window.scrollTo({ top: 0, behavior: 'smooth' });
+}
+
+document.addEventListener('keydown', (e) => {
+  const map = { '1': 'apex', '2': 'capital', '3': 'human', '4': 'cmdb', '5': 'ai', '6': 'ventures', '7': 'guardrails' };
+  if (map[e.key]) {
+    selectNode(map[e.key], true);
+  } else if (e.key === 'Escape' || e.key === 'Home') {
+    backToTop();
+  }
+});
+
+const initialHash = window.location.hash.replace('#', '');
+if (SME_DATA[initialHash]) {
+  selectNode(initialHash, true);
+} else {
+  selectNode('apex', false);
+}
+</script>
+
+</body>
+</html>
