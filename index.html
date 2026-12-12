@@ -68,6 +68,7 @@
   .rfi .actions{display:flex;gap:10px;align-items:center;margin-top:16px}
   .rfi button[type=submit]{border:0;cursor:pointer;margin-top:0;font:inherit;font-weight:600}
   .rfi button[disabled]{opacity:.6;cursor:wait}
+  .rfi.sent button[disabled]{cursor:not-allowed}
   .rfi .status{font-size:.9rem;margin:0}
   .rfi .status.ok{color:#00a86b;font-family:"Roboto Condensed","Arial Narrow","Helvetica Neue",Arial,sans-serif;font-stretch:condensed;
     font-weight:700;text-transform:uppercase;letter-spacing:.05em;font-size:1rem}
@@ -419,7 +420,8 @@ Invoke-RestMethod -Uri $uri -Credential $cred `
   dlg.addEventListener('click', function(e){ if(e.target === dlg) dlg.close(); });
   if(location.hash === '#request-info') open();
 
-  form.addEventListener('input', function(){ if(stEl.classList.contains('show')){ hideStamp(); setStatus(''); } });
+  // Editing after a successful send clears the postmark and allows sending again
+  form.addEventListener('input', function(){ if(stEl.classList.contains('show')){ hideStamp(); setStatus(''); submit.disabled = false; } });
   msg.addEventListener('input', function(){
     if(msg.value.length > MAX) msg.value = msg.value.slice(0, MAX);
     count.textContent = msg.value.length + ' / ' + MAX;
@@ -464,6 +466,7 @@ Invoke-RestMethod -Uri $uri -Credential $cred `
     if(document.getElementById('rfi-hp').value) return;               // bot trap
     if(!form.checkValidity()){ form.reportValidity(); return; }
     submit.disabled = true; setStatus('Sending…'); hideStamp();
+    var delivered = false;
     var sentNet = null;
 
     getNet().then(function(net){
@@ -497,12 +500,12 @@ Invoke-RestMethod -Uri $uri -Credential $cred `
         if(!r.ok || d.success === false || d.success === 'false') throw new Error(d.message || r.status);
       });
     }).then(function(){
-      form.reset(); count.textContent = '0 / ' + MAX;
+      delivered = true;                              // keep what was entered on screen
       setStatus('Thank you, your message has been sent.', 'ok');
       showStamp(sentNet);
     }).catch(function(){
       setStatus('Sorry, it could not be sent. Please try again shortly, or reach out on LinkedIn.', 'err');
-    }).then(function(){ submit.disabled = false; });
+    }).then(function(){ submit.disabled = delivered; });   // stays off after success to avoid duplicates
   });
 })();
 </script>
