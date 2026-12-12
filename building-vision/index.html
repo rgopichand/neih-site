@@ -1,0 +1,359 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0" />
+<title>Building Vision — 4D Enterprise Pyramix | neih.technology</title>
+<meta name="description" content="Interactive 4D Enterprise Pyramix exploring how a founder's vision scales through capital, human roles, authoritative CMDB truth, AI-native autonomy rungs, and legal guardrails." />
+<link rel="canonical" href="https://neih.technology" />
+<meta property="og:title" content="Building Vision — 4D Enterprise Pyramix" />
+<meta property="og:description" content="Interactive ASCII Pyramix & SME Deep-Dive Explorer at neih.technology/building-vision" />
+<meta property="og:url" content="https://neih.technology" />
+<meta property="og:type" content="website" />
+<style>
+  :root {
+    --bg: #0b0f17;
+    --panel: #111827;
+    --border: #1f2937;
+    --text: #e5e7eb;
+    --muted: #9ca3af;
+    --accent: #38bdf8;
+    --accent-glow: rgba(56, 189, 248, 0.25);
+    --green: #34d399;
+    --amber: #fbbf24;
+    --purple: #c084fc;
+    --red: #f87171;
+  }
+
+  * { box-sizing: border-box; }
+  html { scroll-behavior: smooth; }
+  body {
+    margin: 0;
+    background: var(--bg);
+    color: var(--text);
+    font-family: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, "Liberation Mono", monospace;
+    line-height: 1.5;
+  }
+
+  /* Sticky Top Navigation Bar */
+  header {
+    position: sticky;
+    top: 0;
+    z-index: 100;
+    background: rgba(11, 15, 23, 0.94);
+    backdrop-filter: blur(8px);
+    border-bottom: 1px solid var(--border);
+    padding: 12px 24px;
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    justify-content: space-between;
+    gap: 12px;
+  }
+
+  .brand-wrap {
+    display: flex;
+    flex-direction: column;
+    gap: 2px;
+  }
+
+  .brand {
+    font-weight: 700;
+    color: var(--accent);
+    letter-spacing: 0.04em;
+    font-size: 0.95rem;
+  }
+
+  .breadcrumb {
+    font-size: 0.76rem;
+    color: var(--muted);
+  }
+
+  .breadcrumb a {
+    color: var(--muted);
+    text-decoration: none;
+  }
+
+  .breadcrumb a:hover {
+    color: var(--accent);
+    text-decoration: underline;
+  }
+
+  .nav-controls {
+    display: flex;
+    gap: 8px;
+    flex-wrap: wrap;
+  }
+
+  button {
+    background: #162032;
+    color: var(--text);
+    border: 1px solid #2d3b55;
+    padding: 6px 12px;
+    border-radius: 6px;
+    font-family: inherit;
+    font-size: 0.82rem;
+    cursor: pointer;
+    transition: all 0.15s ease;
+  }
+
+  button:hover {
+    border-color: var(--accent);
+    background: #1e2d47;
+    box-shadow: 0 0 12px var(--accent-glow);
+  }
+
+  button.primary-top {
+    background: #0c4a6e;
+    border-color: var(--accent);
+    color: #fff;
+    font-weight: 700;
+  }
+
+  main {
+    max-width: 1180px;
+    margin: 0 auto;
+    padding: 24px 16px 80px;
+  }
+
+  .subtitle {
+    color: var(--muted);
+    font-size: 0.88rem;
+    margin-bottom: 18px;
+    text-align: center;
+  }
+
+  /* Interactive ASCII Pyramid Container */
+  .pyramid-wrapper {
+    background: var(--panel);
+    border: 1px solid var(--border);
+    border-radius: 10px;
+    padding: 24px 20px;
+    overflow-x: auto;
+    box-shadow: 0 10px 30px rgba(0, 0, 0, 0.45);
+  }
+
+  pre.ascii-tree {
+    margin: 0 auto;
+    width: fit-content;
+    font-size: 13.5px;
+    line-height: 1.42;
+    color: #cbd5e1;
+    user-select: none;
+  }
+
+  .node-link {
+    display: inline-block;
+    color: var(--accent);
+    font-weight: 700;
+    cursor: pointer;
+    padding: 1px 5px;
+    border-radius: 4px;
+    background: rgba(56, 189, 248, 0.08);
+    border: 1px solid rgba(56, 189, 248, 0.35);
+    transition: all 0.15s ease;
+  }
+
+  .node-link:hover, .node-link.active {
+    background: var(--accent);
+    color: #06101d;
+    box-shadow: 0 0 14px var(--accent-glow);
+  }
+
+  .node-link.green { color: var(--green); border-color: rgba(52, 211, 153, 0.4); background: rgba(52, 211, 153, 0.08); }
+  .node-link.green:hover, .node-link.green.active { background: var(--green); color: #051b11; }
+
+  .node-link.amber { color: var(--amber); border-color: rgba(251, 191, 36, 0.4); background: rgba(251, 191, 36, 0.08); }
+  .node-link.amber:hover, .node-link.amber.active { background: var(--amber); color: #1c1302; }
+
+  .node-link.purple { color: var(--purple); border-color: rgba(192, 132, 252, 0.4); background: rgba(192, 132, 252, 0.08); }
+  .node-link.purple:hover, .node-link.purple.active { background: var(--purple); color: #19072b; }
+
+  .node-link.red { color: var(--red); border-color: rgba(248, 113, 113, 0.4); background: rgba(248, 113, 113, 0.08); }
+  .node-link.red:hover, .node-link.red.active { background: var(--red); color: #240707; }
+
+  /* SME Deep-Dive Panel */
+  #sme-panel {
+    margin-top: 28px;
+    background: var(--panel);
+    border: 1px solid var(--accent);
+    border-radius: 10px;
+    padding: 24px;
+    box-shadow: 0 0 28px rgba(56, 189, 248, 0.12);
+    scroll-margin-top: 82px;
+  }
+
+  .sme-header {
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: space-between;
+    align-items: center;
+    gap: 12px;
+    border-bottom: 1px solid var(--border);
+    padding-bottom: 14px;
+    margin-bottom: 18px;
+  }
+
+  .sme-badge {
+    font-size: 0.75rem;
+    text-transform: uppercase;
+    letter-spacing: 0.08em;
+    padding: 3px 8px;
+    border-radius: 4px;
+    background: rgba(56, 189, 248, 0.15);
+    color: var(--accent);
+    border: 1px solid rgba(56, 189, 248, 0.3);
+  }
+
+  .sme-title {
+    margin: 6px 0 0;
+    font-size: 1.3rem;
+    color: #fff;
+  }
+
+  .sme-summary {
+    color: #d1d5db;
+    font-size: 0.92rem;
+    margin: 0 0 16px;
+  }
+
+  .sme-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(290px, 1fr));
+    gap: 16px;
+    margin-top: 16px;
+  }
+
+  .sme-box {
+    background: #0d131f;
+    border: 1px solid var(--border);
+    border-radius: 8px;
+    padding: 14px 16px;
+  }
+
+  .sme-box h4 {
+    margin: 0 0 8px;
+    font-size: 0.88rem;
+    color: var(--accent);
+    text-transform: uppercase;
+    letter-spacing: 0.04em;
+  }
+
+  .sme-box ul {
+    margin: 0;
+    padding-left: 18px;
+    font-size: 0.86rem;
+    color: #d1d5db;
+  }
+
+  .sme-box li { margin-bottom: 6px; }
+
+  .anchor-box {
+    margin-top: 16px;
+    background: #0d131f;
+    border-left: 3px solid var(--amber);
+    border-top: 1px solid var(--border);
+    border-right: 1px solid var(--border);
+    border-bottom: 1px solid var(--border);
+    border-radius: 6px;
+    padding: 12px 16px;
+    font-size: 0.86rem;
+    color: #e5e7eb;
+  }
+
+  .anchor-box strong {
+    color: var(--amber);
+    display: block;
+    margin-bottom: 4px;
+    text-transform: uppercase;
+    font-size: 0.78rem;
+    letter-spacing: 0.05em;
+  }
+
+  .flow-bar {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 10px;
+    margin-top: 16px;
+    padding-top: 14px;
+    border-top: 1px dashed var(--border);
+    font-size: 0.82rem;
+  }
+
+  .flow-pill {
+    background: #162032;
+    padding: 8px 12px;
+    border-radius: 6px;
+    border: 1px solid #28354d;
+    flex: 1 1 320px;
+  }
+
+  .flow-pill strong { color: var(--green); }
+  .flow-pill.down strong { color: var(--amber); }
+
+  .kbd {
+    background: #1f2937;
+    border: 1px solid #374151;
+    border-radius: 4px;
+    padding: 1px 5px;
+    font-size: 0.75rem;
+    color: #e5e7eb;
+  }
+
+  footer {
+    text-align: center;
+    padding: 20px;
+    border-top: 1px solid var(--border);
+    color: var(--muted);
+    font-size: 0.8rem;
+  }
+
+  footer a {
+    color: var(--accent);
+    text-decoration: none;
+  }
+</style>
+</head>
+<body id="top-of-tree">
+
+<header>
+  <div class="brand-wrap">
+    <div class="brand">◈ 4D ENTERPRISE PYRAMIX // BUILDING VISION</div>
+    <div class="breadcrumb">
+      <a href="https://neih.technology">neih.technology</a> / <span>building-vision</span>
+    </div>
+  </div>
+  <div class="nav-controls">
+    <button onclick="selectNode('apex', true)">[1] Apex</button>
+    <button onclick="selectNode('capital', true)">[2] Capital &amp; FinOps</button>
+    <button onclick="selectNode('human', true)">[3] Human &amp; RACI</button>
+    <button onclick="selectNode('cmdb', true)">[4] Floor &amp; CMDB</button>
+    <button onclick="selectNode('ai', true)">[5] AI-Native Rungs</button>
+    <button onclick="selectNode('ventures', true)">[6] Venture Mesh</button>
+    <button onclick="selectNode('guardrails', true)">[7] Laws &amp; Audit</button>
+    <button class="primary-top" onclick="backToTop()">▲ TOP OF TREE (ESC)</button>
+  </div>
+</header>
+
+<main>
+  <p class="subtitle">
+    Click any highlighted node in the ASCII Pyramix below (or press keys <span class="kbd">1</span>–<span class="kbd">7</span>) to deep-dive into its Subject Matter Expert (SME) architecture, upstream/downstream flows, and governance rules.
+  </p>
+
+  <!-- INTERACTIVE ASCII PYRAMID -->
+  <div class="pyramid-wrapper">
+<pre class="ascii-tree">
+                                    <span class="node-link active" id="node-apex" onclick="selectNode('apex', true)">[ 1. APEX: FOUNDER VISION &amp; DECISION POWER ]</span>
+                                      (First Principles &amp; Status-Quo Disruption)
+                                                         ▲
+                                                        /|\
+                                                       / | \
+                                                      /  |  \
+                            UPSTREAM REALITY         /   |   \         DOWNSTREAM MANDATE
+                         (Telemetry, Drift,         /    |    \       (Capital, Architecture,
+                          Audit &amp; Floor Truth)     /     |     \       Schema &amp; Execution)
+                                                  /      |      \
+                                                 /       |       \
+                                                /        |        \
+                                               /_________|_________\
+                                              /          |          \
