@@ -6,12 +6,17 @@
 <title>Building Vision: The 4D Pyramix CMDB Framework | NEIH</title>
 <meta name="description" content="A platform-agnostic framework for an AI-native, human-governed CMDB: truth from the floor, value to the enterprise.">
 <link rel="canonical" href="https://neih.technology/building-vision.html">
-<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='14' fill='%231f5f8b'/%3E%3Ctext x='32' y='42' text-anchor='middle' font-family='Arial,Helvetica,sans-serif' font-weight='700' font-size='26' fill='%23fff'%3ENE%3C/text%3E%3C/svg%3E">
+<link rel="icon" href="favicon.svg" type="image/svg+xml">
+<link rel="icon" href="favicon-32.png" sizes="32x32" type="image/png">
+<link rel="apple-touch-icon" href="apple-touch-icon.png">
 <meta property="og:type" content="article">
 <meta property="og:site_name" content="New England Innovation Hub">
 <meta property="og:title" content="The 4D Pyramix: an AI-native CMDB that tells the truth">
 <meta property="og:description" content="A platform-agnostic framework for running configuration data as a product, with AI that drafts and humans who approve.">
 <meta property="og:url" content="https://neih.technology/building-vision.html">
+<meta property="og:image" content="https://neih.technology/icon-512.png">
+<meta property="og:image:width" content="512">
+<meta property="og:image:height" content="512">
 <meta name="twitter:card" content="summary">
 <style>
   :root{--bg:#f7f7f5;--card:#fff;--ink:#1d2433;--muted:#5b6475;--accent:#1f5f8b;--line:#e3e5e8;--code:#0f1724;--warm:#8b5a1f}
@@ -20,7 +25,10 @@
   a{color:var(--accent);text-decoration:none} a:hover{text-decoration:underline}
   header{position:sticky;top:0;background:rgba(247,247,245,.95);border-bottom:1px solid var(--line);z-index:10}
   nav{max-width:960px;margin:auto;display:flex;justify-content:space-between;align-items:center;padding:14px 20px;flex-wrap:wrap;gap:8px}
-  nav .brand{font-weight:700;color:var(--ink)}
+  nav .brand{display:flex;align-items:center;gap:10px;font-weight:700;color:var(--ink);line-height:1.1}
+  nav .brand:hover{text-decoration:none}
+  nav .brand img{display:block}
+  nav .brand small{display:block;font-weight:500;color:var(--muted);font-size:.8rem}
   nav ul{list-style:none;display:flex;gap:18px;margin:0;padding:0;flex-wrap:wrap}
   main{max-width:960px;margin:auto;padding:0 20px}
   section{padding:52px 0;border-bottom:1px solid var(--line)}
@@ -76,7 +84,7 @@
 <body>
 <header>
   <nav>
-    <a class="brand" href="index.html">New England Innovation Hub</a>
+    <a class="brand" href="index.html" aria-label="New England Innovation Hub, home"><img src="logo-mark.svg" width="34" height="34" alt=""><span>New England<small>Innovation Hub</small></span></a>
     <ul>
       <li><a href="index.html#services">Services</a></li>
       <li><a href="index.html#about">About</a></li>

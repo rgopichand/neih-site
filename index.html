@@ -6,12 +6,17 @@
 <title>New England Innovation Hub | NEIH© </title>
 <meta name="description" content="NEIH helps IT teams build a configuration record they can trust: CMDB, discovery, integrations and automation, backed by 25 years across ITSM, CMDB and ITOM.">
 <link rel="canonical" href="https://neih.technology/">
-<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='14' fill='%231f5f8b'/%3E%3Ctext x='32' y='42' text-anchor='middle' font-family='Arial,Helvetica,sans-serif' font-weight='700' font-size='26' fill='%23fff'%3ENE%3C/text%3E%3C/svg%3E">
+<link rel="icon" href="favicon.svg" type="image/svg+xml">
+<link rel="icon" href="favicon-32.png" sizes="32x32" type="image/png">
+<link rel="apple-touch-icon" href="apple-touch-icon.png">
 <meta property="og:type" content="website">
 <meta property="og:site_name" content="New England Innovation Hub">
 <meta property="og:title" content="New England Innovation Hub | CMDB, discovery and IT automation">
 <meta property="og:description" content="We help IT teams build a configuration record they can trust: accurate asset data, connected tools and automation that keeps it honest.">
 <meta property="og:url" content="https://neih.technology/">
+<meta property="og:image" content="https://neih.technology/icon-512.png">
+<meta property="og:image:width" content="512">
+<meta property="og:image:height" content="512">
 <meta name="twitter:card" content="summary">
 <style>
   :root{--bg:#f7f7f5;--card:#fff;--ink:#1d2433;--muted:#5b6475;--accent:#1f5f8b;--line:#e3e5e8;--code:#0f1724}
@@ -20,7 +25,10 @@
   a{color:var(--accent);text-decoration:none} a:hover{text-decoration:underline}
   header{position:sticky;top:0;background:rgba(247,247,245,.95);border-bottom:1px solid var(--line);z-index:10}
   nav{max-width:960px;margin:auto;display:flex;justify-content:space-between;align-items:center;padding:14px 20px;flex-wrap:wrap;gap:8px}
-  nav .brand{font-weight:700;color:var(--ink)}
+  nav .brand{display:flex;align-items:center;gap:10px;font-weight:700;color:var(--ink);line-height:1.1}
+  nav .brand:hover{text-decoration:none}
+  nav .brand img{display:block}
+  nav .brand small{display:block;font-weight:500;color:var(--muted);font-size:.8rem}
   nav ul{list-style:none;display:flex;gap:18px;margin:0;padding:0;flex-wrap:wrap}
   main{max-width:960px;margin:auto;padding:0 20px}
   section{padding:56px 0;border-bottom:1px solid var(--line)}
@@ -43,7 +51,7 @@
   footer{max-width:960px;margin:auto;padding:28px 20px;color:var(--muted);font-size:.9rem}
   .grid.g2{grid-template-columns:repeat(auto-fit,minmax(340px,1fr))}
   @media (max-width:420px){ .grid.g2{grid-template-columns:1fr} }
-  .eyebrow{font-size:.78rem;font-weight:700;letter-spacing:.12em;text-transform:uppercase;color:var(--accent);margin:0 0 6px}
+  .eyebrow{text-align:left !important;font-size:.78rem;font-weight:700;letter-spacing:.12em;text-transform:uppercase;color:var(--accent);margin:0 0 6px}
   .section-intro{color:var(--muted);max-width:700px;margin:-6px 0 22px}
   .btn-row{display:flex;gap:12px;flex-wrap:wrap;align-items:center;margin-top:18px}
   .btn-row .btn{margin-top:0}
@@ -143,7 +151,7 @@
 <body>
 <header>
   <nav>
-    <a class="brand" href="#">New England Innovation Hub</a>
+    <a class="brand" href="#" aria-label="New England Innovation Hub, home"><img src="logo-mark.svg" width="34" height="34" alt=""><span>New England<small>Innovation Hub</small></span></a>
     <ul>
       <li><a href="#services">Services</a></li>
       <li><a href="#about">About</a></li>
