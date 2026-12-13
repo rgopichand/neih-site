@@ -449,14 +449,15 @@ Invoke-RestMethod -Uri $uri -Credential $cred `
     var c = new AbortController(), t = setTimeout(function(){ c.abort(); }, ms);
     return fetch(url, { signal: c.signal }).then(function(r){ clearTimeout(t); if(!r.ok) throw new Error(r.status); return r.json(); });
   }
+  // Location lookup: ipwho.is first (more accurate for local providers), ipapi.co as backup
   function lookupIP(){
-    return withTimeout('https://ipapi.co/json/', 4000).then(function(d){
-      if(!d || d.error || !d.ip) throw new Error('ipapi');
-      return { ip: d.ip, city: d.city, region: d.region, regionCode: d.region_code, postal: d.postal, country: d.country_name, loc: [d.city, [d.region, d.postal].filter(Boolean).join(' '), d.country_name].filter(Boolean).join(', '), org: d.org || '' };
+    return withTimeout('https://ipwho.is/', 4000).then(function(d){
+      if(!d || d.success === false || !d.ip) throw new Error('ipwho');
+      return { ip: d.ip, city: d.city, region: d.region, regionCode: d.region_code, postal: d.postal, country: d.country, loc: [d.city, [d.region, d.postal].filter(Boolean).join(' '), d.country].filter(Boolean).join(', '), org: (d.connection && d.connection.isp) || '' };
     }).catch(function(){
-      return withTimeout('https://ipwho.is/', 4000).then(function(d){
-        if(!d || d.success === false) throw new Error('ipwho');
-        return { ip: d.ip, city: d.city, region: d.region, regionCode: d.region_code, postal: d.postal, country: d.country, loc: [d.city, [d.region, d.postal].filter(Boolean).join(' '), d.country].filter(Boolean).join(', '), org: (d.connection && d.connection.isp) || '' };
+      return withTimeout('https://ipapi.co/json/', 4000).then(function(d){
+        if(!d || d.error || !d.ip) throw new Error('ipapi');
+        return { ip: d.ip, city: d.city, region: d.region, regionCode: d.region_code, postal: d.postal, country: d.country_name, loc: [d.city, [d.region, d.postal].filter(Boolean).join(' '), d.country_name].filter(Boolean).join(', '), org: d.org || '' };
       });
     }).catch(function(){ return { ip: 'Unavailable', loc: 'Unavailable', org: '' }; });
   }
