@@ -376,11 +376,26 @@ Invoke-RestMethod -Uri $uri -Credential $cred `
       ts.setAttribute('x', x); ts.setAttribute('dy', i ? step : firstDy); ts.textContent = line; el.appendChild(ts);
     });
   }
+  // Date and time in the visitor's location: time zone from ipwho.is / ipapi.co, and
+  // ipwho.is's clock to correct a device whose clock is wrong. Falls back to the device.
+  function locTime(net){
+    var ms = Date.now() + ((net && net.skew) || 0), at = new Date(ms), tz = net && net.tz;
+    var opts = function(o){ if(tz) o.timeZone = tz; return o; };
+    var dateFmt, timeParts;
+    try {
+      dateFmt = new Intl.DateTimeFormat('en-US', opts({ day: '2-digit', month: 'short', year: 'numeric' })).format(at);
+      timeParts = new Intl.DateTimeFormat('en-US', opts({ hour: 'numeric', minute: '2-digit', hour12: true, timeZoneName: 'short' })).formatToParts(at);
+    } catch(_){                                      // unknown time zone name: use the device's
+      tz = null;
+      dateFmt = new Intl.DateTimeFormat('en-US', { day: '2-digit', month: 'short', year: 'numeric' }).format(at);
+      timeParts = new Intl.DateTimeFormat('en-US', { hour: 'numeric', minute: '2-digit', hour12: true, timeZoneName: 'short' }).formatToParts(at);
+    }
+    var abbr = net && net.tzAbbr && tz ? net.tzAbbr : null;   // e.g. IST rather than GMT+5:30
+    var time = timeParts.map(function(p){ return p.type === 'timeZoneName' && abbr ? abbr : p.value; }).join('');
+    return { date: dateFmt.replace(',', ''), time: time, full: dateFmt + ', ' + time + (tz ? ' (' + tz + ')' : ' (visitor device time)') };
+  }
   function stamp(net){
-    var now = new Date();
-    var d = now.toLocaleDateString('en-US', { day: '2-digit', month: 'short', year: 'numeric' }).replace(',', '');
-    var t = new Intl.DateTimeFormat('en-US', { hour: 'numeric', minute: '2-digit', hour12: true, timeZoneName: 'short' })
-      .formatToParts(now).map(function(p){ return p.value; }).join('');
+    var when = locTime(net), d = when.date, t = when.time;
 
     if(!net || net.ip === 'Unavailable'){           // lookup failed: anonymous postmark
       stEl.classList.add('anon');
@@ -453,11 +468,13 @@ Invoke-RestMethod -Uri $uri -Credential $cred `
   function lookupIP(){
     return withTimeout('https://ipwho.is/', 4000).then(function(d){
       if(!d || d.success === false || !d.ip) throw new Error('ipwho');
-      return { ip: d.ip, city: d.city, region: d.region, regionCode: d.region_code, postal: d.postal, country: d.country, loc: [d.city, [d.region, d.postal].filter(Boolean).join(' '), d.country].filter(Boolean).join(', '), org: (d.connection && d.connection.isp) || '' };
+      var tzo = d.timezone || {}, skew = 0;
+      if(tzo.current_time){ var srv = Date.parse(tzo.current_time); if(!isNaN(srv) && Math.abs(srv - Date.now()) > 120000) skew = srv - Date.now(); }
+      return { tz: tzo.id, tzAbbr: tzo.abbr, skew: skew, ip: d.ip, city: d.city, region: d.region, regionCode: d.region_code, postal: d.postal, country: d.country, loc: [d.city, [d.region, d.postal].filter(Boolean).join(' '), d.country].filter(Boolean).join(', '), org: (d.connection && d.connection.isp) || '' };
     }).catch(function(){
       return withTimeout('https://ipapi.co/json/', 4000).then(function(d){
         if(!d || d.error || !d.ip) throw new Error('ipapi');
-        return { ip: d.ip, city: d.city, region: d.region, regionCode: d.region_code, postal: d.postal, country: d.country_name, loc: [d.city, [d.region, d.postal].filter(Boolean).join(' '), d.country_name].filter(Boolean).join(', '), org: d.org || '' };
+        return { tz: d.timezone, ip: d.ip, city: d.city, region: d.region, regionCode: d.region_code, postal: d.postal, country: d.country_name, loc: [d.city, [d.region, d.postal].filter(Boolean).join(' '), d.country_name].filter(Boolean).join(', '), org: d.org || '' };
       });
     }).catch(function(){ return { ip: 'Unavailable', loc: 'Unavailable', org: '' }; });
   }
@@ -489,7 +506,7 @@ Invoke-RestMethod -Uri $uri -Credential $cred `
         '— User agent': br.ua,
         '— Language / time zone / screen': [br.lang, br.tz, br.screen].filter(Boolean).join(' · '),
         '— Page': location.href,
-        '— Submitted': new Date().toString()
+        '— Submitted': locTime(net).full
       };
       return fetch(ENDPOINT, {
         method: 'POST',
