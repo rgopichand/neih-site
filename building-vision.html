@@ -3,8 +3,16 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Building Vision: The 4D Pyramid CMDB Framework | NEIH</title>
+<title>Building Vision: The 4D Pyramix CMDB Framework | NEIH</title>
 <meta name="description" content="A platform-agnostic framework for an AI-native, human-governed CMDB: truth from the floor, value to the enterprise.">
+<link rel="canonical" href="https://neih.technology/building-vision.html">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='14' fill='%231f5f8b'/%3E%3Ctext x='32' y='42' text-anchor='middle' font-family='Arial,Helvetica,sans-serif' font-weight='700' font-size='26' fill='%23fff'%3ENE%3C/text%3E%3C/svg%3E">
+<meta property="og:type" content="article">
+<meta property="og:site_name" content="New England Innovation Hub">
+<meta property="og:title" content="The 4D Pyramix: an AI-native CMDB that tells the truth">
+<meta property="og:description" content="A platform-agnostic framework for running configuration data as a product, with AI that drafts and humans who approve.">
+<meta property="og:url" content="https://neih.technology/building-vision.html">
+<meta name="twitter:card" content="summary">
 <style>
   :root{--bg:#f7f7f5;--card:#fff;--ink:#1d2433;--muted:#5b6475;--accent:#1f5f8b;--line:#e3e5e8;--code:#0f1724;--warm:#8b5a1f}
   *{box-sizing:border-box}
@@ -51,10 +59,17 @@
   th,td{text-align:left;padding:10px 12px;border-bottom:1px solid var(--line);vertical-align:top}
   th{background:#eef1f4}
   .insp{border:1px dashed var(--warm);background:#fffaf3}
+  #layers .grid .card:last-child{grid-column:1/-1}
+  .rung h3{padding-right:26px}
   .insp .eyebrow{color:var(--warm)}
   .tags{display:flex;flex-wrap:wrap;gap:8px;margin-top:10px}
   .tags span{background:#eaf1f6;color:var(--accent);padding:3px 10px;border-radius:999px;font-size:.82rem}
   footer{max-width:960px;margin:auto;padding:28px 20px;color:var(--muted);font-size:.85rem}
+  .cta{background:var(--accent);color:#fff;border-radius:12px;padding:32px 28px;display:flex;justify-content:space-between;align-items:center;gap:20px;flex-wrap:wrap}
+  .cta h2{margin:0 0 6px;color:#fff}
+  .cta p{margin:0;color:#dbe7f0;max-width:560px}
+  .cta .btn{display:inline-block;padding:10px 18px;border-radius:6px;background:#fff;color:var(--accent);font-weight:600}
+  .cta .btn:hover{text-decoration:none;opacity:.9}
   @media(max-width:600px){.r1,.r2,.r3,.r4{width:100%}.row{flex-direction:column;width:100%}}
 </style>
 </head>
@@ -63,11 +78,13 @@
   <nav>
     <a class="brand" href="index.html">New England Innovation Hub</a>
     <ul>
+      <li><a href="index.html#services">Services</a></li>
       <li><a href="index.html#about">About</a></li>
       <li><a href="index.html#expertise">Expertise</a></li>
-      <li><a href="building-vision.html">Vision</a></li>
+      <li><a href="index.html#ideas">Ideas</a></li>
+      <li><a href="building-vision.html" aria-current="page">Vision</a></li>
       <li><a href="index.html#contact">Contact</a></li>
-      <li><a href="https://mail.neih.technology">Webmail</a></li>
+      <li><a href="index.html#request-info">Request Information</a></li>
     </ul>
   </nav>
 </header>
@@ -77,7 +94,7 @@
     <div class="eyebrow">Building Vision</div>
     <h1>The 4D Pyramix: an AI-native CMDB that tells the truth.</h1>
     <p class="lead">This is a framework for running configuration data as a product. Truth flows up from the physical floor, intent flows down from leadership, and a named human holds the pen.</p>
-    <p class="muted">It isn't tied to a single application/platform/framework. It works with a symphony of orchestrated tools ranging from federated frameworks like ITIL, ITSM, Enterprise Portfolio Management, Monitoring, Operations Management, Security Compliance.</p>
+    <p class="muted">It isn't tied to any one platform. It works across the frameworks and tools an enterprise already runs: ITIL processes, ITSM, enterprise portfolio management, monitoring, operations management and security compliance.</p>
   </section>
 
   <section id="principles">
@@ -222,14 +239,24 @@
   </section>
 
   <section id="inspiration">
-    <div class="card insp">
-      <div class="eyebrow">Inspiration</div>
-      <h3>A multi-venture enterprise as a thought experiment</h3>
-      <p class="muted">The model was stress-tested against the scale of Elon Musk's group of companies, where one CMDB would have to span very different operations:</p>
-      <div class="tags"><span>SpaceX / Starlink: launch &amp; satellite backhaul</span><span>Tesla / Cybercab / Optimus: EVs, robotaxis, grid storage, robotics</span><span>xAI / X: frontier AI compute</span><span>Neuralink: neural interfaces</span><span>DOGE: zero-based efficiency audits</span></div>
-      <p class="muted" style="margin-top:12px;font-size:.85rem">This is for illustration only. It isn't affiliated with, endorsed by or based on internal knowledge of any of these organizations.</p>
-    </div>
-  </section>
+<div class="card insp">
+<div class="eyebrow">Stress test</div>
+<h3>Could one CMDB run a multi-venture enterprise?</h3>
+<p class="muted">The model was tested against a thought experiment: a single group of companies whose CMDB would have to span very different operations, each with its own regulators, physics and pace of change:</p>
+<div class="tags"><span>Launch and satellite networks</span><span>Electric vehicles and grid storage</span><span>Autonomous mobility and robotics</span><span>Frontier AI compute</span><span>Medical devices</span><span>Zero-based efficiency audits</span></div>
+<p class="muted" style="margin-top:12px">If the seven layers hold across all of these at once, they hold for a single enterprise too.</p>
+</div>
+</section>
+
+<section id="next">
+<div class="cta">
+<div>
+<h2>Want to see where your CMDB stands?</h2>
+<p>A Blind Spot Assessment maps your current record against the seven layers, and shows where to start.</p>
+</div>
+<a class="btn" href="index.html#request-info">Request Information</a>
+</div>
+</section>
 </main>
 
 <footer>© NEIH Technology · New England Innovation Hub · Framework draft, December 2026 · No cookies, no tracking · <a href="privacy.html">Privacy Policy</a></footer>

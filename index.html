@@ -4,7 +4,15 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>New England Innovation Hub | NEIH© </title>
-<meta name="description" content="IT infrastructure and automation leader with 25 years in ITSM, CMDB, ITOM and Enterprise Integrations.">
+<meta name="description" content="NEIH helps IT teams build a configuration record they can trust: CMDB, discovery, integrations and automation, backed by 25 years across ITSM, CMDB and ITOM.">
+<link rel="canonical" href="https://neih.technology/">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='14' fill='%231f5f8b'/%3E%3Ctext x='32' y='42' text-anchor='middle' font-family='Arial,Helvetica,sans-serif' font-weight='700' font-size='26' fill='%23fff'%3ENE%3C/text%3E%3C/svg%3E">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="New England Innovation Hub">
+<meta property="og:title" content="New England Innovation Hub | CMDB, discovery and IT automation">
+<meta property="og:description" content="We help IT teams build a configuration record they can trust: accurate asset data, connected tools and automation that keeps it honest.">
+<meta property="og:url" content="https://neih.technology/">
+<meta name="twitter:card" content="summary">
 <style>
   :root{--bg:#f7f7f5;--card:#fff;--ink:#1d2433;--muted:#5b6475;--accent:#1f5f8b;--line:#e3e5e8;--code:#0f1724}
   *{box-sizing:border-box}
@@ -33,6 +41,32 @@
   pre{background:var(--code);color:#e6edf3;padding:14px;border-radius:6px;overflow-x:auto;font-size:.82rem;margin:12px 0 0}
   .muted{color:var(--muted)}
   footer{max-width:960px;margin:auto;padding:28px 20px;color:var(--muted);font-size:.9rem}
+  .grid.g2{grid-template-columns:repeat(auto-fit,minmax(340px,1fr))}
+  @media (max-width:420px){ .grid.g2{grid-template-columns:1fr} }
+  .eyebrow{font-size:.78rem;font-weight:700;letter-spacing:.12em;text-transform:uppercase;color:var(--accent);margin:0 0 6px}
+  .section-intro{color:var(--muted);max-width:700px;margin:-6px 0 22px}
+  .btn-row{display:flex;gap:12px;flex-wrap:wrap;align-items:center;margin-top:18px}
+  .btn-row .btn{margin-top:0}
+  .btn.ghost{background:transparent;color:var(--accent);border:1.5px solid var(--accent)}
+  .card .more{display:inline-block;margin-top:10px;font-weight:600}
+  .card p{margin:0}
+  .service h3{display:flex;gap:10px;align-items:baseline}
+  .service .num{color:var(--accent);font-weight:700;font-size:.9rem}
+  .service .for{font-size:.88rem;color:var(--muted);margin-top:10px;border-top:1px solid var(--line);padding-top:10px}
+  .steps{display:grid;grid-template-columns:repeat(auto-fit,minmax(200px,1fr));gap:0;margin-top:26px;border:1px solid var(--line);border-radius:8px;background:var(--card)}
+  .steps div{padding:16px 18px;border-right:1px solid var(--line)}
+  .steps div:last-child{border-right:0}
+  .steps b{display:block;color:var(--accent);font-size:.78rem;letter-spacing:.1em;text-transform:uppercase;margin-bottom:4px}
+  .steps span{font-size:.93rem}
+  @media (max-width:640px){ .steps div{border-right:0;border-bottom:1px solid var(--line)} .steps div:last-child{border-bottom:0} }
+  .outcomes{display:grid;grid-template-columns:repeat(auto-fit,minmax(200px,1fr));gap:18px}
+  .outcomes div{background:var(--card);border:1px solid var(--line);border-radius:8px;padding:18px}
+  .outcomes b{display:block;font-size:1.5rem;color:var(--accent);line-height:1.2}
+  .outcomes span{color:var(--muted);font-size:.92rem}
+  .cta{background:var(--accent);color:#fff;border-radius:12px;padding:32px 28px;margin:56px 0 0;display:flex;justify-content:space-between;align-items:center;gap:20px;flex-wrap:wrap}
+  .cta h2{margin:0 0 6px;color:#fff}
+  .cta p{margin:0;color:#dbe7f0;max-width:560px}
+  .cta .btn{background:#fff;color:var(--accent);margin-top:0}
   /* Justified body text; headings/titles keep their default alignment */
   main p, main li{text-align:justify;text-justify:inter-word;hyphens:auto;-webkit-hyphens:auto}
   /* Request Information dialog */
@@ -111,6 +145,7 @@
   <nav>
     <a class="brand" href="#">New England Innovation Hub</a>
     <ul>
+      <li><a href="#services">Services</a></li>
       <li><a href="#about">About</a></li>
       <li><a href="#expertise">Expertise</a></li>
       <li><a href="#ideas">Ideas</a></li>
@@ -123,9 +158,13 @@
 
 <main>
   <section>
+    <p class="eyebrow">CMDB · Discovery · Integration · Automation</p>
     <h1>Making IT operations visible, connected and automated.</h1>
-    <p class="lead">An IT infrastructure and automation leader with 25 years across ITSM, CMDB, ITOM and end-to-end enterprise integrations. I build the plumbing that keeps asset data accurate and teams out of spreadsheets.</p>
-    <a class="btn" href="#contact">Get in touch</a>
+    <p class="lead">We help IT teams build a configuration record they can trust: accurate asset data, connected tools and automation that keeps it honest. Our work draws on 25 years across ITSM, CMDB, ITOM and end-to-end enterprise integrations.</p>
+    <div class="btn-row">
+      <a class="btn rfi-link" href="#request-info">Request Information</a>
+      <a class="btn ghost" href="building-vision.html">Explore the 4D Pyramix</a>
+    </div>
     <div class="stats">
       <div><b>25</b><span>years in IT</span></div>
       <div><b>15+</b><span>IT domains covered</span></div>
@@ -133,33 +172,68 @@
     </div>
   </section>
 
+  <section id="services">
+    <p class="eyebrow">Services</p>
+    <h2>How we help</h2>
+    <p class="section-intro">Focused engagements that turn configuration data into something Incident, Change, Security and Finance can rely on.</p>
+    <div class="grid g2">
+      <div class="card service">
+        <h3><span class="num">01</span>CMDB Blind Spot Assessment</h3>
+        <p>A focused health check of where your records and reality disagree, what that gap costs, and a prioritized plan to close it.</p>
+        <p class="for">For teams that suspect their CMDB can't be trusted, or are planning a ServiceNow upgrade or migration.</p>
+      </div>
+      <div class="card service">
+        <h3><span class="num">02</span>Discovery &amp; integration build-out</h3>
+        <p>ServiceNow Discovery and Service Mapping, Device42, NetBox, AWS and Nutanix discovery, and automated intake from purchase order to CI record.</p>
+        <p class="for">For teams still keying in assets by hand or reconciling spreadsheets.</p>
+      </div>
+      <div class="card service">
+        <h3><span class="num">03</span>Vulnerability context</h3>
+        <p>Combine CVE/NVD and CISA KEV feeds with the CMDB, so every vulnerability is tied to the assets, services and owners it affects.</p>
+        <p class="for">For security and operations teams who need to fix what is exploited and exposed first.</p>
+      </div>
+      <div class="card service">
+        <h3><span class="num">04</span>AI-ready CMDB roadmap</h3>
+        <p>A practical plan, based on our <a href="building-vision.html">4D Pyramix</a> framework, for letting AI agents use your CMDB safely, with clear ownership and measurable trust.</p>
+        <p class="for">For leaders preparing operations for AI agents and automation.</p>
+      </div>
+    </div>
+    <div class="steps" aria-label="How an engagement works">
+      <div><b>1 · Assess</b><span>Measure where the record and reality disagree.</span></div>
+      <div><b>2 · Design</b><span>Agree the data model, sources of truth and owners.</span></div>
+      <div><b>3 · Build</b><span>Discovery, integrations and automation that keep data current.</span></div>
+      <div><b>4 · Hand over</b><span>Runbooks, KPIs and a team that can run it without us.</span></div>
+    </div>
+  </section>
+
   <section id="about">
-    <h2>About</h2>
-    <p>My career started hands-on with servers and networks and grew into connecting every part of IT operations. Today I focus on ServiceNow, discovery and integrations.</p>
+    <p class="eyebrow">About</p>
+    <h2>Built from the console up</h2>
+    <p>New England Innovation Hub grew out of 25 years of hands-on IT work, starting with servers and networks and growing into connecting every part of IT operations. Today we focus on ServiceNow, discovery and integrations, and on making the CMDB a product its users can trust.</p>
     <div class="grid">
       <div class="card">
-        <h3>What I do</h3>
+        <h3>What we do</h3>
         <ul>
           <li>Keep the CMDB accurate with discovery and integrations</li>
           <li>Automate asset intake, from purchase order to CI record</li>
           <li>Connect vulnerability data to the assets that carry it</li>
-          <li>Turn manual ops tasks into repeatable scripts</li>
+          <li>Turn manual operations tasks into repeatable automation</li>
         </ul>
       </div>
       <div class="card">
-        <h3>How I work</h3>
+        <h3>How we work</h3>
         <ul>
           <li>Start from the data model, then the tooling</li>
-          <li>Automate the boring parts first</li>
+          <li>Automate the repetitive work first</li>
           <li>Build for the people who run it after go-live</li>
-          <li>Measure: if it isn't visible, it isn't done</li>
+          <li>Measure it: if it isn't visible, it isn't done</li>
         </ul>
       </div>
       <div class="card">
-        <h3>Where I've worked across IT</h3>
+        <h3>Experience across IT</h3>
         <ul>
           <li>Linux, Windows and network administration</li>
-          <li>Monitoring: servers, network, apps, databases, firewalls, cloud</li>
+          <li>Monitoring: servers, network, applications, databases, firewalls, cloud</li>
           <li>Security operations, IAM and MDM</li>
           <li>DevOps, HRSD, CSM/FSM, capex/opex cost management</li>
         </ul>
@@ -168,8 +242,9 @@
   </section>
 
   <section id="expertise">
-    <h2>Expertise</h2>
-    <div class="grid">
+    <p class="eyebrow">Expertise</p>
+    <h2>Platforms and practices</h2>
+    <div class="grid g2">
       <div class="card">
         <h3>ServiceNow</h3>
         <ul>
@@ -210,52 +285,67 @@
     </div>
   </section>
 
+  <section id="outcomes">
+    <p class="eyebrow">Outcomes</p>
+    <h2>What we work toward</h2>
+    <p class="section-intro">Every engagement is measured against targets like these, agreed with you at the start.</p>
+    <div class="outcomes">
+      <div><b>&lt; 30 days</b><span>maximum age of any open drift between record and reality</span></div>
+      <div><b>100%</b><span>of changes traceable to the CIs they touch</span></div>
+      <div><b>0</b><span>assets keyed in by hand once intake is automated</span></div>
+      <div><b>Exploited first</b><span>vulnerabilities ranked by real exposure, not just severity</span></div>
+    </div>
+  </section>
+
   <section id="ideas">
-    <h2>Ideas &amp; Notes</h2>
-    <p class="muted">Things I'm building or thinking about. Updated as they evolve.</p>
-    <div class="grid">
+    <p class="eyebrow">Ideas &amp; Notes</p>
+    <h2>What we're building and thinking about</h2>
+    <p class="section-intro">Working ideas, updated as they evolve.</p>
+    <div class="grid g2">
       <div class="card">
-        <h3>Change Compliance to Operations Visibility</h3>
+        <h3>Change as the connecting thread</h3>
         <ul>
-          <li>Linking change records to the services, assets and teams they touch.</li>
-          <li>Recent unauthorized change processes stop at approval.</li>
-          <li>Link each change to the CIs, incidents and services it touches.</li>
-          <li>Result: see the upstream cause and downstream impact in one dynamic view.</li>
+          <li>Most change processes stop at approval</li>
+          <li>Link each change to the CIs, incidents and services it touches</li>
+          <li>See upstream causes and downstream impact in one view</li>
         </ul>
       </div>
       <div class="card">
-        <h3>Self-healing CMDB From purchase order to CMDB</h3>
+        <h3>A self-healing CMDB, from purchase order to CI</h3>
         <ul>
-          <li>Discovery and procurement data reconciling assets automatically.</li>
-          <li>Create or update asset record lifecycle with serials and warranty.</li>
-          <li>Vendor Management Regulation with dynamic supply chain security mandates.</li>
-          <li>No re-keying, fewer orphan assets</li>
+          <li>Discovery and procurement data reconcile assets automatically</li>
+          <li>Asset records carry serial numbers and warranty from day one</li>
+          <li>Supplier data supports supply-chain security requirements</li>
+          <li>No re-keying, and fewer orphaned assets</li>
         </ul>
       </div>
       <div class="card">
-        <h3>CVE to CI with context in minutes</h3>
+        <h3>From CVE to CI in minutes</h3>
         <ul>
-          <li>Combine CVE/NVD and CISA KEV feeds.</li>
-          <li>Match them to real assets in the CMDB.</li>
-          <li>Fix what is exploited and exposed first.</li>
+          <li>Combine CVE/NVD and CISA KEV feeds</li>
+          <li>Match them to real assets in the CMDB</li>
+          <li>Fix what is exploited and exposed first</li>
         </ul>
       </div>
       <div class="card">
-        <h3>Snippet: query CMDB servers</h3>
-        <p class="muted">A quick PowerShell call to the ServiceNow Table API.</p>
-<pre>$cred = Get-Credential
-$uri  = "https://&lt;instance&gt;.service-now.com/api/now/table/cmdb_ci_server" +
-        "?sysparm_fields=name,ip_address,os&amp;sysparm_limit=10"
-Invoke-RestMethod -Uri $uri -Credential $cred `
-  -Headers @{Accept="application/json"} |
-  Select-Object -ExpandProperty result</pre>
+        <h3>An AI-native CMDB</h3>
+        <p>What changes when AI agents read and propose updates to the CMDB, and why a named human should still approve every write.</p>
+        <a class="more" href="building-vision.html">Read the 4D Pyramix framework →</a>
       </div>
+    </div>
+    <div class="cta">
+      <div>
+        <h2>Not sure how far to trust your CMDB?</h2>
+        <p>Start with a Blind Spot Assessment. We'll show where the record and reality disagree, and what to fix first.</p>
+      </div>
+      <a class="btn rfi-link" href="#request-info">Request Information</a>
     </div>
   </section>
 
   <section id="contact">
-    <h2>Contact</h2>
-    <p>Open to conversations about CMDB, automation, integrations and new opportunities.</p>
+    <p class="eyebrow">Contact</p>
+    <h2>Let's talk</h2>
+    <p>We're open to conversations about CMDB, automation, integrations and new opportunities.</p>
     <ul>
       <li>Email: use the <a href="#request-info" class="rfi-link">Request Information form</a></li>
       <li>LinkedIn: <a href="https://www.linkedin.com/in/neih">linkedin.com/in/neih</a></li>
