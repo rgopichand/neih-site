@@ -127,7 +127,7 @@
   .rfi .actions{justify-content:space-between;align-items:flex-end}
   .rfi .send-wrap{display:flex;gap:10px;align-items:center}
   .rfi .stamp-slot{position:relative;height:0}
-  .rfi .roundstamp{position:absolute;top:10px;left:6px;width:112px;height:112px;transform:rotate(-12deg);visibility:hidden;z-index:1;
+  .rfi .roundstamp{position:absolute;top:-22px;left:-4px;width:156px;height:156px;transform:rotate(-12deg);visibility:hidden;z-index:1;
     color:#6e7d85;opacity:.92;pointer-events:none;user-select:none;mix-blend-mode:multiply}
   .rfi .roundstamp svg{display:block;width:100%;height:100%;overflow:visible}
   .rfi .roundstamp text{fill:currentColor;font-family:"Roboto Condensed","Arial Narrow","Helvetica Neue",Arial,sans-serif;
@@ -146,7 +146,7 @@
   .rfi .roundstamp.show{visibility:visible;animation:stamp-in .45s cubic-bezier(.2,1.4,.4,1) both}
   @keyframes stamp-in{0%{opacity:0;transform:rotate(-24deg) scale(1.7)}100%{opacity:.92;transform:rotate(-12deg) scale(1)}}
   .rfi .note{transition:opacity .3s;position:absolute;right:5.5%;bottom:7.5%;max-width:46%;margin:0;text-align:right} .rfi.sent .note{opacity:0}
-  @media (max-width:640px){ .rfi .note{position:static;max-width:none;margin:14px 0 0} .rfi .status.ok{font-size:.85rem} .rfi .stamp-slot.show{height:auto;display:flex;justify-content:center;padding:10px 0 2px} .rfi .roundstamp{position:relative;top:auto;left:auto;width:104px;height:104px} .rfi.sent .note{display:none} }
+  @media (max-width:640px){ .rfi .note{position:static;max-width:none;margin:14px 0 0} .rfi .status.ok{font-size:.85rem} .rfi .stamp-slot.show{height:auto;display:flex;justify-content:center;margin:-22px 0 -26px} .rfi .roundstamp{position:relative;top:auto;left:auto;width:150px;height:150px} .rfi.sent .note{display:none} }
   .rfi .hp{position:absolute;left:-9999px;width:1px;height:1px;overflow:hidden}
 </style>
 </head>
@@ -565,26 +565,32 @@
     var c = new AbortController(), t = setTimeout(function(){ c.abort(); }, ms);
     return fetch(url, { signal: c.signal }).then(function(r){ clearTimeout(t); if(!r.ok) throw new Error(r.status); return r.json(); });
   }
-  // Location lookup: ipwho.is first (more accurate for local providers), ipapi.co as backup
+  // Location lookup: ask ipwho.is and ipapi.co at the same time; prefer ipwho.is (more accurate
+  // for local providers) and use ipapi.co only if ipwho.is fails. Each gives up after 2.5 s.
+  var LOOKUP_MS = 2500;
+  function fromIpwho(d){
+    if(!d || d.success === false || !d.ip) throw new Error('ipwho');
+    var tzo = d.timezone || {}, skew = 0;
+    if(tzo.current_time){ var srv = Date.parse(tzo.current_time); if(!isNaN(srv) && Math.abs(srv - Date.now()) > 120000) skew = srv - Date.now(); }
+    return { tz: tzo.id, tzAbbr: tzo.abbr, skew: skew, ip: d.ip, city: d.city, region: d.region, regionCode: d.region_code, postal: d.postal, country: d.country, loc: [d.city, [d.region, d.postal].filter(Boolean).join(' '), d.country].filter(Boolean).join(', '), org: (d.connection && d.connection.isp) || '' };
+  }
+  function fromIpapi(d){
+    if(!d || d.error || !d.ip) throw new Error('ipapi');
+    return { tz: d.timezone, ip: d.ip, city: d.city, region: d.region, regionCode: d.region_code, postal: d.postal, country: d.country_name, loc: [d.city, [d.region, d.postal].filter(Boolean).join(' '), d.country_name].filter(Boolean).join(', '), org: d.org || '' };
+  }
   function lookupIP(){
-    return withTimeout('https://ipwho.is/', 4000).then(function(d){
-      if(!d || d.success === false || !d.ip) throw new Error('ipwho');
-      var tzo = d.timezone || {}, skew = 0;
-      if(tzo.current_time){ var srv = Date.parse(tzo.current_time); if(!isNaN(srv) && Math.abs(srv - Date.now()) > 120000) skew = srv - Date.now(); }
-      return { tz: tzo.id, tzAbbr: tzo.abbr, skew: skew, ip: d.ip, city: d.city, region: d.region, regionCode: d.region_code, postal: d.postal, country: d.country, loc: [d.city, [d.region, d.postal].filter(Boolean).join(' '), d.country].filter(Boolean).join(', '), org: (d.connection && d.connection.isp) || '' };
-    }).catch(function(){
-      return withTimeout('https://ipapi.co/json/', 4000).then(function(d){
-        if(!d || d.error || !d.ip) throw new Error('ipapi');
-        return { tz: d.timezone, ip: d.ip, city: d.city, region: d.region, regionCode: d.region_code, postal: d.postal, country: d.country_name, loc: [d.city, [d.region, d.postal].filter(Boolean).join(' '), d.country_name].filter(Boolean).join(', '), org: d.org || '' };
-      });
-    }).catch(function(){ return { ip: 'Unavailable', loc: 'Unavailable', org: '' }; });
+    var who = withTimeout('https://ipwho.is/', LOOKUP_MS).then(fromIpwho);
+    var api = withTimeout('https://ipapi.co/json/', LOOKUP_MS).then(fromIpapi);
+    api.catch(function(){});                         // avoid unhandled-rejection noise
+    return who.catch(function(){ return api; })
+              .catch(function(){ return { ip: 'Unavailable', loc: 'Unavailable', org: '' }; });
   }
 
   form.addEventListener('submit', function(e){
     e.preventDefault();
     if(document.getElementById('rfi-hp').value) return;               // bot trap
     if(!form.checkValidity()){ form.reportValidity(); return; }
-    submit.disabled = true; setStatus('Sending…'); hideStamp();
+    submit.disabled = true; setStatus(netPromise ? 'Sending…' : 'Stamping your postmark…'); hideStamp();
     var delivered = false;
     var sentNet = null;
 
@@ -609,11 +615,14 @@
         '— Page': location.href,
         '— Submitted': locTime(net).full
       };
+      setStatus('Sending…');
+      var ctl = new AbortController(), limit = setTimeout(function(){ ctl.abort(); }, 15000);   // don't hang forever
       return fetch(ENDPOINT, {
         method: 'POST',
         headers: { 'Content-Type': 'application/json', 'Accept': 'application/json' },
-        body: JSON.stringify(payload)
-      });
+        body: JSON.stringify(payload),
+        signal: ctl.signal
+      }).then(function(r){ clearTimeout(limit); return r; }, function(err){ clearTimeout(limit); throw err; });
     }).then(function(r){
       return r.json().catch(function(){ return {}; }).then(function(d){
         if(!r.ok || d.success === false || d.success === 'false') throw new Error(d.message || r.status);
