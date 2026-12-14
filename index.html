@@ -616,13 +616,17 @@
         '— Submitted': locTime(net).full
       };
       setStatus('Sending…');
-      var ctl = new AbortController(), limit = setTimeout(function(){ ctl.abort(); }, 15000);   // don't hang forever
+      // FormSubmit can be slow to reply: reassure the visitor instead of cutting it off.
+      var ctl = new AbortController();
+      var slow = setTimeout(function(){ setStatus('Still sending… the mail service is taking its time.'); }, 6000);
+      var limit = setTimeout(function(){ ctl.abort(); }, 90000);                   // only give up after 90 s
+      function done(){ clearTimeout(slow); clearTimeout(limit); }
       return fetch(ENDPOINT, {
         method: 'POST',
         headers: { 'Content-Type': 'application/json', 'Accept': 'application/json' },
         body: JSON.stringify(payload),
         signal: ctl.signal
-      }).then(function(r){ clearTimeout(limit); return r; }, function(err){ clearTimeout(limit); throw err; });
+      }).then(function(r){ done(); return r; }, function(err){ done(); throw err; });
     }).then(function(r){
       return r.json().catch(function(){ return {}; }).then(function(d){
         if(!r.ok || d.success === false || d.success === 'false') throw new Error(d.message || r.status);
@@ -631,7 +635,8 @@
       delivered = true;                              // keep what was entered on screen
       setStatus('Thank you, your message has been sent.', 'ok');
       showStamp(sentNet);
-    }).catch(function(){
+    }).catch(function(err){
+      if(window.console) console.warn('Request Information send failed:', err && (err.name === 'AbortError' ? 'no reply from the mail service in 90 s' : err.message));
       setStatus('Sorry, it could not be sent. Please try again shortly, or reach out on LinkedIn.', 'err');
     }).then(function(){ submit.disabled = delivered; });   // stays off after success to avoid duplicates
   });
