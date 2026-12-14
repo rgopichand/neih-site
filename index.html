@@ -428,6 +428,10 @@
 (function(){
   // FormSubmit private alias (stands in for the delivery address, which stays out of the page)
   var ENDPOINT = 'https://formsubmit.co/ajax/312c6093d7549c366b610566529cfae9';
+  // Web3Forms access key (public by design). When set, Web3Forms is tried first (fast) and
+  // FormSubmit is the backup. Leave empty to use FormSubmit only.
+  var W3F_KEY = '';
+  var W3F_ENDPOINT = 'https://api.web3forms.com/submit';
   var MAX = 1000;
   var dlg = document.getElementById('rfi'), form = document.getElementById('rfi-form');
   var msg = document.getElementById('rfi-message'), count = document.getElementById('rfi-count');
@@ -587,6 +591,74 @@
               .catch(function(){ return { ip: 'Unavailable', loc: 'Unavailable', org: '' }; });
   }
 
+  // ---- Delivery -------------------------------------------------------------------------
+  // Requests are sent as plain form data with keepalive, so the browser finishes them even
+  // if the visitor closes the tab or leaves the page right after pressing Send.
+  var pending = null;                       // a send waiting for the location lookup
+
+  function fields(net){
+    var br = browserInfo();
+    return {
+      'Name': val('rfi-name'),
+      'Phone': val('rfi-phone') || '(not given)',
+      'Email': val('rfi-email'),
+      'Message': msg.value.trim().slice(0, MAX),
+      // Footer: requester details
+      '— Requester IP': net.ip + (net.org ? ' (' + net.org + ')' : ''),
+      '— Requester location': net.loc,
+      '— Browser': br.summary,
+      '— User agent': br.ua,
+      '— Language / time zone / screen': [br.lang, br.tz, br.screen].filter(Boolean).join(' · '),
+      '— Page': location.href,
+      '— Submitted': locTime(net).full
+    };
+  }
+  function postTo(url, data){
+    var ctl = new AbortController(), limit = setTimeout(function(){ ctl.abort(); }, 90000);
+    var body = new URLSearchParams();
+    Object.keys(data).forEach(function(k){ body.append(k, data[k]); });
+    return fetch(url, { method: 'POST', headers: { 'Accept': 'application/json' }, body: body, keepalive: true, signal: ctl.signal })
+      .then(function(r){
+        return r.json().catch(function(){ return {}; }).then(function(d){
+          clearTimeout(limit);
+          if(!r.ok || d.success === false || d.success === 'false') throw new Error(d.message || r.status);
+        });
+      }, function(err){ clearTimeout(limit); throw err; });
+  }
+  function viaFormSubmit(f){
+    return postTo(ENDPOINT, Object.assign({ _subject: 'Request Information: ' + f.Name, _template: 'table', _captcha: 'false', _replyto: f.Email }, f));
+  }
+  function viaWeb3Forms(f){
+    return postTo(W3F_ENDPOINT, Object.assign({ access_key: W3F_KEY, subject: 'Request Information: ' + f.Name, from_name: 'NEIH website', replyto: f.Email }, f));
+  }
+  function post(f){
+    if(!W3F_KEY) return viaFormSubmit(f);
+    return viaWeb3Forms(f).catch(function(err){
+      if(window.console) console.warn('Web3Forms failed, trying FormSubmit:', err && err.message);
+      return viaFormSubmit(f);
+    });
+  }
+  function deliver(job, net, onScreen){
+    job.sent = true; if(pending === job) pending = null;
+    var f = fields(net);
+    if(onScreen){ inFlight = true; setStatus('Thank you, your message is on its way.', 'ok'); showStamp(net); }
+    post(f).then(function(){
+      inFlight = false;
+      setStatus('Thank you, your message has been sent.', 'ok');
+      submit.disabled = true;                        // stays off after success to avoid duplicates
+    }).catch(function(err){
+      inFlight = false;
+      if(window.console) console.warn('Request Information send failed:', err && (err.name === 'AbortError' ? 'no reply from the mail service in 90 s' : err.message));
+      hideStamp();
+      setStatus('Sorry, it could not be sent. Please try again shortly, or reach out on LinkedIn.', 'err');
+      submit.disabled = false;
+    });
+  }
+  // Leaving before the location lookup finished: send at once without it rather than lose the message.
+  window.addEventListener('pagehide', function(){
+    if(pending && !pending.sent) deliver(pending, { ip: 'Not looked up (visitor left the page)', loc: 'Not looked up', org: '' }, false);
+  });
+
   form.addEventListener('submit', function(e){
     e.preventDefault();
     if(document.getElementById('rfi-hp').value) return;               // bot trap
@@ -594,53 +666,9 @@
     submit.disabled = true; setStatus('Stamping your postmark…'); hideStamp();
     // The postmark is stamped as soon as the location is known (2.5 s at most); the email
     // itself keeps travelling in the background, however slow the mail service is.
-    getNet().then(function(net){
-      var br = browserInfo();
-      var payload = {
-        _subject: 'Request Information: ' + val('rfi-name'),
-        _template: 'table',
-        _captcha: 'false',
-        _replyto: val('rfi-email'),
-        'Name': val('rfi-name'),
-        'Phone': val('rfi-phone') || '(not given)',
-        'Email': val('rfi-email'),
-        'Message': msg.value.trim().slice(0, MAX),
-        // Footer: requester details
-        '— Requester IP': net.ip + (net.org ? ' (' + net.org + ')' : ''),
-        '— Requester location': net.loc,
-        '— Browser': br.summary,
-        '— User agent': br.ua,
-        '— Language / time zone / screen': [br.lang, br.tz, br.screen].filter(Boolean).join(' · '),
-        '— Page': location.href,
-        '— Submitted': locTime(net).full
-      };
-      inFlight = true;
-      setStatus('Thank you, your message is on its way.', 'ok');
-      showStamp(net);
-
-      var ctl = new AbortController();
-      var limit = setTimeout(function(){ ctl.abort(); }, 90000);        // background send gives up after 90 s
-      fetch(ENDPOINT, {
-        method: 'POST',
-        headers: { 'Content-Type': 'application/json', 'Accept': 'application/json' },
-        body: JSON.stringify(payload),
-        signal: ctl.signal
-      }).then(function(r){
-        return r.json().catch(function(){ return {}; }).then(function(d){
-          if(!r.ok || d.success === false || d.success === 'false') throw new Error(d.message || r.status);
-        });
-      }).then(function(){
-        clearTimeout(limit); inFlight = false;
-        setStatus('Thank you, your message has been sent.', 'ok');
-        submit.disabled = true;                      // stays off after success to avoid duplicates
-      }).catch(function(err){
-        clearTimeout(limit); inFlight = false;
-        if(window.console) console.warn('Request Information send failed:', err && (err.name === 'AbortError' ? 'no reply from the mail service in 90 s' : err.message));
-        hideStamp();
-        setStatus('Sorry, it could not be sent. Please try again shortly, or reach out on LinkedIn.', 'err');
-        submit.disabled = false;
-      });
-    });
+    var job = { sent: false };
+    pending = job;
+    getNet().then(function(net){ if(!job.sent) deliver(job, net, true); });
   });
 })();
 </script>
