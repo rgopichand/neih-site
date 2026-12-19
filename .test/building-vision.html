@@ -21,6 +21,7 @@
 <meta property="og:image:width" content="512">
 <meta property="og:image:height" content="512">
 <meta name="twitter:card" content="summary">
+<meta name="theme-color" content="#1f5f8b">
 <style>
   :root{--bg:#f7f7f5;--card:#fff;--ink:#1d2433;--muted:#5b6475;--accent:#1f5f8b;--line:#e3e5e8;--code:#0f1724;--warm:#8b5a1f}
   *{box-sizing:border-box}
@@ -82,15 +83,31 @@
   .cta p{margin:0;color:#dbe7f0;max-width:560px}
   .cta .btn{display:inline-block;padding:10px 18px;border-radius:6px;background:#fff;color:var(--accent);font-weight:600}
   .cta .btn:hover{text-decoration:none;opacity:.9}
+  .skip{position:absolute;left:-9999px;top:8px;background:var(--accent);color:#fff;padding:8px 14px;border-radius:6px;z-index:20}
+  .skip:focus{left:12px}
+  a:focus-visible{outline:2px solid var(--accent);outline-offset:2px;border-radius:3px}
+  .toc{display:flex;flex-wrap:wrap;gap:8px;margin-top:22px;padding:0;list-style:none}
+  .toc a{display:inline-block;border:1px solid var(--line);background:var(--card);border-radius:999px;padding:4px 12px;font-size:.85rem}
+  .table-wrap{overflow-x:auto;margin-top:18px}
+  .table-wrap table{margin-top:0;min-width:560px}
+  table caption{text-align:left;color:var(--muted);font-size:.85rem;padding-bottom:6px}
+  .start{counter-reset:s;display:grid;grid-template-columns:repeat(auto-fit,minmax(190px,1fr));gap:18px;margin-top:20px}
+  .start .card{position:relative;padding-top:42px}
+  .start .card::before{counter-increment:s;content:counter(s);position:absolute;top:12px;left:20px;width:24px;height:24px;border-radius:50%;
+    background:var(--accent);color:#fff;font-weight:700;font-size:.85rem;display:flex;align-items:center;justify-content:center}
+  dl.gloss{display:grid;grid-template-columns:max-content 1fr;gap:8px 18px;margin:20px 0 0}
+  dl.gloss dt{font-weight:700} dl.gloss dd{margin:0;color:var(--muted)}
+  @media(max-width:600px){dl.gloss{grid-template-columns:1fr} dl.gloss dd{margin-bottom:8px}}
   @media(max-width:600px){.r1,.r2,.r3,.r4{width:100%}.row{flex-direction:column;width:100%}}
 </style>
 </head>
 <body>
+<a class="skip" href="#main">Skip to content</a>
 <!-- TEST-ONLY:START -->
 <div id="test-banner" role="note" style="background:#8b5a1f;color:#fff;font:600 .85rem/1.4 system-ui,sans-serif;padding:8px 16px;text-align:center">TEST PREVIEW · not published · hidden from search engines. <a href="https://neih.technology/building-vision.html" style="color:#fff;text-decoration:underline">View the live page</a></div>
 <!-- TEST-ONLY:END -->
 <header>
-  <nav>
+  <nav aria-label="Main">
     <a class="brand" href="index.html" aria-label="New England Innovation Hub, home"><img src="logo-mark.svg" width="34" height="34" alt=""><span>New England<small>Innovation Hub</small></span></a>
     <ul>
       <li><a href="index.html#services">Services</a></li>
@@ -104,12 +121,17 @@
   </nav>
 </header>
 
-<main>
+<main id="main">
   <section>
     <div class="eyebrow">Building Vision</div>
     <h1>The 4D Pyramix: an AI-native CMDB that tells the truth.</h1>
     <p class="lead">This is a framework for running configuration data as a product. Truth flows up from the physical floor, intent flows down from leadership, and a named human holds the pen.</p>
     <p class="muted">It isn't tied to any one platform. It works across the frameworks and tools an enterprise already runs: ITIL processes, ITSM, enterprise portfolio management, monitoring, operations management and security compliance.</p>
+    <ul class="toc" aria-label="On this page">
+      <li><a href="#principles">Principles</a></li><li><a href="#pyramix">The model</a></li><li><a href="#layers">Layers</a></li>
+      <li><a href="#pipelines">Architecture</a></li><li><a href="#autonomy">Autonomy rungs</a></li><li><a href="#kpis">KPIs</a></li>
+      <li><a href="#start">Where to start</a></li><li><a href="#glossary">Glossary</a></li>
+    </ul>
   </section>
 
   <section id="principles">
@@ -126,7 +148,7 @@
     <div class="eyebrow">The model</div>
     <h2>Four dimensions, seven layers</h2>
     <p class="muted">Each dimension pairs two forces that have to stay in balance. Mandates move down the pyramid and evidence moves up.</p>
-    <div class="pyr">
+    <div class="pyr" role="group" aria-label="The 4D Pyramix, from Vision at the top to Laws, Audit and Boundaries at the base">
       <div class="row r1"><div class="tier">1 · Vision &amp; Decision<small>D1: Direction</small></div></div>
       <div class="row r2"><div class="tier">2 · Capital &amp; FinOps<small>D2A: Funding</small></div><div class="tier">3 · People &amp; RACI<small>D2B: Ownership</small></div></div>
       <div class="row r3"><div class="tier">4 · Floor &amp; CMDB<small>D3A: Reality</small></div><div class="tier">5 · AI Autonomy<small>D3B: Leverage</small></div></div>
@@ -211,12 +233,13 @@
   <section id="pipelines">
     <div class="eyebrow">Architecture</div>
     <h2>Ingest, reconcile, act</h2>
-    <table>
-      <tr><th>Stage</th><th>Sources / tools</th><th>Rule</th></tr>
+    <div class="table-wrap"><table>
+      <caption>Data moves left to right: every record is ingested, reconciled, then acted on.</caption>
+      <tr><th scope="col">Stage</th><th scope="col">Sources / tools</th><th scope="col">Rule</th></tr>
       <tr><td><b>Ingest</b></td><td>Discovery, telemetry, BMC/out-of-band, orchestration, procurement/ERP</td><td>Each attribute has one authoritative source</td></tr>
       <tr><td><b>Reconcile</b></td><td>NetBox · ServiceNow IRE · Device42</td><td>Draw a clear line between authoritative and federated data</td></tr>
       <tr><td><b>Act</b></td><td>ITSM (ServiceNow, Jira SM) · chat (Slack, Teams)</td><td>A CI state change creates a ticket, an alert or a post-change verification</td></tr>
-    </table>
+    </table></div>
   </section>
 
   <section id="autonomy">
@@ -253,6 +276,32 @@
     </div>
   </section>
 
+  <section id="start">
+    <div class="eyebrow">Putting it to work</div>
+    <h2>Where to start</h2>
+    <p class="muted">You don't need all seven layers on day one. Most teams begin small and let the evidence make the case.</p>
+    <div class="start">
+      <div class="card"><h3>Pick one slice</h3><p class="muted">One site, one critical service or one CI class. Small enough to finish, important enough that people notice.</p></div>
+      <div class="card"><h3>Measure the drift</h3><p class="muted">Compare the record with the floor. Count what disagrees, how old the gaps are and who consumes the bad data.</p></div>
+      <div class="card"><h3>Name the owners</h3><p class="muted">Give the slice a practice owner, a data quality owner and one named holder of the write key.</p></div>
+      <div class="card"><h3>Automate, then climb</h3><p class="muted">Put AI on rung 1 for that slice. Promote it only when the monthly KPIs hold, then widen the slice.</p></div>
+    </div>
+  </section>
+
+  <section id="glossary">
+    <div class="eyebrow">Plain terms</div>
+    <h2>Glossary</h2>
+    <dl class="gloss">
+      <dt>CMDB</dt><dd>Configuration management database: the record of what IT runs, where it is and how it connects.</dd>
+      <dt>CI</dt><dd>Configuration item: any one thing in that record, such as a server, an application, a cable or a contract.</dd>
+      <dt>Drift</dt><dd>Any difference between what the record says and what is actually on the floor.</dd>
+      <dt>IRE</dt><dd>ServiceNow's Identification and Reconciliation Engine, which decides whether incoming data matches an existing CI.</dd>
+      <dt>BMC / out-of-band</dt><dd>The management controller built into a server, reachable even when the operating system is down.</dd>
+      <dt>MCP</dt><dd>Model Context Protocol: a standard way for AI agents to call tools and read data through approved connections.</dd>
+      <dt>FinOps</dt><dd>The practice of tying cloud and infrastructure spending to the services and owners that use it.</dd>
+    </dl>
+  </section>
+
   <section id="inspiration">
 <div class="card insp">
 <div class="eyebrow">Stress test</div>
@@ -274,6 +323,6 @@
 </section>
 </main>
 
-<footer><span class="foot-line">Spreadsheets drift. Servers hide. We keep the lights on.</span><br>© NEIH Technology · New England Innovation Hub · Framework draft, December 2026 · No cookies, no tracking · <a href="privacy.html">Privacy Policy</a></footer>
+<footer><span class="foot-line">Spreadsheets drift. Servers hide. We keep the lights on.</span><br>© 2026 NEIH Technology · New England Innovation Hub · Framework draft, December 2026 · No cookies, no tracking · <a href="privacy.html">Privacy Policy</a></footer>
 </body>
 </html>

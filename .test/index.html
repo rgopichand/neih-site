@@ -6,7 +6,7 @@
 <!-- TEST-ONLY:START -->
 <meta name="robots" content="noindex, nofollow">
 <!-- TEST-ONLY:END -->
-<title>New England Innovation Hub | NEIH© </title>
+<title>New England Innovation Hub | CMDB, Discovery &amp; IT Automation</title>
 <meta name="description" content="NEIH helps IT teams build a configuration record they can trust: CMDB, discovery, integrations and automation, backed by 25 years across ITSM, CMDB and ITOM.">
 <link rel="canonical" href="https://neih.technology/">
 <link rel="icon" href="favicon.svg" type="image/svg+xml">
@@ -21,6 +21,14 @@
 <meta property="og:image:width" content="512">
 <meta property="og:image:height" content="512">
 <meta name="twitter:card" content="summary">
+<meta name="theme-color" content="#1f5f8b">
+<script type="application/ld+json">
+{"@context":"https://schema.org","@type":"ProfessionalService","name":"New England Innovation Hub","alternateName":"NEIH",
+ "url":"https://neih.technology/","logo":"https://neih.technology/icon-512.png",
+ "description":"CMDB, discovery, integration and IT automation consulting, backed by 25 years across ITSM, CMDB and ITOM.",
+ "areaServed":["Greater Boston","New England"],"sameAs":["https://www.linkedin.com/in/neih"],
+ "knowsAbout":["ServiceNow","CMDB","ITOM","ITSM","IT asset management","Vulnerability management","IT automation"]}
+</script>
 <style>
   :root{--bg:#f7f7f5;--card:#fff;--ink:#1d2433;--muted:#5b6475;--accent:#1f5f8b;--line:#e3e5e8;--code:#0f1724}
   *{box-sizing:border-box}
@@ -151,14 +159,27 @@
   .rfi .note{transition:opacity .3s;position:absolute;right:5.5%;bottom:7.5%;max-width:46%;margin:0;text-align:right} .rfi.sent .note{opacity:0}
   @media (max-width:640px){ .rfi .note{position:static;max-width:none;margin:14px 0 0} .rfi .status.ok{font-size:.85rem} .rfi .stamp-slot.show{height:auto;display:flex;justify-content:center;margin:-22px 0 -26px} .rfi .roundstamp{position:relative;top:auto;left:auto;width:150px;height:150px} .rfi.sent .note{display:none} }
   .rfi .hp{position:absolute;left:-9999px;width:1px;height:1px;overflow:hidden}
+  .skip{position:absolute;left:-9999px;top:8px;background:var(--accent);color:#fff;padding:8px 14px;border-radius:6px;z-index:20}
+  .skip:focus{left:12px}
+  a:focus-visible,button:focus-visible,summary:focus-visible{outline:2px solid var(--accent);outline-offset:2px;border-radius:3px}
+  .service .get{font-size:.9rem;margin-top:8px}
+  .service .get b{color:var(--accent)}
+  .why .card{border-top:4px solid var(--accent)}
+  .faq details{background:var(--card);border:1px solid var(--line);border-radius:8px;padding:0 18px;margin-bottom:10px}
+  .faq summary{cursor:pointer;font-weight:600;padding:14px 0;list-style-position:outside}
+  .faq details[open] summary{border-bottom:1px solid var(--line);margin-bottom:10px}
+  .faq details p{margin:0 0 14px}
+  .contact-list{list-style:none;padding:0}
+  .contact-list li{margin:6px 0}
 </style>
 </head>
 <body>
+<a class="skip" href="#main">Skip to content</a>
 <!-- TEST-ONLY:START -->
 <div id="test-banner" role="note" style="background:#8b5a1f;color:#fff;font:600 .85rem/1.4 system-ui,sans-serif;padding:8px 16px;text-align:center">TEST PREVIEW · not published · hidden from search engines. <a href="https://neih.technology/" style="color:#fff;text-decoration:underline">View the live page</a></div>
 <!-- TEST-ONLY:END -->
 <header>
-  <nav>
+  <nav aria-label="Main">
     <a class="brand" href="#" aria-label="New England Innovation Hub, home"><img src="logo-mark.svg" width="34" height="34" alt=""><span>New England<small>Innovation Hub</small></span></a>
     <ul>
       <li><a href="#services">Services</a></li>
@@ -172,7 +193,7 @@
   </nav>
 </header>
 
-<main>
+<main id="main">
   <section>
     <p class="eyebrow">CMDB · Discovery · Integration · Automation</p>
     <h1>Making IT operations visible, connected and automated.</h1>
@@ -197,21 +218,25 @@
       <div class="card service">
         <h3><span class="num">01</span>CMDB Blind Spot Assessment</h3>
         <p>A focused health check of where your records and reality disagree, what that gap costs, and a prioritized plan to close it.</p>
+        <p class="get"><b>You get:</b> a drift report by CI class, an estimate of what the gap costs, and a prioritized fix plan.</p>
         <p class="for">For teams that suspect their CMDB can't be trusted, or are planning a ServiceNow upgrade or migration.</p>
       </div>
       <div class="card service">
         <h3><span class="num">02</span>Discovery &amp; integration build-out</h3>
         <p>ServiceNow Discovery and Service Mapping, Device42, NetBox, AWS and Nutanix discovery, and automated intake from purchase order to CI record.</p>
+        <p class="get"><b>You get:</b> working discovery schedules and integrations, with identification and reconciliation rules documented for your team.</p>
         <p class="for">For teams still keying in assets by hand or reconciling spreadsheets.</p>
       </div>
       <div class="card service">
         <h3><span class="num">03</span>Vulnerability context</h3>
         <p>Combine CVE/NVD and CISA KEV feeds with the CMDB, so every vulnerability is tied to the assets, services and owners it affects.</p>
+        <p class="get"><b>You get:</b> a feed-to-CI pipeline and a ranked list of exposed assets, each with its service and owner.</p>
         <p class="for">For security and operations teams who need to fix what is exploited and exposed first.</p>
       </div>
       <div class="card service">
         <h3><span class="num">04</span>AI-ready CMDB roadmap</h3>
         <p>A practical plan, based on our <a href="building-vision.html">4D Pyramix</a> framework, for letting AI agents use your CMDB safely, with clear ownership and measurable trust.</p>
+        <p class="get"><b>You get:</b> your workflows placed on the autonomy rungs, with promotion gates and the KPIs that govern them.</p>
         <p class="for">For leaders preparing operations for AI agents and automation.</p>
       </div>
     </div>
@@ -255,6 +280,16 @@
           <li>DevOps, HRSD, CSM/FSM, capex/opex cost management</li>
         </ul>
       </div>
+    </div>
+  </section>
+
+  <section id="why" class="why">
+    <p class="eyebrow">Why NEIH</p>
+    <h2>Practitioners, not slideware</h2>
+    <div class="grid">
+      <div class="card"><h3>Hands-on, end to end</h3><p>The people who assess your CMDB are the people who build the discovery, integrations and automation that fix it.</p></div>
+      <div class="card"><h3>Platform-agnostic thinking</h3><p>Deep ServiceNow experience, but the design starts from your data model and sources of truth, not from a product licence.</p></div>
+      <div class="card"><h3>Built to hand over</h3><p>Every engagement ends with runbooks, KPIs and a team that can run it without us. No lock-in.</p></div>
     </div>
   </section>
 
@@ -359,19 +394,28 @@
     </div>
   </section>
 
+  <section id="faq" class="faq">
+    <p class="eyebrow">FAQ</p>
+    <h2>Common questions</h2>
+    <details><summary>How does an engagement start?</summary><p>Send a note through the Request Information form. We follow up to understand your environment, and most clients begin with a Blind Spot Assessment so the work that follows is aimed at the gaps that matter.</p></details>
+    <details><summary>Do we need to be on ServiceNow?</summary><p>No. ServiceNow is where most of our experience lies, but we also work with Device42, NetBox, AWS and Nutanix discovery, and REST integrations between ITSM, asset and vendor tools. The 4D Pyramix framework is platform-agnostic.</p></details>
+    <details><summary>Will AI be writing to our CMDB?</summary><p>Not without a person. In our model, AI agents read, compare, triage and propose; a named human approves and commits every write. Autonomy grows one rung at a time, only after quality has held steady.</p></details>
+    <details><summary>What happens when the engagement ends?</summary><p>Your team keeps running it. We hand over runbooks, KPIs and the automation itself, and measure success by how little you need us afterwards.</p></details>
+  </section>
+
   <section id="contact">
     <p class="eyebrow">Contact</p>
     <h2>Let's talk</h2>
-    <p>We're open to conversations about CMDB, automation, integrations and new opportunities.</p>
-    <ul>
-      <li>Email: use the <a href="#request-info" class="rfi-link">Request Information form</a></li>
-      <li>LinkedIn: <a href="https://www.linkedin.com/in/neih">linkedin.com/in/neih</a></li>
-      <li>Based in the Greater Boston Area</li>
+    <p>We're open to conversations about CMDB, discovery, automation, integrations and new opportunities.</p>
+    <ul class="contact-list">
+      <li><b>Write to us:</b> the <a href="#request-info" class="rfi-link">Request Information form</a> reaches our inbox directly</li>
+      <li><b>LinkedIn:</b> <a href="https://www.linkedin.com/in/neih">linkedin.com/in/neih</a></li>
+      <li><b>Location:</b> Greater Boston Area, serving New England and beyond</li>
     </ul>
   </section>
 </main>
 
-<footer><span class="foot-line">Spreadsheets drift. Servers hide. We keep the lights on.</span><br>© NEIH Technology · New England Innovation Hub · No cookies, no tracking · <a href="privacy.html">Privacy Policy</a></footer>
+<footer><span class="foot-line">Spreadsheets drift. Servers hide. We keep the lights on.</span><br>© 2026 NEIH Technology · New England Innovation Hub · No cookies, no tracking · <a href="privacy.html">Privacy Policy</a></footer>
 
 <dialog class="rfi" id="rfi" aria-labelledby="rfi-title">
   <form id="rfi-form" novalidate>
@@ -439,6 +483,7 @@
   var W3F_KEY = 'fdc6db9b-c6f6-480c-ac9e-fed13433c4e3';
   var W3F_ENDPOINT = 'https://api.web3forms.com/submit';
   var MAX = 1000;
+  var TAG = /\/\.test\//.test(location.pathname) ? '[TEST] ' : '';   // label messages sent from the test site
   var dlg = document.getElementById('rfi'), form = document.getElementById('rfi-form');
   var msg = document.getElementById('rfi-message'), count = document.getElementById('rfi-count');
   var status = document.getElementById('rfi-status'), submit = document.getElementById('rfi-submit');
@@ -479,13 +524,6 @@
     while(len() > RING && size > 6){ size -= 0.25; txt.style.fontSize = size + 'px'; }
     tp.setAttribute('textLength', RING.toFixed(2));
     tp.setAttribute('lengthAdjust', len() > RING ? 'spacingAndGlyphs' : 'spacing');
-  }
-  function tspans(el, lines, x, firstDy, step){
-    el.textContent = '';
-    lines.forEach(function(line, i){
-      var ts = document.createElementNS('http://www.w3.org/2000/svg', 'tspan');
-      ts.setAttribute('x', x); ts.setAttribute('dy', i ? step : firstDy); ts.textContent = line; el.appendChild(ts);
-    });
   }
   // Date and time in the visitor's location: time zone from ipwho.is / ipapi.co, and
   // ipwho.is's clock to correct a device whose clock is wrong. Falls back to the device.
@@ -632,10 +670,10 @@
       }, function(err){ clearTimeout(limit); throw err; });
   }
   function viaFormSubmit(f){
-    return postTo(ENDPOINT, Object.assign({ _subject: 'Request Information: ' + f.Name, _template: 'table', _captcha: 'false', _replyto: f.Email }, f));
+    return postTo(ENDPOINT, Object.assign({ _subject: TAG + 'Request Information: ' + f.Name, _template: 'table', _captcha: 'false', _replyto: f.Email }, f));
   }
   function viaWeb3Forms(f){
-    return postTo(W3F_ENDPOINT, Object.assign({ access_key: W3F_KEY, subject: 'Request Information: ' + f.Name, from_name: 'NEIH website', replyto: f.Email }, f));
+    return postTo(W3F_ENDPOINT, Object.assign({ access_key: W3F_KEY, subject: TAG + 'Request Information: ' + f.Name, from_name: 'NEIH website', replyto: f.Email }, f));
   }
   function post(f){
     if(!W3F_KEY) return viaFormSubmit(f);
