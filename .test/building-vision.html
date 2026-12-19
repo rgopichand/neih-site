@@ -1,0 +1,328 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<!-- TEST-ONLY:START -->
+<meta name="robots" content="noindex, nofollow">
+<!-- TEST-ONLY:END -->
+<title>Building Vision: The 4D Pyramix CMDB Framework | NEIH</title>
+<meta name="description" content="A platform-agnostic framework for an AI-native, human-governed CMDB: truth from the floor, value to the enterprise.">
+<link rel="canonical" href="https://neih.technology/building-vision.html">
+<link rel="icon" href="favicon.svg" type="image/svg+xml">
+<link rel="icon" href="favicon-32.png" sizes="32x32" type="image/png">
+<link rel="apple-touch-icon" href="apple-touch-icon.png">
+<meta property="og:type" content="article">
+<meta property="og:site_name" content="New England Innovation Hub">
+<meta property="og:title" content="The 4D Pyramix: an AI-native CMDB that tells the truth">
+<meta property="og:description" content="A platform-agnostic framework for running configuration data as a product, with AI that drafts and humans who approve.">
+<meta property="og:url" content="https://neih.technology/building-vision.html">
+<meta property="og:image" content="https://neih.technology/icon-512.png">
+<meta property="og:image:width" content="512">
+<meta property="og:image:height" content="512">
+<meta name="twitter:card" content="summary">
+<meta name="theme-color" content="#1f5f8b">
+<style>
+  :root{--bg:#f7f7f5;--card:#fff;--ink:#1d2433;--muted:#5b6475;--accent:#1f5f8b;--line:#e3e5e8;--code:#0f1724;--warm:#8b5a1f}
+  *{box-sizing:border-box}
+  body{margin:0;font-family:system-ui,-apple-system,"Segoe UI",Roboto,sans-serif;color:var(--ink);background:var(--bg);line-height:1.6}
+  a{color:var(--accent);text-decoration:none} a:hover{text-decoration:underline}
+  header{position:sticky;top:0;background:rgba(247,247,245,.95);border-bottom:1px solid var(--line);z-index:10}
+  nav{max-width:960px;margin:auto;display:flex;justify-content:space-between;align-items:center;padding:14px 20px;flex-wrap:wrap;gap:8px}
+  nav .brand{display:flex;align-items:center;gap:10px;font-weight:700;color:var(--ink);line-height:1.1}
+  nav .brand:hover{text-decoration:none}
+  nav .brand img{display:block}
+  nav .brand small{display:block;font-weight:500;color:var(--muted);font-size:.8rem}
+  nav ul{list-style:none;display:flex;gap:18px;margin:0;padding:0;flex-wrap:wrap}
+  main{max-width:960px;margin:auto;padding:0 20px}
+  section{padding:52px 0;border-bottom:1px solid var(--line)}
+  h1{font-size:clamp(1.8rem,4vw,2.5rem);line-height:1.2;margin:0 0 12px}
+  h2{font-size:1.5rem;margin:0 0 8px}
+  h3{font-size:1.05rem;margin:0 0 8px}
+  .eyebrow{text-transform:uppercase;letter-spacing:.08em;font-size:.78rem;color:var(--accent);font-weight:700;margin-bottom:6px}
+  .lead{font-size:1.15rem;color:var(--muted);max-width:700px}
+  .muted{color:var(--muted)}
+  .grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(260px,1fr));gap:18px;margin-top:20px}
+  .card{background:var(--card);border:1px solid var(--line);border-radius:8px;padding:20px}
+  .card ul{margin:0;padding-left:18px} .card li{margin:4px 0}
+  .principles{display:grid;grid-template-columns:repeat(auto-fit,minmax(220px,1fr));gap:18px;margin-top:20px}
+  .principles .card{border-top:4px solid var(--accent)}
+  .principles b{display:block;font-size:1.1rem;margin-bottom:4px}
+  /* pyramid */
+  .pyr{margin:28px auto 8px;max-width:760px;display:flex;flex-direction:column;gap:6px}
+  .row{display:flex;gap:6px;margin:auto}
+  .tier{background:var(--accent);color:#fff;border-radius:6px;padding:10px 12px;text-align:center;font-size:.88rem;font-weight:600;flex:1}
+  .tier small{display:block;font-weight:400;opacity:.85;font-size:.75rem}
+  .r1{width:32%}.r2{width:52%}.r3{width:70%}.r4{width:86%}.r5{width:100%}
+  .r1 .tier{background:#173f5c}.r2 .tier{background:#1f5f8b}.r3 .tier{background:#2c7aa8}
+  .r4 .tier{background:#4b8fb6}.r5 .tier{background:#5b6475}
+  .flow{display:flex;justify-content:space-between;max-width:760px;margin:10px auto 0;font-size:.85rem;color:var(--muted);gap:12px;flex-wrap:wrap}
+  .flow b{color:var(--ink)}
+  /* rungs */
+  .rungs{display:grid;grid-template-columns:repeat(auto-fit,minmax(200px,1fr));gap:12px;margin-top:20px}
+  .rung{background:var(--card);border:1px solid var(--line);border-radius:8px;padding:16px;position:relative}
+  .rung .n{font-size:1.8rem;font-weight:800;color:#d5dde5;position:absolute;right:14px;top:6px}
+  .gate{margin-top:14px;padding:12px 16px;background:#eaf1f6;border-left:4px solid var(--accent);border-radius:4px}
+  .stats{display:grid;grid-template-columns:repeat(auto-fit,minmax(180px,1fr));gap:14px;margin-top:20px}
+  .stat{background:var(--card);border:1px solid var(--line);border-radius:8px;padding:16px}
+  .stat b{display:block;font-size:1.4rem;color:var(--accent)}
+  .stat span{color:var(--muted);font-size:.9rem}
+  table{width:100%;border-collapse:collapse;margin-top:18px;background:var(--card);font-size:.92rem}
+  th,td{text-align:left;padding:10px 12px;border-bottom:1px solid var(--line);vertical-align:top}
+  th{background:#eef1f4}
+  .insp{border:1px dashed var(--warm);background:#fffaf3}
+  #layers .grid .card:last-child{grid-column:1/-1}
+  .rung h3{padding-right:26px}
+  .insp .eyebrow{color:var(--warm)}
+  .tags{display:flex;flex-wrap:wrap;gap:8px;margin-top:10px}
+  .tags span{background:#eaf1f6;color:var(--accent);padding:3px 10px;border-radius:999px;font-size:.82rem}
+  .foot-line{display:inline-block;font-weight:600;color:var(--ink);margin-bottom:4px}
+  footer{max-width:960px;margin:auto;padding:28px 20px;color:var(--muted);font-size:.85rem}
+  .cta{background:var(--accent);color:#fff;border-radius:12px;padding:32px 28px;display:flex;justify-content:space-between;align-items:center;gap:20px;flex-wrap:wrap}
+  .cta h2{margin:0 0 6px;color:#fff}
+  .cta p{margin:0;color:#dbe7f0;max-width:560px}
+  .cta .btn{display:inline-block;padding:10px 18px;border-radius:6px;background:#fff;color:var(--accent);font-weight:600}
+  .cta .btn:hover{text-decoration:none;opacity:.9}
+  .skip{position:absolute;left:-9999px;top:8px;background:var(--accent);color:#fff;padding:8px 14px;border-radius:6px;z-index:20}
+  .skip:focus{left:12px}
+  a:focus-visible{outline:2px solid var(--accent);outline-offset:2px;border-radius:3px}
+  .toc{display:flex;flex-wrap:wrap;gap:8px;margin-top:22px;padding:0;list-style:none}
+  .toc a{display:inline-block;border:1px solid var(--line);background:var(--card);border-radius:999px;padding:4px 12px;font-size:.85rem}
+  .table-wrap{overflow-x:auto;margin-top:18px}
+  .table-wrap table{margin-top:0;min-width:560px}
+  table caption{text-align:left;color:var(--muted);font-size:.85rem;padding-bottom:6px}
+  .start{counter-reset:s;display:grid;grid-template-columns:repeat(auto-fit,minmax(190px,1fr));gap:18px;margin-top:20px}
+  .start .card{position:relative;padding-top:42px}
+  .start .card::before{counter-increment:s;content:counter(s);position:absolute;top:12px;left:20px;width:24px;height:24px;border-radius:50%;
+    background:var(--accent);color:#fff;font-weight:700;font-size:.85rem;display:flex;align-items:center;justify-content:center}
+  dl.gloss{display:grid;grid-template-columns:max-content 1fr;gap:8px 18px;margin:20px 0 0}
+  dl.gloss dt{font-weight:700} dl.gloss dd{margin:0;color:var(--muted)}
+  @media(max-width:600px){dl.gloss{grid-template-columns:1fr} dl.gloss dd{margin-bottom:8px}}
+  @media(max-width:600px){.r1,.r2,.r3,.r4{width:100%}.row{flex-direction:column;width:100%}}
+</style>
+</head>
+<body>
+<a class="skip" href="#main">Skip to content</a>
+<!-- TEST-ONLY:START -->
+<div id="test-banner" role="note" style="background:#8b5a1f;color:#fff;font:600 .85rem/1.4 system-ui,sans-serif;padding:8px 16px;text-align:center">TEST PREVIEW · not published · hidden from search engines. <a href="https://neih.technology/building-vision.html" style="color:#fff;text-decoration:underline">View the live page</a></div>
+<!-- TEST-ONLY:END -->
+<header>
+  <nav aria-label="Main">
+    <a class="brand" href="index.html" aria-label="New England Innovation Hub, home"><img src="logo-mark.svg" width="34" height="34" alt=""><span>New England<small>Innovation Hub</small></span></a>
+    <ul>
+      <li><a href="index.html#services">Services</a></li>
+      <li><a href="index.html#about">About</a></li>
+      <li><a href="index.html#expertise">Expertise</a></li>
+      <li><a href="index.html#ideas">Ideas</a></li>
+      <li><a href="building-vision.html" aria-current="page">Vision</a></li>
+      <li><a href="index.html#contact">Contact</a></li>
+      <li><a href="index.html#request-info">Request Information</a></li>
+    </ul>
+  </nav>
+</header>
+
+<main id="main">
+  <section>
+    <div class="eyebrow">Building Vision</div>
+    <h1>The 4D Pyramix: an AI-native CMDB that tells the truth.</h1>
+    <p class="lead">This is a framework for running configuration data as a product. Truth flows up from the physical floor, intent flows down from leadership, and a named human holds the pen.</p>
+    <p class="muted">It isn't tied to any one platform. It works across the frameworks and tools an enterprise already runs: ITIL processes, ITSM, enterprise portfolio management, monitoring, operations management and security compliance.</p>
+    <ul class="toc" aria-label="On this page">
+      <li><a href="#principles">Principles</a></li><li><a href="#pyramix">The model</a></li><li><a href="#layers">Layers</a></li>
+      <li><a href="#pipelines">Architecture</a></li><li><a href="#autonomy">Autonomy rungs</a></li><li><a href="#kpis">KPIs</a></li>
+      <li><a href="#start">Where to start</a></li><li><a href="#glossary">Glossary</a></li>
+    </ul>
+  </section>
+
+  <section id="principles">
+    <div class="eyebrow">Core philosophy</div>
+    <h2>Three rules the whole framework rests on</h2>
+    <div class="principles">
+      <div class="card"><b>The floor wins.</b>When the record and reality disagree, fix the record quickly. Then fix the pipeline that let it drift.</div>
+      <div class="card"><b>The CMDB is a product.</b>Its customers are Incident, Change, Problem, Capacity, FinOps and Audit. If they can't trust it, it has failed.</div>
+      <div class="card"><b>AI drafts, humans write.</b>Agents can read, compare, triage and propose. Only a named human approves and commits a change.</div>
+    </div>
+  </section>
+
+  <section id="pyramix">
+    <div class="eyebrow">The model</div>
+    <h2>Four dimensions, seven layers</h2>
+    <p class="muted">Each dimension pairs two forces that have to stay in balance. Mandates move down the pyramid and evidence moves up.</p>
+    <div class="pyr" role="group" aria-label="The 4D Pyramix, from Vision at the top to Laws, Audit and Boundaries at the base">
+      <div class="row r1"><div class="tier">1 · Vision &amp; Decision<small>D1: Direction</small></div></div>
+      <div class="row r2"><div class="tier">2 · Capital &amp; FinOps<small>D2A: Funding</small></div><div class="tier">3 · People &amp; RACI<small>D2B: Ownership</small></div></div>
+      <div class="row r3"><div class="tier">4 · Floor &amp; CMDB<small>D3A: Reality</small></div><div class="tier">5 · AI Autonomy<small>D3B: Leverage</small></div></div>
+      <div class="row r4"><div class="tier">6 · Ecosystem Mesh<small>D4A: Interdependence</small></div></div>
+      <div class="row r5"><div class="tier">7 · Laws, Audit &amp; Boundaries<small>D4B: Non-negotiables</small></div></div>
+    </div>
+    <div class="flow">
+      <div>▼ <b>Downstream:</b> capital, mandates, schema, execution</div>
+      <div>▲ <b>Upstream:</b> telemetry, drift, audit evidence, reality</div>
+    </div>
+  </section>
+
+  <section id="layers">
+    <div class="eyebrow">Layer by layer</div>
+    <h2>What each layer owns</h2>
+    <div class="grid">
+      <div class="card">
+        <h3>1 · Vision &amp; Decision</h3>
+        <ul>
+          <li>Reason from first principles, not legacy habits</li>
+          <li>Treat repeated manual work as a bug</li>
+          <li>Leaders have the authority to cut through inertia</li>
+          <li>A two-way loop: targets go down, proof comes up</li>
+        </ul>
+      </div>
+      <div class="card">
+        <h3>2 · Capital &amp; FinOps</h3>
+        <ul>
+          <li>Stage capex into sites, power and compute</li>
+          <li>Unit cost per server, GPU-hour, kWh or service</li>
+          <li>Link each PO to its asset tag, from receipt to disposal</li>
+          <li>Every cost line points to a verified CI</li>
+        </ul>
+      </div>
+      <div class="card">
+        <h3>3 · People &amp; RACI</h3>
+        <ul>
+          <li><b>Practice owner:</b> policy, data model, KPIs</li>
+          <li><b>Data quality owner:</b> daily drift and ingestion checks</li>
+          <li><b>Tooling engineer:</b> pipelines and agents</li>
+          <li>One named person holds the write key</li>
+        </ul>
+      </div>
+      <div class="card">
+        <h3>4 · Floor &amp; CMDB</h3>
+        <ul>
+          <li>Region → Site → Rack → Power → Device → Cable → IP</li>
+          <li>Compute, fabrics (Ethernet/InfiniBand) and out-of-band management</li>
+          <li>Validate from schema to lights-on before workloads land</li>
+          <li>APIs (REST, GraphQL, SDKs) for blast-radius checks</li>
+        </ul>
+      </div>
+      <div class="card">
+        <h3>5 · AI Autonomy</h3>
+        <ul>
+          <li>Four rungs of autonomy, each earned (see below)</li>
+          <li>Evidence before action: a failed query returns "not found", never a guess</li>
+          <li>Re-check any output that looks too clean</li>
+          <li>Log every result as Confirm, Correct or Escalate</li>
+        </ul>
+      </div>
+      <div class="card">
+        <h3>6 · Ecosystem Mesh</h3>
+        <ul>
+          <li>Business units share infrastructure and data</li>
+          <li>Dependencies across units are mapped, not assumed</li>
+          <li>Each change shows its impact across the whole mesh</li>
+        </ul>
+      </div>
+      <div class="card">
+        <h3>7 · Laws, Audit &amp; Boundaries</h3>
+        <ul>
+          <li>Audit evidence is always ready (ISO 27001, SOC 2)</li>
+          <li>Regulators by industry: FAA, FCC, FDA, SEC and others</li>
+          <li>Physics sets the limits: power, heat, bandwidth</li>
+          <li>Confidentiality and named accountability</li>
+        </ul>
+      </div>
+    </div>
+  </section>
+
+  <section id="pipelines">
+    <div class="eyebrow">Architecture</div>
+    <h2>Ingest, reconcile, act</h2>
+    <div class="table-wrap"><table>
+      <caption>Data moves left to right: every record is ingested, reconciled, then acted on.</caption>
+      <tr><th scope="col">Stage</th><th scope="col">Sources / tools</th><th scope="col">Rule</th></tr>
+      <tr><td><b>Ingest</b></td><td>Discovery, telemetry, BMC/out-of-band, orchestration, procurement/ERP</td><td>Each attribute has one authoritative source</td></tr>
+      <tr><td><b>Reconcile</b></td><td>NetBox · ServiceNow IRE · Device42</td><td>Draw a clear line between authoritative and federated data</td></tr>
+      <tr><td><b>Act</b></td><td>ITSM (ServiceNow, Jira SM) · chat (Slack, Teams)</td><td>A CI state change creates a ticket, an alert or a post-change verification</td></tr>
+    </table></div>
+  </section>
+
+  <section id="autonomy">
+    <div class="eyebrow">AI-native operations</div>
+    <h2>The four autonomy rungs</h2>
+    <div class="rungs">
+      <div class="rung"><span class="n">1</span><h3>Draft only</h3><p class="muted">A human checks 100% of the output before it's released.</p></div>
+      <div class="rung"><span class="n">2</span><h3>Read with tools</h3><p class="muted">Agents query the CMDB, ITSM and telemetry through APIs or MCP.</p></div>
+      <div class="rung"><span class="n">3</span><h3>Write with confirmation</h3><p class="muted">The agent prepares the exact payload, and a named human approves it.</p></div>
+      <div class="rung"><span class="n">4</span><h3>Unattended &amp; audited</h3><p class="muted">Low-risk triage runs continuously. Writes to the record stay with a human.</p></div>
+    </div>
+    <div class="gate"><b>Promotion gate:</b> a workflow moves up a rung only after its quality metric has held steady for a full month at the rung below.</div>
+  </section>
+
+  <section id="kpis">
+    <div class="eyebrow">Governance</div>
+    <h2>What gets measured monthly</h2>
+    <div class="stats">
+      <div class="stat"><b>&lt; 30 days</b><span>age of open drift</span></div>
+      <div class="stat"><b>≥ 80%</b><span>AI outputs scored Confirm, Correct or Escalate</span></div>
+      <div class="stat"><b>0</b><span>stale accounts at quarterly access review</span></div>
+      <div class="stat"><b>100%</b><span>changes traceable to CIs</span></div>
+    </div>
+    <p class="muted" style="margin-top:14px">Also tracked: site completeness, reconciliation coverage, unauthorized changes and draft-correction rates going down quarter over quarter.</p>
+  </section>
+
+  <section id="product">
+    <div class="eyebrow">From framework to product</div>
+    <h2>Where this is heading</h2>
+    <div class="grid">
+      <div class="card"><h3>Change as a sensor</h3><p class="muted">Each approved change shows which systems actually depend on each other. Over time, change history builds a dependency map with confidence scores.</p></div>
+      <div class="card"><h3>Blind spot assessment</h3><p class="muted">A quick health check that shows where the record and reality disagree, and what that gap costs.</p></div>
+      <div class="card"><h3>Evidence-graded records</h3><p class="muted">Each CI and relationship gets a confidence grade, so people and agents know how far to trust it.</p></div>
+    </div>
+  </section>
+
+  <section id="start">
+    <div class="eyebrow">Putting it to work</div>
+    <h2>Where to start</h2>
+    <p class="muted">You don't need all seven layers on day one. Most teams begin small and let the evidence make the case.</p>
+    <div class="start">
+      <div class="card"><h3>Pick one slice</h3><p class="muted">One site, one critical service or one CI class. Small enough to finish, important enough that people notice.</p></div>
+      <div class="card"><h3>Measure the drift</h3><p class="muted">Compare the record with the floor. Count what disagrees, how old the gaps are and who consumes the bad data.</p></div>
+      <div class="card"><h3>Name the owners</h3><p class="muted">Give the slice a practice owner, a data quality owner and one named holder of the write key.</p></div>
+      <div class="card"><h3>Automate, then climb</h3><p class="muted">Put AI on rung 1 for that slice. Promote it only when the monthly KPIs hold, then widen the slice.</p></div>
+    </div>
+  </section>
+
+  <section id="glossary">
+    <div class="eyebrow">Plain terms</div>
+    <h2>Glossary</h2>
+    <dl class="gloss">
+      <dt>CMDB</dt><dd>Configuration management database: the record of what IT runs, where it is and how it connects.</dd>
+      <dt>CI</dt><dd>Configuration item: any one thing in that record, such as a server, an application, a cable or a contract.</dd>
+      <dt>Drift</dt><dd>Any difference between what the record says and what is actually on the floor.</dd>
+      <dt>IRE</dt><dd>ServiceNow's Identification and Reconciliation Engine, which decides whether incoming data matches an existing CI.</dd>
+      <dt>BMC / out-of-band</dt><dd>The management controller built into a server, reachable even when the operating system is down.</dd>
+      <dt>MCP</dt><dd>Model Context Protocol: a standard way for AI agents to call tools and read data through approved connections.</dd>
+      <dt>FinOps</dt><dd>The practice of tying cloud and infrastructure spending to the services and owners that use it.</dd>
+    </dl>
+  </section>
+
+  <section id="inspiration">
+<div class="card insp">
+<div class="eyebrow">Stress test</div>
+<h3>Could one CMDB run a multi-venture enterprise?</h3>
+<p class="muted">The model was tested against a thought experiment: a single group of companies whose CMDB would have to span very different operations, each with its own regulators, physics and pace of change:</p>
+<div class="tags"><span>Launch and satellite networks</span><span>Electric vehicles and grid storage</span><span>Autonomous mobility and robotics</span><span>Frontier AI compute</span><span>Medical devices</span><span>Zero-based efficiency audits</span></div>
+<p class="muted" style="margin-top:12px">If the seven layers hold across all of these at once, they hold for a single enterprise too.</p>
+</div>
+</section>
+
+<section id="next">
+<div class="cta">
+<div>
+<h2>Want to see where your CMDB stands?</h2>
+<p>A Blind Spot Assessment maps your current record against the seven layers, and shows where to start.</p>
+</div>
+<a class="btn" href="index.html#request-info">Request Information</a>
+</div>
+</section>
+</main>
+
+<footer><span class="foot-line">Spreadsheets drift. Servers hide. We keep the lights on.</span><br>© 2026 NEIH Technology · New England Innovation Hub · Framework draft, December 2026 · No cookies, no tracking · <a href="privacy.html">Privacy Policy</a></footer>
+</body>
+</html>

@@ -1,0 +1,44 @@
+name: Test site
+
+on:
+  push:
+    paths: [".test/**"]
+  pull_request:
+    paths: [".test/**"]
+  workflow_dispatch:
+    inputs:
+      pages:
+        description: "Pages to publish, space separated (e.g. building-vision.html). Leave empty to publish every test page and asset."
+        required: false
+        default: ""
+
+permissions:
+  contents: write
+
+jobs:
+  check:
+    if: github.event_name != 'workflow_dispatch'
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - name: Every /.test page is hidden from search engines
+        run: python3 scripts/stage.py check
+
+  promote:
+    if: github.event_name == 'workflow_dispatch' && github.ref == 'refs/heads/main'
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - run: python3 scripts/stage.py check
+      - name: Publish approved test pages to the live site
+        env:
+          PAGES: ${{ github.event.inputs.pages }}
+        run: python3 scripts/stage.py promote $PAGES
+      - name: Commit
+        run: |
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add -A -- . ':!.test'
+          git diff --cached --quiet && { echo "Live site already matches the test site."; exit 0; }
+          git commit -m "Publish approved test pages: ${PAGES:-all}"
+          git push
