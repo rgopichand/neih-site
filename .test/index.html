@@ -1,0 +1,682 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<!-- TEST-ONLY:START -->
+<meta name="robots" content="noindex, nofollow">
+<!-- TEST-ONLY:END -->
+<title>New England Innovation Hub | NEIH© </title>
+<meta name="description" content="NEIH helps IT teams build a configuration record they can trust: CMDB, discovery, integrations and automation, backed by 25 years across ITSM, CMDB and ITOM.">
+<link rel="canonical" href="https://neih.technology/">
+<link rel="icon" href="favicon.svg" type="image/svg+xml">
+<link rel="icon" href="favicon-32.png" sizes="32x32" type="image/png">
+<link rel="apple-touch-icon" href="apple-touch-icon.png">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="New England Innovation Hub">
+<meta property="og:title" content="New England Innovation Hub | CMDB, discovery and IT automation">
+<meta property="og:description" content="Spreadsheets drift. Servers hide. We keep the lights on, guiding every change safely home and your CMDB off the rocks.">
+<meta property="og:url" content="https://neih.technology/">
+<meta property="og:image" content="https://neih.technology/icon-512.png">
+<meta property="og:image:width" content="512">
+<meta property="og:image:height" content="512">
+<meta name="twitter:card" content="summary">
+<style>
+  :root{--bg:#f7f7f5;--card:#fff;--ink:#1d2433;--muted:#5b6475;--accent:#1f5f8b;--line:#e3e5e8;--code:#0f1724}
+  *{box-sizing:border-box}
+  body{margin:0;font-family:system-ui,-apple-system,"Segoe UI",Roboto,sans-serif;color:var(--ink);background:var(--bg);line-height:1.6}
+  a{color:var(--accent);text-decoration:none} a:hover{text-decoration:underline}
+  header{position:sticky;top:0;background:rgba(247,247,245,.95);border-bottom:1px solid var(--line);z-index:10}
+  nav{max-width:960px;margin:auto;display:flex;justify-content:space-between;align-items:center;padding:14px 20px;flex-wrap:wrap;gap:8px}
+  nav .brand{display:flex;align-items:center;gap:10px;font-weight:700;color:var(--ink);line-height:1.1}
+  nav .brand:hover{text-decoration:none}
+  nav .brand img{display:block}
+  nav .brand small{display:block;font-weight:500;color:var(--muted);font-size:.8rem}
+  nav ul{list-style:none;display:flex;gap:18px;margin:0;padding:0;flex-wrap:wrap}
+  main{max-width:960px;margin:auto;padding:0 20px}
+  section{padding:56px 0;border-bottom:1px solid var(--line)}
+  h1{font-size:clamp(1.8rem,4vw,2.6rem);line-height:1.2;margin:0 0 12px}
+  h2{font-size:1.5rem;margin:0 0 18px}
+  h3{font-size:1.05rem;margin:0 0 8px}
+  .lead{font-size:1.15rem;color:var(--muted);max-width:680px}
+  .btn{display:inline-block;margin-top:18px;padding:10px 18px;border-radius:6px;background:var(--accent);color:#fff;font-weight:600}
+  .btn:hover{text-decoration:none;opacity:.9}
+  .stats{display:flex;gap:28px;flex-wrap:wrap;margin-top:28px}
+  .stats div{min-width:120px} .stats b{display:block;font-size:1.6rem;color:var(--accent)}
+  .stats span{color:var(--muted);font-size:.9rem}
+  .grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(260px,1fr));gap:18px}
+  .card{background:var(--card);border:1px solid var(--line);border-radius:8px;padding:20px}
+  .card ul{margin:0;padding-left:18px} .card li{margin:4px 0}
+  .tags{display:flex;flex-wrap:wrap;gap:8px;margin-top:10px}
+  .tags span{background:#eaf1f6;color:var(--accent);padding:3px 10px;border-radius:999px;font-size:.85rem}
+  pre{background:var(--code);color:#e6edf3;padding:14px;border-radius:6px;overflow-x:auto;font-size:.82rem;margin:12px 0 0}
+  .muted{color:var(--muted)}
+  .foot-line{display:inline-block;font-weight:600;color:var(--ink);margin-bottom:4px}
+  footer{max-width:960px;margin:auto;padding:28px 20px;color:var(--muted);font-size:.9rem}
+  .grid.g2{grid-template-columns:repeat(auto-fit,minmax(340px,1fr))}
+  @media (max-width:420px){ .grid.g2{grid-template-columns:1fr} }
+  .mission{hyphens:none !important;-webkit-hyphens:none !important;font-size:1.2rem;font-weight:700;color:var(--ink);border-left:4px solid var(--accent);padding:4px 0 4px 14px;margin:6px 0 16px;max-width:720px;text-align:left !important;line-height:1.45}
+  .eyebrow{text-align:left !important;font-size:.78rem;font-weight:700;letter-spacing:.12em;text-transform:uppercase;color:var(--accent);margin:0 0 6px}
+  .section-intro{color:var(--muted);max-width:700px;margin:-6px 0 22px}
+  .btn-row{display:flex;gap:12px;flex-wrap:wrap;align-items:center;margin-top:18px}
+  .btn-row .btn{margin-top:0}
+  .btn.ghost{background:transparent;color:var(--accent);border:1.5px solid var(--accent)}
+  .card .more{display:inline-block;margin-top:10px;font-weight:600}
+  .card p{margin:0}
+  .service h3{display:flex;gap:10px;align-items:baseline}
+  .service .num{color:var(--accent);font-weight:700;font-size:.9rem}
+  .service .for{font-size:.88rem;color:var(--muted);margin-top:10px;border-top:1px solid var(--line);padding-top:10px}
+  .steps{display:grid;grid-template-columns:repeat(auto-fit,minmax(200px,1fr));gap:0;margin-top:26px;border:1px solid var(--line);border-radius:8px;background:var(--card)}
+  .steps div{padding:16px 18px;border-right:1px solid var(--line)}
+  .steps div:last-child{border-right:0}
+  .steps b{display:block;color:var(--accent);font-size:.78rem;letter-spacing:.1em;text-transform:uppercase;margin-bottom:4px}
+  .steps span{font-size:.93rem}
+  @media (max-width:640px){ .steps div{border-right:0;border-bottom:1px solid var(--line)} .steps div:last-child{border-bottom:0} }
+  .outcomes{display:grid;grid-template-columns:repeat(auto-fit,minmax(200px,1fr));gap:18px}
+  .outcomes div{background:var(--card);border:1px solid var(--line);border-radius:8px;padding:18px}
+  .outcomes b{display:block;font-size:1.5rem;color:var(--accent);line-height:1.2}
+  .outcomes span{color:var(--muted);font-size:.92rem}
+  .cta{background:var(--accent);color:#fff;border-radius:12px;padding:32px 28px;margin:56px 0 0;display:flex;justify-content:space-between;align-items:center;gap:20px;flex-wrap:wrap}
+  .cta h2{margin:0 0 6px;color:#fff}
+  .cta p{margin:0;color:#dbe7f0;max-width:560px}
+  .cta .btn{background:#fff;color:var(--accent);margin-top:0}
+  /* Justified body text; headings/titles keep their default alignment */
+  main p, main li{text-align:justify;text-justify:inter-word;hyphens:auto;-webkit-hyphens:auto}
+  /* Request Information dialog */
+  .nav-cta{font-weight:600}
+  dialog.rfi{border:1px solid var(--line);border-radius:10px;padding:0;width:min(820px,calc(100% - 32px));aspect-ratio:1498/968;overflow:visible;color:var(--ink);background:var(--card);box-shadow:0 20px 50px rgba(15,23,36,.25)}
+  dialog.rfi::backdrop{background:rgba(15,23,36,.45)}
+  /* Faded envelope artwork behind the form, scaled to fill the pop-up */
+  dialog.rfi{isolation:isolate}
+  dialog.rfi::before{content:"";position:absolute;inset:0;z-index:-1;pointer-events:none;
+    background:url("postmark-envelope.jpg") center/100% 100% no-repeat;border-radius:inherit;opacity:.22}
+  .rfi form{position:relative;height:100%;display:flex;flex-direction:column;padding:4.5% 5.5% 4%}
+  .rfi-cols{display:grid;grid-template-columns:1fr 1.25fr;gap:0 22px;flex:1;min-height:0}
+  .rfi-col-msg{display:flex;flex-direction:column}
+  .rfi-col-msg textarea{flex:1;min-height:120px;resize:none}
+  .rfi label:first-child{margin-top:4px}
+  @media (max-width:640px){
+    dialog.rfi{aspect-ratio:auto}
+    dialog.rfi::before{background-size:cover}
+    .rfi form{padding:20px}
+    .rfi-cols{grid-template-columns:1fr}
+    .rfi-col-msg textarea{min-height:130px;resize:vertical}
+  }
+  .rfi-head{display:flex;justify-content:space-between;align-items:center;margin-bottom:6px}
+  .rfi-head h2{margin:0;font-size:1.3rem}
+  .rfi-close{background:none;border:0;font-size:1.5rem;line-height:1;color:var(--muted);cursor:pointer;padding:4px 8px}
+  .rfi label{display:block;font-weight:600;font-size:.9rem;margin:12px 0 4px}
+  .rfi label .opt{font-weight:400;color:var(--muted)}
+  .rfi input,.rfi textarea{width:100%;font:inherit;padding:9px 11px;border:1px solid #cfd3d9;border-radius:6px;background:rgba(255,255,255,.88);color:var(--ink)}
+  .rfi input:focus,.rfi textarea:focus{outline:2px solid var(--accent);outline-offset:1px;border-color:var(--accent)}
+  .rfi textarea{min-height:130px;resize:vertical}
+  .rfi .count{text-align:right;font-size:.8rem;color:var(--muted);margin-top:2px}
+  .rfi .note{font-size:.8rem;color:var(--muted);margin:12px 0 0;text-align:left}
+  .rfi .actions{display:flex;gap:10px;align-items:center;margin-top:16px}
+  .rfi button[type=submit]{border:0;cursor:pointer;margin-top:0;font:inherit;font-weight:600}
+  .rfi button[disabled]{opacity:.6;cursor:wait}
+  .rfi.sent button[disabled]{cursor:not-allowed}
+  .rfi .status{font-size:.9rem;margin:0}
+  .rfi .status.ok{color:#00a86b;font-family:"Roboto Condensed","Arial Narrow","Helvetica Neue",Arial,sans-serif;font-stretch:condensed;
+    font-weight:700;text-transform:uppercase;letter-spacing:.05em;font-size:1rem}
+  .rfi .status.err{color:#b42318}
+  .rfi .note{position:relative}
+  .rfi .postmark{cursor:help;outline:none}
+  .rfi .postmark .tip{position:absolute;right:0;bottom:calc(100% + 6px);max-width:300px;
+    padding:6px 9px;border-radius:6px;background:var(--code);color:#fff;font-size:.7rem;line-height:1.4;text-align:left;
+    opacity:0;visibility:hidden;transition:opacity .15s;pointer-events:none;z-index:2}
+  .rfi .postmark:hover .tip,.rfi .postmark:focus .tip{opacity:1;visibility:visible}
+  /* Circular post-office stamp, styled after the round NEIH cancellation on the envelope */
+  .rfi .actions{justify-content:space-between;align-items:flex-end}
+  .rfi .send-wrap{display:flex;gap:10px;align-items:center}
+  .rfi .stamp-slot{position:relative;height:0}
+  .rfi .roundstamp{position:absolute;top:-22px;left:-4px;width:156px;height:156px;transform:rotate(-12deg);visibility:hidden;z-index:1;
+    color:#6e7d85;opacity:.92;pointer-events:none;user-select:none;mix-blend-mode:multiply}
+  .rfi .roundstamp svg{display:block;width:100%;height:100%;overflow:visible}
+  .rfi .roundstamp text{fill:currentColor;font-family:"Roboto Condensed","Arial Narrow","Helvetica Neue",Arial,sans-serif;
+    font-weight:700;text-transform:uppercase}
+  .rfi .roundstamp .ring{font-size:10.5px;letter-spacing:.08em}
+  .rfi .roundstamp .ring-sm{font-size:7.5px;letter-spacing:.06em}
+  .rfi .roundstamp .ip{font-size:12px;letter-spacing:.02em}
+  .rfi .roundstamp .ip.ip6{font-size:8px;letter-spacing:0;text-transform:none}
+  .rfi .roundstamp .country{font-size:8px;letter-spacing:.1em}
+  .rfi .roundstamp .star{font-size:11px}
+  .rfi .roundstamp .dt{font-size:6px;letter-spacing:.06em}
+  .rfi .roundstamp .ring-zip{font-size:11px;letter-spacing:.3em}
+  .rfi .roundstamp .mask path{fill:none;stroke:currentColor;stroke-width:1.7;stroke-linecap:round;stroke-linejoin:round}
+  .rfi .roundstamp.anon .known{display:none}
+  .rfi .roundstamp:not(.anon) .mask{display:none}
+  .rfi .roundstamp.show{visibility:visible;animation:stamp-in .45s cubic-bezier(.2,1.4,.4,1) both}
+  @keyframes stamp-in{0%{opacity:0;transform:rotate(-24deg) scale(1.7)}100%{opacity:.92;transform:rotate(-12deg) scale(1)}}
+  .rfi .note{transition:opacity .3s;position:absolute;right:5.5%;bottom:7.5%;max-width:46%;margin:0;text-align:right} .rfi.sent .note{opacity:0}
+  @media (max-width:640px){ .rfi .note{position:static;max-width:none;margin:14px 0 0} .rfi .status.ok{font-size:.85rem} .rfi .stamp-slot.show{height:auto;display:flex;justify-content:center;margin:-22px 0 -26px} .rfi .roundstamp{position:relative;top:auto;left:auto;width:150px;height:150px} .rfi.sent .note{display:none} }
+  .rfi .hp{position:absolute;left:-9999px;width:1px;height:1px;overflow:hidden}
+</style>
+</head>
+<body>
+<!-- TEST-ONLY:START -->
+<div id="test-banner" role="note" style="background:#8b5a1f;color:#fff;font:600 .85rem/1.4 system-ui,sans-serif;padding:8px 16px;text-align:center">TEST PREVIEW · not published · hidden from search engines. <a href="https://neih.technology/" style="color:#fff;text-decoration:underline">View the live page</a></div>
+<!-- TEST-ONLY:END -->
+<header>
+  <nav>
+    <a class="brand" href="#" aria-label="New England Innovation Hub, home"><img src="logo-mark.svg" width="34" height="34" alt=""><span>New England<small>Innovation Hub</small></span></a>
+    <ul>
+      <li><a href="#services">Services</a></li>
+      <li><a href="#about">About</a></li>
+      <li><a href="#expertise">Expertise</a></li>
+      <li><a href="#ideas">Ideas</a></li>
+      <li><a href="building-vision.html">Vision</a></li>
+      <li><a href="#contact">Contact</a></li>
+      <li><a href="#request-info" class="nav-cta" id="rfi-open">Request Information</a></li>
+    </ul>
+  </nav>
+</header>
+
+<main>
+  <section>
+    <p class="eyebrow">CMDB · Discovery · Integration · Automation</p>
+    <h1>Making IT operations visible, connected and automated.</h1>
+    <p class="mission">Spreadsheets drift. Servers hide. We keep the lights on, guiding every change safely home and your CMDB off the rocks.</p>
+    <p class="lead">We help IT teams build a configuration record they can trust: accurate asset data, connected tools and automation that keeps it honest. Our work draws on 25 years across ITSM, CMDB, ITOM and end-to-end enterprise integrations.</p>
+    <div class="btn-row">
+      <a class="btn rfi-link" href="#request-info">Request Information</a>
+      <a class="btn ghost" href="building-vision.html">Explore the 4D Pyramix</a>
+    </div>
+    <div class="stats">
+      <div><b>25</b><span>years in IT</span></div>
+      <div><b>15+</b><span>IT domains covered</span></div>
+      <div><b>ServiceNow</b><span>CMDB · ITOM · ITSM</span></div>
+    </div>
+  </section>
+
+  <section id="services">
+    <p class="eyebrow">Services</p>
+    <h2>How we help</h2>
+    <p class="section-intro">Focused engagements that turn configuration data into something Incident, Change, Security and Finance can rely on.</p>
+    <div class="grid g2">
+      <div class="card service">
+        <h3><span class="num">01</span>CMDB Blind Spot Assessment</h3>
+        <p>A focused health check of where your records and reality disagree, what that gap costs, and a prioritized plan to close it.</p>
+        <p class="for">For teams that suspect their CMDB can't be trusted, or are planning a ServiceNow upgrade or migration.</p>
+      </div>
+      <div class="card service">
+        <h3><span class="num">02</span>Discovery &amp; integration build-out</h3>
+        <p>ServiceNow Discovery and Service Mapping, Device42, NetBox, AWS and Nutanix discovery, and automated intake from purchase order to CI record.</p>
+        <p class="for">For teams still keying in assets by hand or reconciling spreadsheets.</p>
+      </div>
+      <div class="card service">
+        <h3><span class="num">03</span>Vulnerability context</h3>
+        <p>Combine CVE/NVD and CISA KEV feeds with the CMDB, so every vulnerability is tied to the assets, services and owners it affects.</p>
+        <p class="for">For security and operations teams who need to fix what is exploited and exposed first.</p>
+      </div>
+      <div class="card service">
+        <h3><span class="num">04</span>AI-ready CMDB roadmap</h3>
+        <p>A practical plan, based on our <a href="building-vision.html">4D Pyramix</a> framework, for letting AI agents use your CMDB safely, with clear ownership and measurable trust.</p>
+        <p class="for">For leaders preparing operations for AI agents and automation.</p>
+      </div>
+    </div>
+    <div class="steps" aria-label="How an engagement works">
+      <div><b>1 · Assess</b><span>Measure where the record and reality disagree.</span></div>
+      <div><b>2 · Design</b><span>Agree the data model, sources of truth and owners.</span></div>
+      <div><b>3 · Build</b><span>Discovery, integrations and automation that keep data current.</span></div>
+      <div><b>4 · Hand over</b><span>Runbooks, KPIs and a team that can run it without us.</span></div>
+    </div>
+  </section>
+
+  <section id="about">
+    <p class="eyebrow">About</p>
+    <h2>Built from the console up</h2>
+    <p>New England Innovation Hub grew out of 25 years of hands-on IT work, starting with servers and networks and growing into connecting every part of IT operations. Today we focus on ServiceNow, discovery and integrations, and on making the CMDB a product its users can trust.</p>
+    <div class="grid">
+      <div class="card">
+        <h3>What we do</h3>
+        <ul>
+          <li>Keep the CMDB accurate with discovery and integrations</li>
+          <li>Automate asset intake, from purchase order to CI record</li>
+          <li>Connect vulnerability data to the assets that carry it</li>
+          <li>Turn manual operations tasks into repeatable automation</li>
+        </ul>
+      </div>
+      <div class="card">
+        <h3>How we work</h3>
+        <ul>
+          <li>Start from the data model, then the tooling</li>
+          <li>Automate the repetitive work first</li>
+          <li>Build for the people who run it after go-live</li>
+          <li>Measure it: if it isn't visible, it isn't done</li>
+        </ul>
+      </div>
+      <div class="card">
+        <h3>Experience across IT</h3>
+        <ul>
+          <li>Linux, Windows and network administration</li>
+          <li>Monitoring: servers, network, applications, databases, firewalls, cloud</li>
+          <li>Security operations, IAM and MDM</li>
+          <li>DevOps, HRSD, CSM/FSM, capex/opex cost management</li>
+        </ul>
+      </div>
+    </div>
+  </section>
+
+  <section id="expertise">
+    <p class="eyebrow">Expertise</p>
+    <h2>Platforms and practices</h2>
+    <div class="grid g2">
+      <div class="card">
+        <h3>ServiceNow</h3>
+        <ul>
+          <li>CMDB design, health and reconciliation</li>
+          <li>ITOM Discovery and Service Mapping</li>
+          <li>ITSM processes: incident, change, problem</li>
+          <li>Vulnerability Response, HRSD, CSM/FSM</li>
+        </ul>
+      </div>
+      <div class="card">
+        <h3>Automation &amp; integration</h3>
+        <ul>
+          <li>PowerShell for APIs, reporting and bulk updates</li>
+          <li>REST integrations between ITSM, asset and vendor tools</li>
+          <li>Scheduled jobs that sync data without manual work</li>
+        </ul>
+      </div>
+      <div class="card">
+        <h3>Infrastructure &amp; discovery</h3>
+        <ul>
+          <li>Device42 and NetBox for asset and network data</li>
+          <li>AWS cloud discovery</li>
+          <li>Nutanix discovery into the CMDB</li>
+          <li>IBM AIX / VIOS administration</li>
+        </ul>
+      </div>
+      <div class="card">
+        <h3>Governance &amp; cost</h3>
+        <ul>
+          <li>IT asset management, hardware and software</li>
+          <li>IAM and MDM</li>
+          <li>Capex/opex tracking and cost visibility</li>
+        </ul>
+      </div>
+    </div>
+    <div class="tags">
+      <span>ServiceNow</span><span>CMDB</span><span>ITOM</span><span>ITSM</span><span>PowerShell</span><span>Device42</span><span>NetBox</span><span>AWS</span><span>Nutanix</span><span>AIX/VIOS</span><span>REST APIs</span><span>Vulnerability Mgmt</span>
+    </div>
+  </section>
+
+  <section id="outcomes">
+    <p class="eyebrow">Outcomes</p>
+    <h2>What we work toward</h2>
+    <p class="section-intro">Every engagement is measured against targets like these, agreed with you at the start.</p>
+    <div class="outcomes">
+      <div><b>&lt; 30 days</b><span>maximum age of any open drift between record and reality</span></div>
+      <div><b>100%</b><span>of changes traceable to the CIs they touch</span></div>
+      <div><b>0</b><span>assets keyed in by hand once intake is automated</span></div>
+      <div><b>Exploited first</b><span>vulnerabilities ranked by real exposure, not just severity</span></div>
+    </div>
+  </section>
+
+  <section id="ideas">
+    <p class="eyebrow">Ideas &amp; Notes</p>
+    <h2>What we're building and thinking about</h2>
+    <p class="section-intro">Working ideas, updated as they evolve.</p>
+    <div class="grid g2">
+      <div class="card">
+        <h3>Change as the connecting thread</h3>
+        <ul>
+          <li>Most change processes stop at approval</li>
+          <li>Link each change to the CIs, incidents and services it touches</li>
+          <li>See upstream causes and downstream impact in one view</li>
+        </ul>
+      </div>
+      <div class="card">
+        <h3>A self-healing CMDB, from purchase order to CI</h3>
+        <ul>
+          <li>Discovery and procurement data reconcile assets automatically</li>
+          <li>Asset records carry serial numbers and warranty from day one</li>
+          <li>Supplier data supports supply-chain security requirements</li>
+          <li>No re-keying, and fewer orphaned assets</li>
+        </ul>
+      </div>
+      <div class="card">
+        <h3>From CVE to CI in minutes</h3>
+        <ul>
+          <li>Combine CVE/NVD and CISA KEV feeds</li>
+          <li>Match them to real assets in the CMDB</li>
+          <li>Fix what is exploited and exposed first</li>
+        </ul>
+      </div>
+      <div class="card">
+        <h3>An AI-native CMDB</h3>
+        <p>What changes when AI agents read and propose updates to the CMDB, and why a named human should still approve every write.</p>
+        <a class="more" href="building-vision.html">Read the 4D Pyramix framework →</a>
+      </div>
+    </div>
+    <div class="cta">
+      <div>
+        <h2>Not sure how far to trust your CMDB?</h2>
+        <p>Start with a Blind Spot Assessment. We'll show where the record and reality disagree, and what to fix first.</p>
+      </div>
+      <a class="btn rfi-link" href="#request-info">Request Information</a>
+    </div>
+  </section>
+
+  <section id="contact">
+    <p class="eyebrow">Contact</p>
+    <h2>Let's talk</h2>
+    <p>We're open to conversations about CMDB, automation, integrations and new opportunities.</p>
+    <ul>
+      <li>Email: use the <a href="#request-info" class="rfi-link">Request Information form</a></li>
+      <li>LinkedIn: <a href="https://www.linkedin.com/in/neih">linkedin.com/in/neih</a></li>
+      <li>Based in the Greater Boston Area</li>
+    </ul>
+  </section>
+</main>
+
+<footer><span class="foot-line">Spreadsheets drift. Servers hide. We keep the lights on.</span><br>© NEIH Technology · New England Innovation Hub · No cookies, no tracking · <a href="privacy.html">Privacy Policy</a></footer>
+
+<dialog class="rfi" id="rfi" aria-labelledby="rfi-title">
+  <form id="rfi-form" novalidate>
+    <div class="rfi-head">
+      <h2 id="rfi-title">Request Information</h2>
+      <button type="button" class="rfi-close" id="rfi-close" aria-label="Close">&times;</button>
+    </div>
+    <div class="rfi-cols">
+    <div class="rfi-col">
+    <label for="rfi-name">Name</label>
+    <input id="rfi-name" name="name" type="text" autocomplete="name" maxlength="100" required>
+    <label for="rfi-phone">Phone <span class="opt">(optional)</span></label>
+    <input id="rfi-phone" name="phone" type="tel" autocomplete="tel" maxlength="30">
+    <label for="rfi-email">Email</label>
+    <input id="rfi-email" name="email" type="email" autocomplete="email" maxlength="150" required>
+    <div class="stamp-slot" id="rfi-stamp-slot">
+    <div class="roundstamp anon" id="rfi-stamp" role="img" aria-label="Digital postmark">
+      <svg viewBox="0 0 128 128" aria-hidden="true">
+        <defs>
+          <path id="ps-ring" d="M 14.5,64 A 49.5,49.5 0 1 1 113.5,64 A 49.5,49.5 0 1 1 14.5,64"/>
+        </defs>
+        <circle cx="64" cy="64" r="61" fill="none" stroke="currentColor" stroke-width="2.6"/>
+        <circle cx="64" cy="64" r="40" fill="none" stroke="currentColor" stroke-width="1.6"/>
+        <text class="ring" id="ps-loc-t"><textPath href="#ps-ring" startOffset="0" id="ps-loc">Digital Postmark</textPath></text>
+        <g class="known">
+          <text class="ip" id="ps-ip" x="64" y="57" text-anchor="middle"></text>
+          <line id="ps-rule" x1="36" y1="65" x2="92" y2="65" stroke="currentColor" stroke-width="1"/>
+          <text class="country" id="ps-country" x="64" y="72" text-anchor="middle"></text>
+        </g>
+        <g class="mask" transform="translate(64 64) scale(1.02) translate(-64 -65)">
+          <path d="M64,40 C78,40 84,50 83,62 C82,76 74,88 64,90 C54,88 46,76 45,62 C44,50 50,40 64,40 Z"/>
+          <path d="M50,55 Q56,51 61,55 M67,55 Q72,51 78,55"/>
+          <path d="M51,60 Q56,64 60,60 M68,60 Q72,64 77,60"/>
+          <path d="M50,69 Q52,73 57,72 Q61,70 64,72 Q67,70 71,72 Q76,73 78,69"/>
+          <path d="M57,77 Q64,81 71,77"/>
+          <path d="M62,82 L64,87 L66,82"/>
+        </g>
+      </svg>
+    </div>
+    </div>
+    </div>
+    <div class="rfi-col rfi-col-msg">
+    <label for="rfi-message">Message</label>
+    <textarea id="rfi-message" name="message" maxlength="1000" required aria-describedby="rfi-count"></textarea>
+    <div class="count" id="rfi-count" aria-live="polite">0 / 1000</div>
+    </div>
+    </div>
+    <div class="hp" aria-hidden="true"><label for="rfi-hp">Leave this empty</label><input id="rfi-hp" name="_honey" type="text" tabindex="-1" autocomplete="off"></div>
+    <div class="actions">
+      <div class="send-wrap">
+        <button type="submit" class="btn" id="rfi-submit">Send</button>
+        <p class="status" id="rfi-status" role="status" aria-live="polite"></p>
+      </div>
+    </div>
+    <p class="note">To keep spam away and replies personal, this message travels with a <span class="postmark" tabindex="0" aria-describedby="postmark-tip">digital postmark<span class="tip" id="postmark-tip" role="tooltip">Visitor identification using web logs and digital fingerprint details are included with your message.</span></span>.</p>
+  </form>
+</dialog>
+
+<script>
+(function(){
+  // FormSubmit private alias (stands in for the delivery address, which stays out of the page)
+  var ENDPOINT = 'https://formsubmit.co/ajax/312c6093d7549c366b610566529cfae9';
+  // Web3Forms access key (public by design). When set, Web3Forms is tried first (fast) and
+  // FormSubmit is the backup. Leave empty to use FormSubmit only.
+  var W3F_KEY = 'fdc6db9b-c6f6-480c-ac9e-fed13433c4e3';
+  var W3F_ENDPOINT = 'https://api.web3forms.com/submit';
+  var MAX = 1000;
+  var dlg = document.getElementById('rfi'), form = document.getElementById('rfi-form');
+  var msg = document.getElementById('rfi-message'), count = document.getElementById('rfi-count');
+  var status = document.getElementById('rfi-status'), submit = document.getElementById('rfi-submit');
+  function val(id){ return document.getElementById(id).value.trim(); }
+
+  function setStatus(text, cls){ status.textContent = text; status.className = 'status' + (cls ? ' ' + cls : ''); }
+  var netPromise = null;
+  function getNet(){ return netPromise || (netPromise = lookupIP()); }
+  function fit(el, max){            // squeeze text that would run past its space
+    el.removeAttribute('textLength'); el.removeAttribute('lengthAdjust');
+    try { if(el.getComputedTextLength() > max){ el.setAttribute('textLength', max); el.setAttribute('lengthAdjust', 'spacingAndGlyphs'); } } catch(_){}
+  }
+  function setText(id, t){ document.getElementById(id).textContent = t; }
+  var stEl = document.getElementById('rfi-stamp'), slot = document.getElementById('rfi-stamp-slot');
+  function hideStamp(){ stEl.classList.remove('show'); slot.classList.remove('show'); dlg.classList.remove('sent'); }
+  function showStamp(net){
+    stamp(net);
+    stEl.classList.remove('show'); void stEl.offsetWidth;   // restart the stamp animation
+    slot.classList.add('show'); stEl.classList.add('show'); dlg.classList.add('sent');
+  }
+  function tspans(el, lines, x, firstDy, step){
+    el.textContent = '';
+    lines.forEach(function(line, i){
+      var ts = document.createElementNS('http://www.w3.org/2000/svg', 'tspan');
+      ts.setAttribute('x', x); ts.setAttribute('dy', i ? step : firstDy); ts.textContent = line; el.appendChild(ts);
+    });
+  }
+  function place(el, y){ el.setAttribute('y', y); }
+  // Fill the whole outer ring: grow or shrink the lettering, then spread or squeeze it
+  // so the text (ending in a star that joins back to the start) closes the circle exactly.
+  var RING = 2 * Math.PI * 49.5;
+  function fillRing(items){
+    var tp = document.getElementById('ps-loc'), txt = document.getElementById('ps-loc-t');
+    tp.textContent = items.filter(Boolean).join('  ★  ') + '  ★  ';
+    tp.removeAttribute('textLength'); tp.removeAttribute('lengthAdjust');
+    var len = function(){ try { return tp.getComputedTextLength(); } catch(_){ return 0; } };
+    var size = 11.5; txt.style.fontSize = size + 'px';
+    while(len() > RING && size > 6){ size -= 0.25; txt.style.fontSize = size + 'px'; }
+    tp.setAttribute('textLength', RING.toFixed(2));
+    tp.setAttribute('lengthAdjust', len() > RING ? 'spacingAndGlyphs' : 'spacing');
+  }
+  function tspans(el, lines, x, firstDy, step){
+    el.textContent = '';
+    lines.forEach(function(line, i){
+      var ts = document.createElementNS('http://www.w3.org/2000/svg', 'tspan');
+      ts.setAttribute('x', x); ts.setAttribute('dy', i ? step : firstDy); ts.textContent = line; el.appendChild(ts);
+    });
+  }
+  // Date and time in the visitor's location: time zone from ipwho.is / ipapi.co, and
+  // ipwho.is's clock to correct a device whose clock is wrong. Falls back to the device.
+  function locTime(net){
+    var ms = Date.now() + ((net && net.skew) || 0), at = new Date(ms), tz = net && net.tz;
+    var opts = function(o){ if(tz) o.timeZone = tz; return o; };
+    var dateFmt, timeParts;
+    try {
+      dateFmt = new Intl.DateTimeFormat('en-US', opts({ day: '2-digit', month: 'short', year: 'numeric' })).format(at);
+      timeParts = new Intl.DateTimeFormat('en-US', opts({ hour: 'numeric', minute: '2-digit', hour12: true, timeZoneName: 'short' })).formatToParts(at);
+    } catch(_){                                      // unknown time zone name: use the device's
+      tz = null;
+      dateFmt = new Intl.DateTimeFormat('en-US', { day: '2-digit', month: 'short', year: 'numeric' }).format(at);
+      timeParts = new Intl.DateTimeFormat('en-US', { hour: 'numeric', minute: '2-digit', hour12: true, timeZoneName: 'short' }).formatToParts(at);
+    }
+    var abbr = net && net.tzAbbr && tz ? net.tzAbbr : null;   // e.g. IST rather than GMT+5:30
+    var time = timeParts.map(function(p){ return p.type === 'timeZoneName' && abbr ? abbr : p.value; }).join('');
+    return { date: dateFmt.replace(',', ''), time: time, full: dateFmt + ', ' + time + (tz ? ' (' + tz + ')' : ' (visitor device time)') };
+  }
+  function stamp(net){
+    var when = locTime(net), d = when.date, t = when.time;
+
+    if(!net || net.ip === 'Unavailable'){           // lookup failed: anonymous postmark
+      stEl.classList.add('anon');
+      fillRing(['Digital Postmark', d, t]);
+      return;
+    }
+    stEl.classList.remove('anon');
+
+    var parts = [net.city, net.region].filter(Boolean);
+    if(parts.length === 2 && parts[0].toLowerCase() === parts[1].toLowerCase()) parts.pop();   // e.g. Tokyo, Tokyo
+    fillRing(parts.concat([net.postal, d, t]));
+
+    // Inner core: IP address, rule, country
+    var ipEl = document.getElementById('ps-ip'), ip = String(net.ip);
+    var cEl = document.getElementById('ps-country'), country = String(net.country || '');
+    var rule = document.getElementById('ps-rule');
+    var ip6 = ip.indexOf(':') > -1 && ip.length > 15;
+    ipEl.classList.toggle('ip6', ip6); ipEl.removeAttribute('textLength');
+    cEl.removeAttribute('textLength'); cEl.style.fontSize = '';
+    if(ip6){
+      var g = ip.split(':'), half = Math.ceil(g.length / 2);
+      ipEl.setAttribute('y', 56); tspans(ipEl, [g.slice(0, half).join(':') + ':', g.slice(half).join(':')], 64, '-4', '8.5');
+      [].forEach.call(ipEl.childNodes, function(n){ fit(n, 68); });
+    } else { ipEl.textContent = ip; ipEl.setAttribute('y', 60); fit(ipEl, 66); }
+    rule.setAttribute('y1', 65); rule.setAttribute('y2', 65);
+    if(country.length > 18){                         // long country: two lines
+      var w = country.split(' '), mid = Math.ceil(w.length / 2);
+      cEl.style.fontSize = '7px'; cEl.setAttribute('y', 74);
+      tspans(cEl, [w.slice(0, mid).join(' '), w.slice(mid).join(' ')], 64, '0', '8');
+      [].forEach.call(cEl.childNodes, function(n){ fit(n, 64); });
+    } else { cEl.textContent = country; cEl.setAttribute('y', 76); fit(cEl, 66); }
+  }
+  function open(e){ if(e) e.preventDefault(); setStatus(''); hideStamp(); dlg.showModal(); document.getElementById('rfi-name').focus(); }
+  document.getElementById('rfi-open').addEventListener('click', open);
+  [].forEach.call(document.querySelectorAll('.rfi-link'), function(a){ a.addEventListener('click', open); });
+  document.getElementById('rfi-close').addEventListener('click', function(){ dlg.close(); });
+  dlg.addEventListener('click', function(e){ if(e.target === dlg) dlg.close(); });
+  if(location.hash === '#request-info') open();
+
+  // Editing after a successful send clears the postmark and allows sending again
+  var inFlight = false;   // a send still travelling in the background
+  form.addEventListener('input', function(){ if(stEl.classList.contains('show') && !inFlight){ hideStamp(); setStatus(''); submit.disabled = false; } });
+  msg.addEventListener('input', function(){
+    if(msg.value.length > MAX) msg.value = msg.value.slice(0, MAX);
+    count.textContent = msg.value.length + ' / ' + MAX;
+  });
+
+  function browserInfo(){
+    var ua = navigator.userAgent, b = 'Unknown browser', os = 'Unknown OS', m;
+    if((m = ua.match(/Edg\/([\d.]+)/))) b = 'Edge ' + m[1];
+    else if((m = ua.match(/OPR\/([\d.]+)/))) b = 'Opera ' + m[1];
+    else if((m = ua.match(/Firefox\/([\d.]+)/))) b = 'Firefox ' + m[1];
+    else if((m = ua.match(/Chrome\/([\d.]+)/))) b = 'Chrome ' + m[1];
+    else if((m = ua.match(/Version\/([\d.]+).*Safari/))) b = 'Safari ' + m[1];
+    if(/Windows NT/.test(ua)) os = 'Windows';
+    else if(/iPhone|iPad|iPod/.test(ua)) os = 'iOS';
+    else if(/Mac OS X/.test(ua)) os = 'macOS';
+    else if(/Android/.test(ua)) os = 'Android';
+    else if(/CrOS/.test(ua)) os = 'ChromeOS';
+    else if(/Linux/.test(ua)) os = 'Linux';
+    var tz = ''; try { tz = Intl.DateTimeFormat().resolvedOptions().timeZone || ''; } catch(_){}
+    return { summary: b + ' on ' + os, ua: ua, lang: navigator.language || '', tz: tz,
+             screen: screen.width + 'x' + screen.height };
+  }
+
+  function withTimeout(url, ms){
+    var c = new AbortController(), t = setTimeout(function(){ c.abort(); }, ms);
+    return fetch(url, { signal: c.signal }).then(function(r){ clearTimeout(t); if(!r.ok) throw new Error(r.status); return r.json(); });
+  }
+  // Location lookup: ask ipwho.is and ipapi.co at the same time; prefer ipwho.is (more accurate
+  // for local providers) and use ipapi.co only if ipwho.is fails. Each gives up after 2.5 s.
+  var LOOKUP_MS = 2500;
+  function fromIpwho(d){
+    if(!d || d.success === false || !d.ip) throw new Error('ipwho');
+    var tzo = d.timezone || {}, skew = 0;
+    if(tzo.current_time){ var srv = Date.parse(tzo.current_time); if(!isNaN(srv) && Math.abs(srv - Date.now()) > 120000) skew = srv - Date.now(); }
+    return { tz: tzo.id, tzAbbr: tzo.abbr, skew: skew, ip: d.ip, city: d.city, region: d.region, regionCode: d.region_code, postal: d.postal, country: d.country, loc: [d.city, [d.region, d.postal].filter(Boolean).join(' '), d.country].filter(Boolean).join(', '), org: (d.connection && d.connection.isp) || '' };
+  }
+  function fromIpapi(d){
+    if(!d || d.error || !d.ip) throw new Error('ipapi');
+    return { tz: d.timezone, ip: d.ip, city: d.city, region: d.region, regionCode: d.region_code, postal: d.postal, country: d.country_name, loc: [d.city, [d.region, d.postal].filter(Boolean).join(' '), d.country_name].filter(Boolean).join(', '), org: d.org || '' };
+  }
+  function lookupIP(){
+    var who = withTimeout('https://ipwho.is/', LOOKUP_MS).then(fromIpwho);
+    var api = withTimeout('https://ipapi.co/json/', LOOKUP_MS).then(fromIpapi);
+    api.catch(function(){});                         // avoid unhandled-rejection noise
+    return who.catch(function(){ return api; })
+              .catch(function(){ return { ip: 'Unavailable', loc: 'Unavailable', org: '' }; });
+  }
+
+  // ---- Delivery -------------------------------------------------------------------------
+  // Requests are sent as plain form data with keepalive, so the browser finishes them even
+  // if the visitor closes the tab or leaves the page right after pressing Send.
+  var pending = null;                       // a send waiting for the location lookup
+
+  function fields(net){
+    var br = browserInfo();
+    return {
+      'Name': val('rfi-name'),
+      'Phone': val('rfi-phone') || '(not given)',
+      'Email': val('rfi-email'),
+      'Message': msg.value.trim().slice(0, MAX),
+      // Footer: requester details
+      '— Requester IP': net.ip + (net.org ? ' (' + net.org + ')' : ''),
+      '— Requester location': net.loc,
+      '— Browser': br.summary,
+      '— User agent': br.ua,
+      '— Language / time zone / screen': [br.lang, br.tz, br.screen].filter(Boolean).join(' · '),
+      '— Page': location.href,
+      '— Submitted': locTime(net).full
+    };
+  }
+  function postTo(url, data){
+    var ctl = new AbortController(), limit = setTimeout(function(){ ctl.abort(); }, 90000);
+    var body = new URLSearchParams();
+    Object.keys(data).forEach(function(k){ body.append(k, data[k]); });
+    return fetch(url, { method: 'POST', headers: { 'Accept': 'application/json' }, body: body, keepalive: true, signal: ctl.signal })
+      .then(function(r){
+        return r.json().catch(function(){ return {}; }).then(function(d){
+          clearTimeout(limit);
+          if(!r.ok || d.success === false || d.success === 'false') throw new Error(d.message || r.status);
+        });
+      }, function(err){ clearTimeout(limit); throw err; });
+  }
+  function viaFormSubmit(f){
+    return postTo(ENDPOINT, Object.assign({ _subject: 'Request Information: ' + f.Name, _template: 'table', _captcha: 'false', _replyto: f.Email }, f));
+  }
+  function viaWeb3Forms(f){
+    return postTo(W3F_ENDPOINT, Object.assign({ access_key: W3F_KEY, subject: 'Request Information: ' + f.Name, from_name: 'NEIH website', replyto: f.Email }, f));
+  }
+  function post(f){
+    if(!W3F_KEY) return viaFormSubmit(f);
+    return viaWeb3Forms(f).catch(function(err){
+      if(window.console) console.warn('Web3Forms failed, trying FormSubmit:', err && err.message);
+      return viaFormSubmit(f);
+    });
+  }
+  function deliver(job, net, onScreen){
+    job.sent = true; if(pending === job) pending = null;
+    var f = fields(net);
+    if(onScreen){ inFlight = true; setStatus('Thank you, your message is on its way.', 'ok'); showStamp(net); }
+    post(f).then(function(){
+      inFlight = false;
+      setStatus('Thank you, your message has been sent.', 'ok');
+      submit.disabled = true;                        // stays off after success to avoid duplicates
+    }).catch(function(err){
+      inFlight = false;
+      if(window.console) console.warn('Request Information send failed:', err && (err.name === 'AbortError' ? 'no reply from the mail service in 90 s' : err.message));
+      hideStamp();
+      setStatus('Sorry, it could not be sent. Please try again shortly, or reach out on LinkedIn.', 'err');
+      submit.disabled = false;
+    });
+  }
+  // Leaving before the location lookup finished: send at once without it rather than lose the message.
+  window.addEventListener('pagehide', function(){
+    if(pending && !pending.sent) deliver(pending, { ip: 'Not looked up (visitor left the page)', loc: 'Not looked up', org: '' }, false);
+  });
+
+  form.addEventListener('submit', function(e){
+    e.preventDefault();
+    if(document.getElementById('rfi-hp').value) return;               // bot trap
+    if(!form.checkValidity()){ form.reportValidity(); return; }
+    submit.disabled = true; setStatus('Stamping your postmark…'); hideStamp();
+    // The postmark is stamped as soon as the location is known (2.5 s at most); the email
+    // itself keeps travelling in the background, however slow the mail service is.
+    var job = { sent: false };
+    pending = job;
+    getNet().then(function(net){ if(!job.sent) deliver(job, net, true); });
+  });
+})();
+</script>
+</body>
+</html>
