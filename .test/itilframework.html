@@ -1,0 +1,306 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<!-- TEST-ONLY:START -->
+<meta name="robots" content="noindex, nofollow">
+<!-- TEST-ONLY:END -->
+<title>ITIL Framework | New England Innovation Hub</title>
+<meta name="description" content="How ITIL practices, SecOps, NetOps, monitoring and HR connect through one CI, from service catalog to major incident, change and CVE.">
+<link rel="canonical" href="https://neih.technology/itilframework.html">
+<link rel="icon" href="/favicon.svg" type="image/svg+xml">
+<link rel="icon" href="/favicon-32.png" sizes="32x32" type="image/png">
+<link rel="apple-touch-icon" href="/apple-touch-icon.png">
+<style>
+:root{--bg:#f7f7f5;--card:#fff;--ink:#1d2433;--muted:#5b6475;--accent:#1f5f8b;--sky:#7fb6da;--gold:#f2c14e;--line:#e3e5e8;--navy:#141b29}
+*{box-sizing:border-box}
+body{margin:0;font-family:system-ui,-apple-system,"Segoe UI",Roboto,sans-serif;color:var(--ink);background:var(--bg);line-height:1.6}
+a{color:var(--accent);text-decoration:none}a:hover{text-decoration:underline}
+header{position:sticky;top:0;background:rgba(247,247,245,.96);border-bottom:1px solid var(--line);z-index:20}
+nav{max-width:1120px;margin:auto;display:flex;justify-content:space-between;align-items:center;padding:12px 20px;gap:10px;flex-wrap:wrap}
+.brand{display:flex;align-items:center;gap:10px;font-weight:700;color:var(--ink);line-height:1.1}
+.brand small{display:block;font-weight:500;color:var(--muted);font-size:.8rem}
+nav ul{list-style:none;display:flex;gap:18px;margin:0;padding:0;flex-wrap:wrap;font-size:.95rem}
+.btn{display:inline-block;padding:11px 20px;border-radius:6px;background:var(--accent);color:#fff;font-weight:600}
+.btn:hover{text-decoration:none;opacity:.92}
+.btn.ghost{background:transparent;color:#fff;border:1px solid rgba(255,255,255,.5)}
+.wrap{max-width:1120px;margin:auto;padding:0 20px}
+section{padding:72px 0}
+.eyebrow{text-transform:uppercase;letter-spacing:.09em;font-size:.78rem;font-weight:700;color:var(--accent);margin-bottom:8px}
+h1{font-size:clamp(2rem,4.6vw,3.2rem);line-height:1.12;margin:0 0 16px}
+h2{font-size:clamp(1.5rem,3vw,2.1rem);line-height:1.2;margin:0 0 10px}
+h3{font-size:1.08rem;margin:0 0 8px}
+.lead{font-size:1.15rem;color:var(--muted);max-width:720px}
+.muted{color:var(--muted)}
+.grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(250px,1fr));gap:18px;margin-top:28px}
+.card{background:var(--card);border:1px solid var(--line);border-radius:10px;padding:22px}
+.card ul{margin:8px 0 0;padding-left:18px}.card li{margin:4px 0}
+.tag{display:inline-block;font-size:.72rem;font-weight:700;letter-spacing:.05em;padding:2px 9px;border-radius:999px;background:#eaf1f6;color:var(--accent);margin-bottom:10px}
+/* hero */
+.hero{background:var(--navy);color:#fff;padding:84px 0 72px}
+.hero .lead{color:#c3cbd8}
+.hero .eyebrow{color:var(--sky)}
+.hero-grid{display:grid;grid-template-columns:1.15fr .85fr;gap:40px;align-items:center}
+.hero-stats{display:flex;gap:30px;flex-wrap:wrap;margin-top:30px}
+.hero-stats b{display:block;font-size:1.6rem;color:var(--gold)}
+.hero-stats span{font-size:.88rem;color:#c3cbd8}
+.cta-row{display:flex;gap:12px;flex-wrap:wrap;margin-top:24px}
+/* pains */
+.pains{display:grid;grid-template-columns:repeat(4,1fr);gap:1px;background:var(--line);border:1px solid var(--line);border-radius:10px;overflow:hidden;margin-top:28px}
+.pains div{background:#fff;padding:20px}
+.pains b{display:block;margin-bottom:6px}
+/* services */
+.svc{position:relative;padding-top:26px}
+.svc .num{position:absolute;top:16px;right:18px;font-size:1.6rem;font-weight:800;color:#dbe3ea}
+.svc .out{margin-top:12px;padding-top:10px;border-top:1px dashed var(--line);font-size:.9rem;color:var(--muted)}
+.svc .out b{color:var(--ink)}
+/* tiers */
+.tiers{display:grid;grid-template-columns:repeat(3,1fr);gap:0;margin-top:30px;align-items:end}
+.tier{color:#fff;padding:24px;border-radius:10px 10px 0 0}
+.tier h3{font-size:1.4rem;margin-bottom:4px}
+.t1{min-height:230px}.t2{background:#1f5f8b;min-height:290px}.t3{background:#173f5c;min-height:350px}
+.tier ul{padding-left:18px;margin:10px 0 0;font-size:.92rem}
+.tier .lbl{font-size:.78rem;text-transform:uppercase;letter-spacing:.07em;opacity:.8}
+/* cockpit */
+.tabs{display:flex;gap:8px;flex-wrap:wrap;margin-top:24px}
+.tabs button{font:inherit;padding:10px 18px;border-radius:999px;border:1px solid var(--line);background:#fff;cursor:pointer;font-weight:600;color:var(--ink);min-height:44px}
+.tabs button[aria-selected="true"]{background:var(--ink);color:#fff;border-color:var(--ink)}
+.cockpit{background:var(--navy);color:#fff;border-radius:12px;padding:26px;margin-top:16px}
+.cockpit .q{color:var(--sky);font-size:1.05rem;margin:0 0 18px}
+.kpis{display:grid;grid-template-columns:repeat(auto-fit,minmax(200px,1fr));gap:14px}
+.kpi{background:#1f2838;border-radius:8px;padding:16px}
+.kpi b{display:block;font-size:1.05rem;margin-bottom:4px}
+.kpi span{font-size:.88rem;color:#c3cbd8}
+.bar{height:6px;background:#2d3a50;border-radius:3px;margin-top:12px;overflow:hidden}
+.bar i{display:block;height:100%;background:var(--gold)}
+/* timeline */
+.tl{list-style:none;padding:0;margin:30px 0 0;counter-reset:s;display:grid;grid-template-columns:repeat(5,1fr);gap:14px}
+.tl li{background:#fff;border:1px solid var(--line);border-radius:10px;padding:18px;position:relative;counter-increment:s}
+.tl li:before{content:counter(s);display:flex;align-items:center;justify-content:center;width:30px;height:30px;border-radius:50%;background:var(--accent);color:#fff;font-weight:700;margin-bottom:10px}
+.tl small{display:block;font-weight:700;color:var(--accent);text-transform:uppercase;font-size:.72rem;letter-spacing:.06em}
+.road{display:grid;grid-template-columns:repeat(3,1fr);gap:18px;margin-top:28px}
+.road .card{border-top:4px solid var(--accent)}
+.road .when{font-weight:800;font-size:1.3rem;color:var(--accent)}
+table{width:100%;border-collapse:collapse;background:#fff;margin-top:24px;font-size:.92rem}
+th,td{padding:10px 12px;border-bottom:1px solid var(--line);text-align:left}
+th{background:#eef1f4}
+.tblwrap{overflow-x:auto}
+.final{background:var(--navy);color:#fff;text-align:center}
+.final .lead{color:#c3cbd8;margin:0 auto}
+.alt{background:#fff;border-top:1px solid var(--line);border-bottom:1px solid var(--line)}
+footer{max-width:1120px;margin:auto;padding:28px 20px;color:var(--muted);font-size:.88rem}
+svg text{font-family:system-ui,-apple-system,"Segoe UI",Roboto,sans-serif}
+@media(max-width:860px){.hero-grid,.tiers,.road{grid-template-columns:1fr}.pains{grid-template-columns:1fr 1fr}.tl{grid-template-columns:1fr}.tier{border-radius:10px;min-height:0!important;margin-bottom:10px}}
+.t1{background:#2f74a0}
+.mean{font-weight:600;display:block;line-height:1.35}
+.dark{background:var(--navy);color:#fff}.dark .eyebrow{color:var(--sky)}.dark .lead{color:#c3cbd8}
+.qs{display:grid;grid-template-columns:repeat(3,1fr);gap:0 36px;margin-top:26px}
+.qs div{border-top:1px solid #34425a;padding:20px 0}
+.qs b{display:block;font-size:1.16rem;line-height:1.35;margin-bottom:8px}
+.qs span{color:#c3cbd8;font-size:.93rem}
+.punch{font-size:1.25rem;font-weight:700;color:var(--gold);margin:22px 0 0}
+.svc.wide{grid-column:1/-1}
+.two{display:grid;grid-template-columns:1fr 1fr;gap:28px;margin-top:28px;align-items:stretch}
+.two>.card{overflow:hidden}.two svg{width:100%;height:auto;display:block;margin-top:14px}
+td:first-child{font-weight:600}.now{color:var(--muted)}
+.floor td{vertical-align:top}.floor td:nth-child(4){color:var(--accent);font-weight:600}
+#services .grid{grid-template-columns:repeat(3,1fr)}
+.pan{overflow-x:auto}
+@media(max-width:860px){.qs,.two,#services .grid{grid-template-columns:1fr}
+.pan svg{min-width:860px}
+.floor,.floor tbody,.floor tr,.floor td{display:block}.floor tr:first-child{display:none}
+.floor tr{padding:14px 0;border-bottom:1px solid var(--line)}.floor td{border:0;padding:3px 12px}
+.floor td:nth-child(2):before{content:"Today: ";font-weight:600}.floor td:nth-child(3):before{content:"With ZTC: ";font-weight:600}.floor td:nth-child(4):before{content:"Leadership sees: "}}
+
+nav ul a[aria-current]{color:var(--ink);font-weight:700;border-bottom:2px solid var(--gold)}
+.phead{padding:64px 0 56px}.phead h1{font-size:clamp(1.9rem,4vw,2.8rem);max-width:860px;margin-bottom:14px}.phead .lead{margin:0}
+a.card{color:var(--ink);display:block}a.card:hover{text-decoration:none;border-color:var(--accent)}
+a.card span.go{color:var(--accent);font-weight:600;display:block;margin-top:12px}
+section>.wrap>:first-child{margin-top:0}
+.steps,.explore{grid-template-columns:repeat(4,1fr)}
+nav ul{gap:16px;font-size:.92rem}
+.qs{grid-template-columns:repeat(4,1fr);gap:0 28px}
+#services .grid{grid-template-columns:repeat(6,1fr)}#services .svc{grid-column:span 2}#services .svc.wide{grid-column:span 3}
+.pack3{grid-template-columns:repeat(3,1fr)}
+.note{font-size:.85rem;color:var(--muted);margin-top:14px;max-width:820px}
+.metrics td{vertical-align:top}
+@media(max-width:860px){header{position:static}.steps,.explore,.qs,.pack3,#services .grid{grid-template-columns:1fr}#services .svc,#services .svc.wide{grid-column:auto}}
+.skip{position:absolute;left:-9999px;top:8px;background:var(--accent);color:#fff;padding:8px 14px;border-radius:6px;z-index:30}.skip:focus{left:12px}
+a:focus-visible,button:focus-visible{outline:2px solid var(--sky);outline-offset:2px;border-radius:3px}
+</style>
+</head>
+<body>
+<!-- TEST-ONLY:START -->
+<div id="test-banner" role="note" style="background:#8b5a1f;color:#fff;font:600 .85rem/1.4 system-ui,sans-serif;padding:8px 16px;text-align:center">TEST PREVIEW · not published · hidden from search engines. <a href="/itilframework.html" style="color:#fff;text-decoration:underline">View the live page</a></div>
+<!-- TEST-ONLY:END -->
+<a class="skip" href="#main">Skip to content</a>
+<header><nav aria-label="Main">
+  <a class="brand" href="index.html"><img src="/logo-mark.svg" width="34" height="34" alt=""><span>New England<small>Innovation Hub</small></span></a>
+  <ul>
+    <li><a href="services.html">Services</a></li>
+    <li><a href="goldenthread.html">Golden Thread</a></li>
+    <li><a href="ztcframework.html">ZTC Framework</a></li>
+    <li><a href="itilframework.html" aria-current=page>ITIL</a></li>
+    <li><a href="dataaudit.html">Data &amp; Audit</a></li>
+    <li><a href="foryourteams.html">For Your Teams</a></li>
+    <li><a href="executiveview.html">Executive View</a></li>
+    <li><a href="building-vision.html">Vision</a></li>
+    <li><a href="about.html">About</a></li>
+    <li><a href="contact.html">Contact</a></li>
+  </ul>
+</nav></header>
+
+<main id="main">
+<style>
+.pick{margin-top:24px;display:grid;gap:12px}.pick div{display:flex;flex-wrap:wrap;gap:8px;align-items:center}
+.pick b{width:92px;font-size:.85rem;color:var(--sky)}
+.pick button{font:inherit;font-size:.9rem;padding:9px 14px;min-height:42px;border-radius:999px;border:1px solid #4a5a75;background:transparent;color:#fff;cursor:pointer}
+.pick button:hover{background:#1f2838}.pick button[aria-pressed=true]{background:var(--gold);border-color:var(--gold);color:#141b29;font-weight:700}
+.lad{list-style:none;margin:28px 0 0;padding:0;position:relative;max-width:900px}
+.lad:before{content:"";position:absolute;left:14px;top:20px;bottom:20px;width:4px;background:var(--gold);border-radius:2px}
+.lad li{position:relative;display:grid;grid-template-columns:190px 1fr;gap:16px;align-items:center;margin:0 0 10px 44px;background:#1f2838;border-radius:8px;padding:14px 18px;min-height:58px}
+.lad li:before{content:"";position:absolute;left:-37px;top:50%;width:18px;height:18px;margin-top:-9px;border-radius:50%;background:var(--gold);border:4px solid var(--navy);box-sizing:border-box}
+.lad small{color:var(--sky);font-weight:700;font-size:.82rem}.lad span{font-size:1.04rem;line-height:1.4}
+.lad li:first-child span{font-weight:700;color:var(--gold)}
+.brk{margin:20px 0 0 44px;max-width:856px;color:#c3cbd8}.brk b{color:#fff}
+@media(max-width:860px){.pick b{width:100%}.lad li{grid-template-columns:1fr;gap:2px;margin-left:36px;padding:12px 14px}.lad li:before{left:-31px}.brk{margin-left:36px}}
+</style>
+<style>
+.stack td{vertical-align:top}.stack td:nth-child(2){color:var(--muted)}
+.life{list-style:none;margin:28px 0 0;padding:0;display:grid;grid-template-columns:repeat(7,1fr);gap:8px;counter-reset:l}
+.life li{background:var(--card);border:1px solid var(--line);border-top:5px solid var(--accent);border-radius:8px;padding:14px 12px;font-size:.88rem;color:var(--muted);counter-increment:l}
+.life li:nth-child(n+6){border-top-color:#b4532a}
+.life b{display:block;color:var(--ink);font-size:1rem;margin-bottom:6px}.life b:before{content:counter(l) ". ";color:var(--accent)}
+.life em{display:block;font-style:normal;margin-top:10px;padding-top:8px;border-top:1px dashed var(--line);color:var(--ink);font-size:.84rem}
+.sl{margin-top:26px;max-width:900px;display:grid;gap:12px}.sl div{display:grid;grid-template-columns:230px 1fr;gap:16px;align-items:center}
+.sl span{color:#c3cbd8;font-size:.95rem}.sl i{font-style:normal;display:block;border-radius:6px;padding:11px 14px;font-weight:700;color:#141b29;background:var(--sky);white-space:nowrap}
+@media(max-width:860px){.life{grid-template-columns:1fr}.sl div{grid-template-columns:1fr;gap:4px}
+.stack,.stack tbody,.stack tr,.stack td{display:block}.stack tr:first-child{display:none}.stack tr{padding:14px 0;border-bottom:1px solid var(--line)}.stack td{border:0;padding:3px 12px}.stack td+td:before{content:attr(data-h) ": ";font-weight:600;color:var(--ink)}}
+</style>
+<style>
+.lad.w{max-width:none}.lad.w li{grid-template-columns:150px 1fr 210px}
+.lad.w em{font-style:normal;color:#c3cbd8;font-size:.9rem;text-align:right}
+.lad.w li:first-child span{font-weight:400;color:#fff}.lad.w li:last-child span{font-weight:700;color:var(--gold)}
+.mx td,.mx th{text-align:center;border:1px solid var(--line);padding:14px 10px;vertical-align:middle}.mx td:first-child,.mx th:first-child{text-align:left}
+.mx b{display:block;color:var(--accent)}.mx span{color:var(--muted);font-size:.86rem}.mx .na{color:#8a93a3}
+.yn td:nth-child(1),.yn td:nth-child(2){font-weight:700;color:var(--ink)}
+.sub{margin:44px 0 0;font-size:1.3rem}
+@media(max-width:860px){.lad.w li{grid-template-columns:1fr}.lad.w em{text-align:left}.yn td:first-child:before{content:"Known CI?: ";font-weight:600}.mx{font-size:.82rem}.mx td,.mx th{padding:10px 6px}}
+</style>
+<section class="dark phead"><div class="wrap">
+  <div class="eyebrow">ITIL framework</div>
+  <h1>Every ticket ends at a CI. Every CI ends at a person.</h1>
+  <p class="lead">ITIL tells you which practices to run. ZTC joins them, so a catalog request, an outage, a change and a CVE all land on the same record, with a name on it.</p>
+</div></section>
+
+<section><div class="wrap">
+  <div class="eyebrow">The hub</div>
+  <h2>Twelve strands, one record in the middle</h2>
+  <p class="lead">Most tools connect teams to each other. This connects every team to the thing they all touch.</p>
+  <div class="pan" tabindex="0"><svg viewBox="0 0 1080 520" style="width:100%;height:auto;margin-top:28px" role="img" aria-label="Twelve strands all link to one configuration item, which links down to a support group, a manager, a person and an HR record"><path d="M290 33 C350 33 340 193 400 193" stroke="#1f5f8b" stroke-width="2" fill="none"/><rect x="0" y="6" width="290" height="54" rx="8" fill="#fff" stroke="#cfd6de"/><text x="16" y="29" font-size="15" font-weight="700" fill="#1d2433">Service portfolio</text><text x="16" y="48" font-size="13" fill="#5b6475">Why the service exists</text><path d="M290 97 C350 97 340 193 400 193" stroke="#1f5f8b" stroke-width="2" fill="none"/><rect x="0" y="70" width="290" height="54" rx="8" fill="#fff" stroke="#cfd6de"/><text x="16" y="93" font-size="15" font-weight="700" fill="#1d2433">Service catalog</text><text x="16" y="112" font-size="13" fill="#5b6475">What people can ask for</text><path d="M290 161 C350 161 340 193 400 193" stroke="#1f5f8b" stroke-width="2" fill="none"/><rect x="0" y="134" width="290" height="54" rx="8" fill="#fff" stroke="#cfd6de"/><text x="16" y="157" font-size="15" font-weight="700" fill="#1d2433">Service desk</text><text x="16" y="176" font-size="13" fill="#5b6475">Who asked, and what for</text><path d="M290 225 C350 225 340 193 400 193" stroke="#1f5f8b" stroke-width="2" fill="none"/><rect x="0" y="198" width="290" height="54" rx="8" fill="#fff" stroke="#cfd6de"/><text x="16" y="221" font-size="15" font-weight="700" fill="#1d2433">Incident and major incident</text><text x="16" y="240" font-size="13" fill="#5b6475">What broke</text><path d="M290 289 C350 289 340 193 400 193" stroke="#1f5f8b" stroke-width="2" fill="none"/><rect x="0" y="262" width="290" height="54" rx="8" fill="#fff" stroke="#cfd6de"/><text x="16" y="285" font-size="15" font-weight="700" fill="#1d2433">Problem</text><text x="16" y="304" font-size="13" fill="#5b6475">Why it keeps breaking</text><path d="M290 353 C350 353 340 193 400 193" stroke="#1f5f8b" stroke-width="2" fill="none"/><rect x="0" y="326" width="290" height="54" rx="8" fill="#fff" stroke="#cfd6de"/><text x="16" y="349" font-size="15" font-weight="700" fill="#1d2433">Change</text><text x="16" y="368" font-size="13" fill="#5b6475">What we are about to alter</text><path d="M790 33 C730 33 740 193 680 193" stroke="#1f5f8b" stroke-width="2" fill="none"/><rect x="790" y="6" width="290" height="54" rx="8" fill="#fff" stroke="#cfd6de"/><text x="806" y="29" font-size="15" font-weight="700" fill="#1d2433">Monitoring and events</text><text x="806" y="48" font-size="13" fill="#5b6475">What it is doing right now</text><path d="M790 97 C730 97 740 193 680 193" stroke="#1f5f8b" stroke-width="2" fill="none"/><rect x="790" y="70" width="290" height="54" rx="8" fill="#fff" stroke="#cfd6de"/><text x="806" y="93" font-size="15" font-weight="700" fill="#1d2433">SecOps</text><text x="806" y="112" font-size="13" fill="#5b6475">Which CVEs and ports expose it</text><path d="M790 161 C730 161 740 193 680 193" stroke="#1f5f8b" stroke-width="2" fill="none"/><rect x="790" y="134" width="290" height="54" rx="8" fill="#fff" stroke="#cfd6de"/><text x="806" y="157" font-size="15" font-weight="700" fill="#1d2433">NetOps</text><text x="806" y="176" font-size="13" fill="#5b6475">Which IPs belong to it</text><path d="M790 225 C730 225 740 193 680 193" stroke="#1f5f8b" stroke-width="2" fill="none"/><rect x="790" y="198" width="290" height="54" rx="8" fill="#fff" stroke="#cfd6de"/><text x="806" y="221" font-size="15" font-weight="700" fill="#1d2433">Asset management</text><text x="806" y="240" font-size="13" fill="#5b6475">What it cost, and when it ends</text><path d="M790 289 C730 289 740 193 680 193" stroke="#1f5f8b" stroke-width="2" fill="none"/><rect x="790" y="262" width="290" height="54" rx="8" fill="#fff" stroke="#cfd6de"/><text x="806" y="285" font-size="15" font-weight="700" fill="#1d2433">Vendor management</text><text x="806" y="304" font-size="13" fill="#5b6475">Who else must answer for it</text><path d="M790 353 C730 353 740 193 680 193" stroke="#1f5f8b" stroke-width="2" fill="none"/><rect x="790" y="326" width="290" height="54" rx="8" fill="#fff" stroke="#cfd6de"/><text x="806" y="349" font-size="15" font-weight="700" fill="#1d2433">Service Mapping</text><text x="806" y="368" font-size="13" fill="#5b6475">Which services stand on it</text><rect x="400" y="98" width="280" height="190" rx="14" fill="#1f5f8b"/><text x="540" y="140" text-anchor="middle" font-size="22" font-weight="700" fill="#fff">One CI</text><text x="540" y="166" text-anchor="middle" font-size="15" fill="#f2c14e" font-weight="700">payments-db-02</text><g font-size="14" fill="#eaf1f6" text-anchor="middle"><text x="540" y="200">A device, virtual machine, cloud</text><text x="540" y="220">resource, application, license,</text><text x="540" y="240">or a part of a service in</text><text x="540" y="260">the portfolio</text></g><path d="M540 288 V424" stroke="#c08a12" stroke-width="5"/><rect x="60" y="430" width="225" height="54" rx="8" fill="#141b29"/><text x="76" y="453" font-size="15" font-weight="700" fill="#fff">Support group</text><text x="76" y="472" font-size="13" fill="#c3cbd8">Gets the ticket</text><rect x="305" y="430" width="225" height="54" rx="8" fill="#141b29"/><text x="321" y="453" font-size="15" font-weight="700" fill="#fff">Manager</text><text x="321" y="472" font-size="13" fill="#c3cbd8">Answers for the group</text><path d="M285 457 H305" stroke="#c08a12" stroke-width="5"/><rect x="550" y="430" width="225" height="54" rx="8" fill="#141b29"/><text x="566" y="453" font-size="15" font-weight="700" fill="#fff">Named person</text><text x="566" y="472" font-size="13" fill="#c3cbd8">Holds it today</text><path d="M530 457 H550" stroke="#c08a12" stroke-width="5"/><rect x="795" y="430" width="225" height="54" rx="8" fill="#141b29"/><text x="811" y="453" font-size="15" font-weight="700" fill="#fff">HR record</text><text x="811" y="472" font-size="13" fill="#c3cbd8">Says they still work here</text><path d="M775 457 H795" stroke="#c08a12" stroke-width="5"/></svg></div>
+</div></section>
+
+<section class="dark" id="scenarios"><div class="wrap">
+  <div class="eyebrow">Follow the record</div>
+  <h2>Six things that happen every week. Pick one.</h2>
+  <p class="lead">Each starts somewhere different. Watch how every step names a record, and who answers for it.</p>
+  <div class="pick"><div><button type="button" data-i="0" aria-pressed="false">A new request</button><button type="button" data-i="1" aria-pressed="true">A major incident</button><button type="button" data-i="2" aria-pressed="false">A planned change</button><button type="button" data-i="3" aria-pressed="false">A new CVE</button><button type="button" data-i="4" aria-pressed="false">An unknown IP</button><button type="button" data-i="5" aria-pressed="false">Someone leaves</button></div></div>
+  <ol class="lad w" id="steps" aria-live="polite"><li><small>Event</small><span>Latency on payments-db-02 is over its threshold for three samples in a row</span><em>Monitoring group</em></li><li><small>Incident</small><span>Opens on that CI, with priority set by the service above it</span><em>Service desk</em></li><li><small>Major incident</small><span>Service Mapping shows Payments, Tier 0. The bridge opens and calls the on-call owner</span><em>Major incident manager</em></li><li><small>Change history</small><span>One change touched this CI two hours ago. It is already on the ticket</span><em>Change manager</em></li><li><small>Restore</small><span>An emergency change rolls it back, and monitoring confirms recovery</span><em>Database group</em></li><li><small>Problem</small><span>The root cause gets its own record, a permanent fix and a due date</span><em>Problem manager</em></li></ol>
+  <p class="brk" style="font-size:.88rem">Names, addresses and timings are illustrative.</p>
+</div></section>
+
+<section class=alt><div class="wrap">
+  <div class="eyebrow">Practice by practice</div>
+  <h2>What each practice owns, and where its thread ties in</h2>
+  <p class="lead">If a practice can't name its CI, it's only passing messages.</p>
+  <div class="tblwrap"><table class="stack">
+    <tr><th>ITIL practice</th><th>The object it owns</th><th>Its thread to the CI</th><th>Who answers for it</th></tr>
+    <tr><td data-h="ITIL practice">Service portfolio</td><td data-h="The object it owns">The service, its value and its funding</td><td data-h="Its thread to the CI">Lists the CIs and service parts it is built from</td><td data-h="Who answers for it">Service owner</td></tr>
+    <tr><td data-h="ITIL practice">Service catalog and requests</td><td data-h="The object it owns">The catalog item and each request</td><td data-h="Its thread to the CI">Each item states which CI it creates, changes or retires</td><td data-h="Who answers for it">Catalog manager</td></tr>
+    <tr><td data-h="ITIL practice">Service desk</td><td data-h="The object it owns">The contact and the first record</td><td data-h="Its thread to the CI">No ticket moves on without a CI or a service on it</td><td data-h="Who answers for it">Service desk manager</td></tr>
+    <tr><td data-h="ITIL practice">Incident, with major incident</td><td data-h="The object it owns">The interruption</td><td data-h="Its thread to the CI">Opens on the CI, and takes its priority from the service above</td><td data-h="Who answers for it">Incident and major incident managers</td></tr>
+    <tr><td data-h="ITIL practice">Problem</td><td data-h="The object it owns">The cause and the known error</td><td data-h="Its thread to the CI">Links every incident that shares a CI, a model or a change</td><td data-h="Who answers for it">Problem manager</td></tr>
+    <tr><td data-h="ITIL practice">Change</td><td data-h="The object it owns">The planned alteration</td><td data-h="Its thread to the CI">Names each CI before approval, and is checked against it after</td><td data-h="Who answers for it">Change manager</td></tr>
+    <tr><td data-h="ITIL practice">Service configuration</td><td data-h="The object it owns">The CI and its relationships</td><td data-h="Its thread to the CI">Holds the map every other practice reads</td><td data-h="Who answers for it">CMDB owner</td></tr>
+    <tr><td data-h="ITIL practice">Monitoring and events</td><td data-h="The object it owns">The signal and its threshold</td><td data-h="Its thread to the CI">Each check is bound to a CI, never just a hostname</td><td data-h="Who answers for it">Monitoring lead</td></tr>
+    <tr><td data-h="ITIL practice">Information security</td><td data-h="The object it owns">The CVE, the open port, the exception</td><td data-h="Its thread to the CI">One incident per CI, per CVE</td><td data-h="Who answers for it">SecOps lead</td></tr>
+    <tr><td data-h="ITIL practice">IT asset and supplier</td><td data-h="The object it owns">The purchase, the contract, the end date</td><td data-h="Its thread to the CI">Paired with the CI it pays for or supports</td><td data-h="Who answers for it">Asset and vendor managers</td></tr>
+    <tr><td data-h="ITIL practice">Workforce and talent</td><td data-h="The object it owns">The person, the role, the reporting line</td><td data-h="Its thread to the CI">Every owner and approver is a current HR record</td><td data-h="Who answers for it">HR</td></tr>
+  </table></div>
+</div></section>
+
+<section id="secops"><div class="wrap">
+  <div class="eyebrow">SecOps strand</div>
+  <h2>One CI. One CVE. One name.</h2>
+  <p class="lead">A report of 4,000 findings has no owner. An incident has one. Each affected CI gets its own incident for each CVE, so nothing closes because something else was fixed.</p>
+  <div class="tblwrap"><table class="mx"><caption style="text-align:left;color:var(--muted);font-size:.86rem;padding-bottom:8px">Illustrative example: two CVEs, three CIs, five incidents.</caption><tr><th scope="col">Discovered CI</th><th scope="col">CVE A</th><th scope="col">CVE B</th></tr><tr><td>payments-db-02</td><td><b>INC 1</b><span>Database group</span></td><td><b>INC 2</b><span>Database group</span></td></tr><tr><td>payments-web-01</td><td><b>INC 3</b><span>Web group</span></td><td class="na">Not present</td></tr><tr><td>vpn-gw-01</td><td><b>INC 4</b><span>Network group</span></td><td><b>INC 5</b><span>Network group</span></td></tr></table></div>
+  <p class="note">Won't that flood the queue? Not if it's grouped. A parent record collects incidents that share a fix, and one change can resolve them all. Accountability stays single. The work doesn't have to be.</p>
+  <h3 class="sub">What scanners find and nobody claims</h3>
+  <div class="grid pack3">
+    <div class="card"><h3>An open port</h3><span class="muted">Matched to a service that needs it. If none does, an incident asks the CI owner to justify it or close it.</span></div>
+    <div class="card"><h3>An unowned IP</h3><span class="muted">Matched to a CI and a subnet owner. If neither exists, it's treated as unknown until proven otherwise.</span></div>
+    <div class="card"><h3>A vulnerable CI with no owner</h3><span class="muted">It goes to the support group's manager, then to the service owner. It never waits in a shared mailbox.</span></div>
+  </div>
+  <p class="note"><b>Don't wait for the score.</b> Since April 2026, NIST adds its own analysis to only a priority set of CVEs, led by the CISA KEV list. Others can arrive without a NIST score or product match. Your own software inventory, joined to Service Mapping, has to say whether a CVE matters to you.</p>
+</div></section>
+
+<section id="netops" class=alt><div class="wrap">
+  <div class="eyebrow">NetOps strand</div>
+  <h2>Every IP has a story. Two questions tell you which.</h2>
+  <p class="lead">When an address appears on the network, ask whether it belongs to a known CI and whether an approved change explains it.</p>
+  <div class="tblwrap"><table class="stack yn">
+    <tr><th>Known CI?</th><th>Approved change?</th><th>What it means</th><th>What happens</th></tr>
+    <tr><td data-h="Known CI?">Yes</td><td data-h="Approved change?">Yes</td><td data-h="What it means">Expected work</td><td data-h="What happens">The change is verified and closes</td></tr>
+    <tr><td data-h="Known CI?">Yes</td><td data-h="Approved change?">No</td><td data-h="What it means">Someone changed it without telling anyone</td><td data-h="What happens">Incident to the CI owner, and the change is raised or reversed</td></tr>
+    <tr><td data-h="Known CI?">No</td><td data-h="Approved change?">Yes</td><td data-h="What it means">It was built and never registered</td><td data-h="What happens">The change can't close until the CI and its owner exist</td></tr>
+    <tr><td data-h="Known CI?">No</td><td data-h="Approved change?">No</td><td data-h="What it means">Unknown device or service</td><td data-h="What happens">Security incident to the subnet owner, with isolation by policy</td></tr>
+  </table></div>
+  <p class="note">The same test works in reverse. An address that goes quiet, or a CI not seen for weeks, opens a check on whether it was retired, moved or lost.</p>
+</div></section>
+
+<section id="monitoring"><div class="wrap">
+  <div class="eyebrow">Always watching</div>
+  <h2>Check often. Check harder when it matters.</h2>
+  <p class="lead">A fixed schedule treats a quiet Sunday like a live attack. Sampling should follow the situation, and every breach should open a record on the CI.</p>
+  <div class="tblwrap"><table class="stack">
+    <tr><th>Mode</th><th>When it applies</th><th>How often (example)</th><th>What counts as a breach</th></tr>
+    <tr><td data-h="Mode">Normal</td><td data-h="When it applies">Steady running</td><td data-h="How often (example)">Every 5 minutes</td><td data-h="What counts as a breach">Three samples in a row outside the normal range</td></tr>
+    <tr><td data-h="Mode">Heightened</td><td data-h="When it applies">A change window, or a known exploited CVE on the CI</td><td data-h="How often (example)">Every minute</td><td data-h="What counts as a breach">Two samples in a row, or any result the change didn't predict</td></tr>
+    <tr><td data-h="Mode">Critical</td><td data-h="When it applies">A major incident, or an attack on a Tier 0 service</td><td data-h="How often (example)">Every 10 seconds</td><td data-h="What counts as a breach">One sample</td></tr>
+  </table></div>
+  <h3 class="sub">It validates more than uptime</h3>
+  <div class="grid steps">
+    <div class="card"><h3>New on the network</h3><span class="muted">Any IP, port or service that wasn't there at the last pass.</span></div>
+    <div class="card"><h3>Drift</h3><span class="muted">Any setting that no longer matches its approved state.</span></div>
+    <div class="card"><h3>Exposure</h3><span class="muted">Any CI that matches a newly published CVE.</span></div>
+    <div class="card"><h3>Ownership</h3><span class="muted">Any CI, group or approver whose owner has left or moved.</span></div>
+  </div>
+</div></section>
+
+<section class="dark" id="people"><div class="wrap">
+  <div class="eyebrow">People strand</div>
+  <h2>A support group isn't a mailbox. It's people, and people move.</h2>
+  <p class="lead">Every ticket and change has a group, a manager and a person. All three are only as current as the HR record behind them.</p>
+  <div class="tblwrap"><table class="stack" style="color:var(--ink)"><tr><th>Employee stage</th><th>What HR records</th><th>What updates in service management</th></tr><tr><td data-h="Employee stage">Before day one</td><td data-h="What HR records">Role, manager, location, start date</td><td data-h="What updates">Catalog bundle for the role: device, accounts and training, ready on arrival</td></tr><tr><td data-h="Employee stage">Joining</td><td data-h="What HR records">The person becomes active</td><td data-h="What updates">Added to the groups their role needs, and only those</td></tr><tr><td data-h="Employee stage">Moving</td><td data-h="What HR records">New role, new manager</td><td data-h="What updates">Old access and approvals end, new ones start, and CIs they owned are handed over</td></tr><tr><td data-h="Employee stage">Long leave</td><td data-h="What HR records">Away dates</td><td data-h="What updates">Approvals and on-call pass to a deputy. Ownership pauses, and doesn't vanish</td></tr><tr><td data-h="Employee stage">Leaving</td><td data-h="What HR records">Exit date</td><td data-h="What updates">Access closes, devices come back, and no group, CI or approval is left without an owner</td></tr></table></div>
+  <div class="grid pack3" style="color:var(--ink)"><div class="card"><h3>HR's own apps are CIs too</h3><span class="muted">Onboarding, payroll, benefits and learning each have an owner, a data class, a vendor and a place in Service Mapping.</span></div><div class="card"><h3>Only what service needs</h3><span class="muted">Name, role, manager, location and status flow across. Pay, health and case notes never do.</span></div><div class="card"><h3>One test for every group</h3><span class="muted">It has a manager, at least two active people, and an on-call contact who still works here.</span></div></div>
+</div></section>
+
+<section><div class="wrap"><p class="note" style="margin-top:0">This approach works with ITIL 4 and ITIL (Version 5). ITIL is a registered trademark of the PeopleCert group. New England Innovation Hub isn't affiliated with or endorsed by PeopleCert.</p></div></section>
+
+<section class="final"><div class="wrap">
+  <h2>Pick any open ticket. Can you name the CI, and the person?</h2>
+  <p class="lead">The Blind Spot Assessment can sample your open tickets, changes and CVEs, and show how many reach both.</p>
+  <div class="cta-row" style="justify-content:center"><a class="btn" href="contact.html#request-info">Book a Blind Spot Assessment</a><a class="btn ghost" href="dataaudit.html">Next: Data &amp; Audit</a></div>
+</div></section>
+</main>
+<footer>© NEIH Technology · New England Innovation Hub · Greater Boston Area · No cookies, no tracking · <a href="about.html">About</a> · <a href="faq.html">FAQ</a> · <a href="privacy.html">Privacy</a></footer>
+<script>
+const S=["<li><small>Portfolio<\/small><span>Payments is a live, funded service with an owner<\/span><em>Service owner<\/em><\/li><li><small>Catalog item<\/small><span>\"Add a reporting database\", with its cost, approval rule and target time<\/span><em>Catalog manager<\/em><\/li><li><small>Request<\/small><span>A named requester, with approval from the manager HR has on record<\/span><em>Service desk<\/em><\/li><li><small>Change<\/small><span>A standard change builds it from an approved image<\/span><em>Platform group<\/em><\/li><li><small>CI<\/small><span>payments-db-03 is created, linked to Payments, with an owner<\/span><em>Database group<\/em><\/li><li><small>Monitoring<\/small><span>Checks are attached before hand-over. No checks, no go-live<\/span><em>Monitoring group<\/em><\/li>", "<li><small>Event<\/small><span>Latency on payments-db-02 is over its threshold for three samples in a row<\/span><em>Monitoring group<\/em><\/li><li><small>Incident<\/small><span>Opens on that CI, with priority set by the service above it<\/span><em>Service desk<\/em><\/li><li><small>Major incident<\/small><span>Service Mapping shows Payments, Tier 0. The bridge opens and calls the on-call owner<\/span><em>Major incident manager<\/em><\/li><li><small>Change history<\/small><span>One change touched this CI two hours ago. It is already on the ticket<\/span><em>Change manager<\/em><\/li><li><small>Restore<\/small><span>An emergency change rolls it back, and monitoring confirms recovery<\/span><em>Database group<\/em><\/li><li><small>Problem<\/small><span>The root cause gets its own record, a permanent fix and a due date<\/span><em>Problem manager<\/em><\/li>", "<li><small>Change<\/small><span>Raised against payments-db-02, never against \"the database\"<\/span><em>Database group<\/em><\/li><li><small>Impact<\/small><span>Service Mapping lists the services, CIs and vendors it can touch<\/span><em>Change manager<\/em><\/li><li><small>Approval<\/small><span>Risk picks the route: policy, CI owner, service owner or CAB<\/span><em>Service owner<\/em><\/li><li><small>Window<\/small><span>Monitoring samples faster, and alerts attach to the change<\/span><em>Monitoring group<\/em><\/li><li><small>Verification<\/small><span>Discovery compares what changed with what was approved<\/span><em>CMDB group<\/em><\/li><li><small>Closure<\/small><span>The CI is updated. Anything unplanned opens an incident<\/span><em>Change manager<\/em><\/li>", "<li><small>Publication<\/small><span>A CVE appears in a vendor advisory, the NVD or the CISA KEV list<\/span><em>Threat intelligence<\/em><\/li><li><small>Match<\/small><span>The software inventory finds it on three discovered CIs<\/span><em>SecOps<\/em><\/li><li><small>Incidents<\/small><span>Three open, one per CI for that CVE. Each has its own owner and due date<\/span><em>CI support groups<\/em><\/li><li><small>Parent record<\/small><span>Groups the three, so one change can fix them together<\/span><em>Vulnerability manager<\/em><\/li><li><small>Change<\/small><span>The fix goes in, with a rollback plan and a window<\/span><em>Server group<\/em><\/li><li><small>Proof<\/small><span>A rescan closes each incident on its own evidence, never on trust<\/span><em>SecOps<\/em><\/li>", "<li><small>Sighting<\/small><span>10.20.4.87 answers on the Payments subnet for the first time<\/span><em>NetOps<\/em><\/li><li><small>Lookup<\/small><span>It is checked against address records, the CMDB and discovery<\/span><em>NetOps<\/em><\/li><li><small>Change check<\/small><span>No approved change explains it<\/span><em>Change manager<\/em><\/li><li><small>Incident<\/small><span>Opens to the subnet owner, and policy decides if the port is shut off<\/span><em>NetOps and SecOps<\/em><\/li><li><small>Trace<\/small><span>Switch port, hardware address and login lead to a device and a person<\/span><em>Network group<\/em><\/li><li><small>Outcome<\/small><span>It becomes a CI with an owner, or it comes off the network<\/span><em>Subnet owner<\/em><\/li>", "<li><small>HR record<\/small><span>An exit date is entered in the HR system<\/span><em>HR<\/em><\/li><li><small>Person<\/small><span>Their devices, accounts, groups, approvals and CIs appear in one list<\/span><em>Their manager<\/em><\/li><li><small>Ownership<\/small><span>CIs and catalog approvals pass to a named successor before the last day<\/span><em>Their manager<\/em><\/li><li><small>Open work<\/small><span>Tickets and changes are reassigned, and the on-call rota is corrected<\/span><em>Group manager<\/em><\/li><li><small>Access<\/small><span>Accounts close on the exit date, vendor portals included<\/span><em>Identity group<\/em><\/li><li><small>Proof<\/small><span>Devices are returned, and the CMDB shows nothing owned by a leaver<\/span><em>Asset and CMDB groups<\/em><\/li>"];
+document.querySelectorAll('.pick button').forEach(b=>b.onclick=()=>{
+  document.querySelectorAll('.pick button').forEach(x=>x.setAttribute('aria-pressed',x===b));
+  document.getElementById('steps').innerHTML=S[b.dataset.i];
+});
+</script>
+</body>
+</html>
