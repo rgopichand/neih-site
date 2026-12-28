@@ -1,0 +1,191 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<!-- TEST-ONLY:START -->
+<meta name="robots" content="noindex, nofollow">
+<!-- TEST-ONLY:END -->
+<title>For Your Teams | New England Innovation Hub</title>
+<meta name="description" content="What Zero Trust Compliance changes for service desk, admins, DevOps, CMDB, asset, SecOps and audit teams.">
+<link rel="canonical" href="https://neih.technology/foryourteams.html">
+<link rel="icon" href="/favicon.svg" type="image/svg+xml">
+<link rel="icon" href="/favicon-32.png" sizes="32x32" type="image/png">
+<link rel="apple-touch-icon" href="/apple-touch-icon.png">
+<style>
+:root{--bg:#f7f7f5;--card:#fff;--ink:#1d2433;--muted:#5b6475;--accent:#1f5f8b;--sky:#7fb6da;--gold:#f2c14e;--line:#e3e5e8;--navy:#141b29}
+*{box-sizing:border-box}
+body{margin:0;font-family:system-ui,-apple-system,"Segoe UI",Roboto,sans-serif;color:var(--ink);background:var(--bg);line-height:1.6}
+a{color:var(--accent);text-decoration:none}a:hover{text-decoration:underline}
+header{position:sticky;top:0;background:rgba(247,247,245,.96);border-bottom:1px solid var(--line);z-index:20}
+nav{max-width:1120px;margin:auto;display:flex;justify-content:space-between;align-items:center;padding:12px 20px;gap:10px;flex-wrap:wrap}
+.brand{display:flex;align-items:center;gap:10px;font-weight:700;color:var(--ink);line-height:1.1}
+.brand small{display:block;font-weight:500;color:var(--muted);font-size:.8rem}
+nav ul{list-style:none;display:flex;gap:18px;margin:0;padding:0;flex-wrap:wrap;font-size:.95rem}
+.btn{display:inline-block;padding:11px 20px;border-radius:6px;background:var(--accent);color:#fff;font-weight:600}
+.btn:hover{text-decoration:none;opacity:.92}
+.btn.ghost{background:transparent;color:#fff;border:1px solid rgba(255,255,255,.5)}
+.wrap{max-width:1120px;margin:auto;padding:0 20px}
+section{padding:72px 0}
+.eyebrow{text-transform:uppercase;letter-spacing:.09em;font-size:.78rem;font-weight:700;color:var(--accent);margin-bottom:8px}
+h1{font-size:clamp(2rem,4.6vw,3.2rem);line-height:1.12;margin:0 0 16px}
+h2{font-size:clamp(1.5rem,3vw,2.1rem);line-height:1.2;margin:0 0 10px}
+h3{font-size:1.08rem;margin:0 0 8px}
+.lead{font-size:1.15rem;color:var(--muted);max-width:720px}
+.muted{color:var(--muted)}
+.grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(250px,1fr));gap:18px;margin-top:28px}
+.card{background:var(--card);border:1px solid var(--line);border-radius:10px;padding:22px}
+.card ul{margin:8px 0 0;padding-left:18px}.card li{margin:4px 0}
+.tag{display:inline-block;font-size:.72rem;font-weight:700;letter-spacing:.05em;padding:2px 9px;border-radius:999px;background:#eaf1f6;color:var(--accent);margin-bottom:10px}
+/* hero */
+.hero{background:var(--navy);color:#fff;padding:84px 0 72px}
+.hero .lead{color:#c3cbd8}
+.hero .eyebrow{color:var(--sky)}
+.hero-grid{display:grid;grid-template-columns:1.15fr .85fr;gap:40px;align-items:center}
+.hero-stats{display:flex;gap:30px;flex-wrap:wrap;margin-top:30px}
+.hero-stats b{display:block;font-size:1.6rem;color:var(--gold)}
+.hero-stats span{font-size:.88rem;color:#c3cbd8}
+.cta-row{display:flex;gap:12px;flex-wrap:wrap;margin-top:24px}
+/* pains */
+.pains{display:grid;grid-template-columns:repeat(4,1fr);gap:1px;background:var(--line);border:1px solid var(--line);border-radius:10px;overflow:hidden;margin-top:28px}
+.pains div{background:#fff;padding:20px}
+.pains b{display:block;margin-bottom:6px}
+/* services */
+.svc{position:relative;padding-top:26px}
+.svc .num{position:absolute;top:16px;right:18px;font-size:1.6rem;font-weight:800;color:#dbe3ea}
+.svc .out{margin-top:12px;padding-top:10px;border-top:1px dashed var(--line);font-size:.9rem;color:var(--muted)}
+.svc .out b{color:var(--ink)}
+/* tiers */
+.tiers{display:grid;grid-template-columns:repeat(3,1fr);gap:0;margin-top:30px;align-items:end}
+.tier{color:#fff;padding:24px;border-radius:10px 10px 0 0}
+.tier h3{font-size:1.4rem;margin-bottom:4px}
+.t1{min-height:230px}.t2{background:#1f5f8b;min-height:290px}.t3{background:#173f5c;min-height:350px}
+.tier ul{padding-left:18px;margin:10px 0 0;font-size:.92rem}
+.tier .lbl{font-size:.78rem;text-transform:uppercase;letter-spacing:.07em;opacity:.8}
+/* cockpit */
+.tabs{display:flex;gap:8px;flex-wrap:wrap;margin-top:24px}
+.tabs button{font:inherit;padding:10px 18px;border-radius:999px;border:1px solid var(--line);background:#fff;cursor:pointer;font-weight:600;color:var(--ink);min-height:44px}
+.tabs button[aria-selected="true"]{background:var(--ink);color:#fff;border-color:var(--ink)}
+.cockpit{background:var(--navy);color:#fff;border-radius:12px;padding:26px;margin-top:16px}
+.cockpit .q{color:var(--sky);font-size:1.05rem;margin:0 0 18px}
+.kpis{display:grid;grid-template-columns:repeat(auto-fit,minmax(200px,1fr));gap:14px}
+.kpi{background:#1f2838;border-radius:8px;padding:16px}
+.kpi b{display:block;font-size:1.05rem;margin-bottom:4px}
+.kpi span{font-size:.88rem;color:#c3cbd8}
+.bar{height:6px;background:#2d3a50;border-radius:3px;margin-top:12px;overflow:hidden}
+.bar i{display:block;height:100%;background:var(--gold)}
+/* timeline */
+.tl{list-style:none;padding:0;margin:30px 0 0;counter-reset:s;display:grid;grid-template-columns:repeat(5,1fr);gap:14px}
+.tl li{background:#fff;border:1px solid var(--line);border-radius:10px;padding:18px;position:relative;counter-increment:s}
+.tl li:before{content:counter(s);display:flex;align-items:center;justify-content:center;width:30px;height:30px;border-radius:50%;background:var(--accent);color:#fff;font-weight:700;margin-bottom:10px}
+.tl small{display:block;font-weight:700;color:var(--accent);text-transform:uppercase;font-size:.72rem;letter-spacing:.06em}
+.road{display:grid;grid-template-columns:repeat(3,1fr);gap:18px;margin-top:28px}
+.road .card{border-top:4px solid var(--accent)}
+.road .when{font-weight:800;font-size:1.3rem;color:var(--accent)}
+table{width:100%;border-collapse:collapse;background:#fff;margin-top:24px;font-size:.92rem}
+th,td{padding:10px 12px;border-bottom:1px solid var(--line);text-align:left}
+th{background:#eef1f4}
+.tblwrap{overflow-x:auto}
+.final{background:var(--navy);color:#fff;text-align:center}
+.final .lead{color:#c3cbd8;margin:0 auto}
+.alt{background:#fff;border-top:1px solid var(--line);border-bottom:1px solid var(--line)}
+footer{max-width:1120px;margin:auto;padding:28px 20px;color:var(--muted);font-size:.88rem}
+svg text{font-family:system-ui,-apple-system,"Segoe UI",Roboto,sans-serif}
+@media(max-width:860px){.hero-grid,.tiers,.road{grid-template-columns:1fr}.pains{grid-template-columns:1fr 1fr}.tl{grid-template-columns:1fr}.tier{border-radius:10px;min-height:0!important;margin-bottom:10px}}
+.t1{background:#2f74a0}
+.mean{font-weight:600;display:block;line-height:1.35}
+.dark{background:var(--navy);color:#fff}.dark .eyebrow{color:var(--sky)}.dark .lead{color:#c3cbd8}
+.qs{display:grid;grid-template-columns:repeat(3,1fr);gap:0 36px;margin-top:26px}
+.qs div{border-top:1px solid #34425a;padding:20px 0}
+.qs b{display:block;font-size:1.16rem;line-height:1.35;margin-bottom:8px}
+.qs span{color:#c3cbd8;font-size:.93rem}
+.punch{font-size:1.25rem;font-weight:700;color:var(--gold);margin:22px 0 0}
+.svc.wide{grid-column:1/-1}
+.two{display:grid;grid-template-columns:1fr 1fr;gap:28px;margin-top:28px;align-items:stretch}
+.two>.card{overflow:hidden}.two svg{width:100%;height:auto;display:block;margin-top:14px}
+td:first-child{font-weight:600}.now{color:var(--muted)}
+.floor td{vertical-align:top}.floor td:nth-child(4){color:var(--accent);font-weight:600}
+#services .grid{grid-template-columns:repeat(3,1fr)}
+.pan{overflow-x:auto}
+@media(max-width:860px){.qs,.two,#services .grid{grid-template-columns:1fr}
+.pan svg{min-width:860px}
+.floor,.floor tbody,.floor tr,.floor td{display:block}.floor tr:first-child{display:none}
+.floor tr{padding:14px 0;border-bottom:1px solid var(--line)}.floor td{border:0;padding:3px 12px}
+.floor td:nth-child(2):before{content:"Today: ";font-weight:600}.floor td:nth-child(3):before{content:"With ZTC: ";font-weight:600}.floor td:nth-child(4):before{content:"Leadership sees: "}}
+
+nav ul a[aria-current]{color:var(--ink);font-weight:700;border-bottom:2px solid var(--gold)}
+.phead{padding:64px 0 56px}.phead h1{font-size:clamp(1.9rem,4vw,2.8rem);max-width:860px;margin-bottom:14px}.phead .lead{margin:0}
+a.card{color:var(--ink);display:block}a.card:hover{text-decoration:none;border-color:var(--accent)}
+a.card span.go{color:var(--accent);font-weight:600;display:block;margin-top:12px}
+section>.wrap>:first-child{margin-top:0}
+.steps{grid-template-columns:repeat(4,1fr)}
+.explore{grid-template-columns:repeat(3,1fr)}
+.metrics td{vertical-align:top}
+@media(max-width:860px){header{position:static}.steps,.explore{grid-template-columns:1fr}}
+.skip{position:absolute;left:-9999px;top:8px;background:var(--accent);color:#fff;padding:8px 14px;border-radius:6px;z-index:30}.skip:focus{left:12px}
+a:focus-visible,button:focus-visible{outline:2px solid var(--sky);outline-offset:2px;border-radius:3px}
+</style>
+</head>
+<body>
+<!-- TEST-ONLY:START -->
+<div id="test-banner" role="note" style="background:#8b5a1f;color:#fff;font:600 .85rem/1.4 system-ui,sans-serif;padding:8px 16px;text-align:center">TEST PREVIEW · not published · hidden from search engines. <a href="/foryourteams.html" style="color:#fff;text-decoration:underline">View the live page</a></div>
+<!-- TEST-ONLY:END -->
+<a class="skip" href="#main">Skip to content</a>
+<header><nav aria-label="Main">
+  <a class="brand" href="index.html"><img src="/logo-mark.svg" width="34" height="34" alt=""><span>New England<small>Innovation Hub</small></span></a>
+  <ul>
+    <li><a href="services.html">Services</a></li>
+    <li><a href="goldenthread.html">Golden Thread</a></li>
+    <li><a href="ztcframework.html">ZTC Framework</a></li>
+    <li><a href="foryourteams.html" aria-current=page>For Your Teams</a></li>
+    <li><a href="executiveview.html">Executive View</a></li>
+    <li><a href="https://neih.technology/building-vision.html">Vision</a></li>
+    <li><a href="contact.html">Contact</a></li>
+  </ul>
+</nav></header>
+
+<main id="main">
+<section class="dark phead"><div class="wrap">
+  <div class="eyebrow">From the floor up</div>
+  <h1>If it doesn't help the engineer at 2 a.m., it won't help the board.</h1>
+  <p class="lead">Compliance fails when it's extra work. ZTC builds it into the work each team already does, so the evidence is a by-product.</p>
+</div></section>
+
+<!-- FLOOR -->
+<section id="floor" class="alt"><div class="wrap">
+  <div class="tblwrap"><table class="floor">
+    <tr><th>Team</th><th>Today</th><th>With ZTC</th><th>What leadership sees</th></tr>
+    <tr><td>Service desk &amp; incident</td><td class="now">Triage starts with "did anything change?"</td><td>Unauthorized drift opens its own high-priority incident, linked to the CI, and triggers a pre-approved containment runbook</td><td>Shorter time to remediate</td></tr>
+    <tr><td>System, network &amp; cloud admins</td><td class="now">Standing admin rights and long change forms</td><td>Just-in-time access that expires with the change, and standard changes that approve themselves</td><td>Identity-verified change ratio</td></tr>
+    <tr><td>DevOps &amp; platform</td><td class="now">Pipelines wait on a weekly CAB</td><td>Policy-as-code gates in CI/CD, with the SBOM checked before deploy</td><td>Change velocity against failure rate</td></tr>
+    <tr><td>CMDB &amp; Service Mapping</td><td class="now">Chasing owners and cleaning records by hand</td><td>Mandatory CI attributes, telemetry-verified, with maps refreshed as services change</td><td>CMDB completeness</td></tr>
+    <tr><td>Asset &amp; license (HAM/SAM)</td><td class="now">End-of-life surprises and shadow SaaS</td><td>Lifecycle, license and cloud spend tied to the same CI and its security risk</td><td>Risk-adjusted cost</td></tr>
+    <tr><td>SecOps &amp; vulnerability</td><td class="now">Thousands of findings, ranked by severity alone</td><td>Findings ranked by KEV, EPSS and the business service they threaten</td><td>KEV exposure window</td></tr>
+    <tr><td>GRC &amp; audit</td><td class="now">Screenshots, spreadsheets and sampling</td><td>Each check and approval mapped to its control as it happens</td><td>Audit readiness</td></tr>
+  </table></div>
+</div></section>
+
+<section><div class="wrap">
+  <div class="eyebrow">Governance</div>
+  <h2>One accountable name per outcome</h2>
+  <p class="lead">When everyone is responsible, nobody is. Each outcome has exactly one accountable function.</p>
+  <div class="tblwrap"><table>
+    <tr><th>Role</th><th>IT Ops</th><th>Security</th><th>Risk / Legal</th><th>Finance</th><th>Service Owners</th></tr>
+    <tr><td>CMDB &amp; Service Mapping accuracy</td><td>R</td><td>C</td><td>I</td><td>I</td><td>A</td></tr>
+    <tr><td>Change risk gating</td><td>R</td><td>A</td><td>C</td><td>I</td><td>C</td></tr>
+    <tr><td>Control evidence &amp; audit</td><td>C</td><td>R</td><td>A</td><td>I</td><td>I</td></tr>
+    <tr><td>Risk-adjusted cost reporting</td><td>C</td><td>C</td><td>I</td><td>A</td><td>R</td></tr>
+  </table></div>
+  <p class="muted" style="font-size:.85rem">R = Responsible · A = Accountable · C = Consulted · I = Informed</p>
+</div></section>
+
+<section class="final"><div class="wrap">
+  <h2>Give your engineers their evenings back.</h2>
+  <p class="lead">Automated evidence and self-approving standard changes take the busywork out of compliance.</p>
+  <div class="cta-row" style="justify-content:center"><a class="btn" href="contact.html#request-info">Book a Blind Spot Assessment</a><a class="btn ghost" href="executiveview.html">Next: Executive View</a></div>
+</div></section>
+</main>
+<footer>© NEIH Technology · New England Innovation Hub · Greater Boston Area · No cookies, no tracking · <a href="privacy.html">Privacy</a></footer>
+
+</body>
+</html>
