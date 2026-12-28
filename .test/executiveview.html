@@ -118,10 +118,13 @@ nav ul a[aria-current]{color:var(--ink);font-weight:700;border-bottom:2px solid 
 a.card{color:var(--ink);display:block}a.card:hover{text-decoration:none;border-color:var(--accent)}
 a.card span.go{color:var(--accent);font-weight:600;display:block;margin-top:12px}
 section>.wrap>:first-child{margin-top:0}
-.steps{grid-template-columns:repeat(4,1fr)}
-.explore{grid-template-columns:repeat(3,1fr)}
+.steps,.explore{grid-template-columns:repeat(4,1fr)}
+nav ul{gap:16px;font-size:.92rem}
+.qs{grid-template-columns:repeat(4,1fr);gap:0 28px}
+#services .grid{grid-template-columns:repeat(6,1fr)}#services .svc{grid-column:span 2}#services .svc.wide{grid-column:span 3}
+.note{font-size:.85rem;color:var(--muted);margin-top:14px;max-width:820px}
 .metrics td{vertical-align:top}
-@media(max-width:860px){header{position:static}.steps,.explore{grid-template-columns:1fr}}
+@media(max-width:860px){header{position:static}.steps,.explore,.qs,#services .grid{grid-template-columns:1fr}#services .svc,#services .svc.wide{grid-column:auto}}
 .skip{position:absolute;left:-9999px;top:8px;background:var(--accent);color:#fff;padding:8px 14px;border-radius:6px;z-index:30}.skip:focus{left:12px}
 a:focus-visible,button:focus-visible{outline:2px solid var(--sky);outline-offset:2px;border-radius:3px}
 </style>
@@ -137,9 +140,11 @@ a:focus-visible,button:focus-visible{outline:2px solid var(--sky);outline-offset
     <li><a href="services.html">Services</a></li>
     <li><a href="goldenthread.html">Golden Thread</a></li>
     <li><a href="ztcframework.html">ZTC Framework</a></li>
+    <li><a href="dataaudit.html">Data &amp; Audit</a></li>
     <li><a href="foryourteams.html">For Your Teams</a></li>
     <li><a href="executiveview.html" aria-current=page>Executive View</a></li>
     <li><a href="https://neih.technology/building-vision.html">Vision</a></li>
+    <li><a href="about.html">About</a></li>
     <li><a href="contact.html">Contact</a></li>
   </ul>
 </nav></header>
@@ -174,6 +179,7 @@ a:focus-visible,button:focus-visible{outline:2px solid var(--sky);outline-offset
     <tr><td>CEO &amp; Board</td><td>Audit readiness</td><td class="now">Share of regulatory controls backed by automated, continuous evidence</td></tr>
     <tr><td>CISO</td><td>Drift velocity and MTTR</td><td class="now">Unapproved configuration changes detected, and mean time to remediate or revert them</td></tr>
     <tr><td>CISO</td><td>KEV exposure window</td><td class="now">Average time from CISA KEV publication to verified fix across mapped assets</td></tr>
+    <tr><td>CISO</td><td>Regulated-data coverage</td><td class="now">Share of log sources and CIs with a data class, a named steward and an enforced retention rule</td></tr>
     <tr><td>CISO</td><td>Identity-verified change ratio</td><td class="now">Share of production changes made with just-in-time access, not standing credentials</td></tr>
     <tr><td>CIO &amp; VP Ops</td><td>Zero-touch change rate</td><td class="now">Share of low-risk changes approved and deployed by policy, with no CAB delay</td></tr>
     <tr><td>CIO &amp; VP Ops</td><td>Change failure rate by trust tier</td><td class="now">P1 and P2 incidents after a change, compared with its pre-change trust checks</td></tr>
@@ -190,11 +196,11 @@ a:focus-visible,button:focus-visible{outline:2px solid var(--sky);outline-offset
   <div class="cta-row" style="justify-content:center"><a class="btn" href="contact.html#request-info">Book a Blind Spot Assessment</a><a class="btn ghost" href="contact.html">Next: Contact</a></div>
 </div></section>
 </main>
-<footer>© NEIH Technology · New England Innovation Hub · Greater Boston Area · No cookies, no tracking · <a href="privacy.html">Privacy</a></footer>
+<footer>© NEIH Technology · New England Innovation Hub · Greater Boston Area · No cookies, no tracking · <a href="about.html">About</a> · <a href="faq.html">FAQ</a> · <a href="privacy.html">Privacy</a></footer>
 <script>
 const V={
  ceo:{q:"Are our crown-jewel services protected and audit-ready?",k:[["ZTC maturity score","Critical services covered at ZTC, ZTC² and ZTC³",62],["Crown-jewel blast radius","Tier-0/1 services mapped, micro-segmented and least-privilege",55],["Audit readiness","Controls backed by continuous evidence",70]]},
- ciso:{q:"How fast do we find and fix unauthorized change and KEV exposure?",k:[["Drift velocity and MTTR","Unapproved changes found and time to revert",48],["KEV exposure window","Time from KEV publication to verified fix on mapped services",40],["Identity-verified changes","Production changes made with just-in-time access",66]]},
+ ciso:{q:"How fast do we find and fix unauthorized change and KEV exposure?",k:[["Drift velocity and MTTR","Unapproved changes found and time to revert",48],["KEV exposure window","Time from KEV publication to verified fix on mapped services",40],["Regulated-data coverage","Log sources and CIs with a data class, steward and retention rule",44],["Identity-verified changes","Production changes made with just-in-time access",66]]},
  cio:{q:"Are we moving fast and staying stable?",k:[["Zero-touch standard changes","Low-risk changes auto-approved by policy",58],["Change failure rate by trust tier","P1/P2 incidents linked to pre-change checks",35],["CMDB authoritative completeness","Discovered CIs with a verified owner and service map",72]]},
  cfo:{q:"What is our risk-adjusted cost exposure?",k:[["Cost of non-compliance","Exposure from end-of-life hardware, unpatched systems and shadow IT",45],["Audit labor saved","Hours saved by collecting evidence automatically",64],["FinOps accuracy","Spend allocated to verified CIs and mapped services",60]]}
 };
