@@ -1,0 +1,208 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<!-- TEST-ONLY:START -->
+<meta name="robots" content="noindex, nofollow">
+<!-- TEST-ONLY:END -->
+<title>Executive View | New England Innovation Hub</title>
+<meta name="description" content="CEO, CISO, CIO and CFO scorecards from one CMDB, Service Mapping and change data set.">
+<link rel="canonical" href="https://neih.technology/executiveview.html">
+<link rel="icon" href="/favicon.svg" type="image/svg+xml">
+<link rel="icon" href="/favicon-32.png" sizes="32x32" type="image/png">
+<link rel="apple-touch-icon" href="/apple-touch-icon.png">
+<style>
+:root{--bg:#f7f7f5;--card:#fff;--ink:#1d2433;--muted:#5b6475;--accent:#1f5f8b;--sky:#7fb6da;--gold:#f2c14e;--line:#e3e5e8;--navy:#141b29}
+*{box-sizing:border-box}
+body{margin:0;font-family:system-ui,-apple-system,"Segoe UI",Roboto,sans-serif;color:var(--ink);background:var(--bg);line-height:1.6}
+a{color:var(--accent);text-decoration:none}a:hover{text-decoration:underline}
+header{position:sticky;top:0;background:rgba(247,247,245,.96);border-bottom:1px solid var(--line);z-index:20}
+nav{max-width:1120px;margin:auto;display:flex;justify-content:space-between;align-items:center;padding:12px 20px;gap:10px;flex-wrap:wrap}
+.brand{display:flex;align-items:center;gap:10px;font-weight:700;color:var(--ink);line-height:1.1}
+.brand small{display:block;font-weight:500;color:var(--muted);font-size:.8rem}
+nav ul{list-style:none;display:flex;gap:18px;margin:0;padding:0;flex-wrap:wrap;font-size:.95rem}
+.btn{display:inline-block;padding:11px 20px;border-radius:6px;background:var(--accent);color:#fff;font-weight:600}
+.btn:hover{text-decoration:none;opacity:.92}
+.btn.ghost{background:transparent;color:#fff;border:1px solid rgba(255,255,255,.5)}
+.wrap{max-width:1120px;margin:auto;padding:0 20px}
+section{padding:72px 0}
+.eyebrow{text-transform:uppercase;letter-spacing:.09em;font-size:.78rem;font-weight:700;color:var(--accent);margin-bottom:8px}
+h1{font-size:clamp(2rem,4.6vw,3.2rem);line-height:1.12;margin:0 0 16px}
+h2{font-size:clamp(1.5rem,3vw,2.1rem);line-height:1.2;margin:0 0 10px}
+h3{font-size:1.08rem;margin:0 0 8px}
+.lead{font-size:1.15rem;color:var(--muted);max-width:720px}
+.muted{color:var(--muted)}
+.grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(250px,1fr));gap:18px;margin-top:28px}
+.card{background:var(--card);border:1px solid var(--line);border-radius:10px;padding:22px}
+.card ul{margin:8px 0 0;padding-left:18px}.card li{margin:4px 0}
+.tag{display:inline-block;font-size:.72rem;font-weight:700;letter-spacing:.05em;padding:2px 9px;border-radius:999px;background:#eaf1f6;color:var(--accent);margin-bottom:10px}
+/* hero */
+.hero{background:var(--navy);color:#fff;padding:84px 0 72px}
+.hero .lead{color:#c3cbd8}
+.hero .eyebrow{color:var(--sky)}
+.hero-grid{display:grid;grid-template-columns:1.15fr .85fr;gap:40px;align-items:center}
+.hero-stats{display:flex;gap:30px;flex-wrap:wrap;margin-top:30px}
+.hero-stats b{display:block;font-size:1.6rem;color:var(--gold)}
+.hero-stats span{font-size:.88rem;color:#c3cbd8}
+.cta-row{display:flex;gap:12px;flex-wrap:wrap;margin-top:24px}
+/* pains */
+.pains{display:grid;grid-template-columns:repeat(4,1fr);gap:1px;background:var(--line);border:1px solid var(--line);border-radius:10px;overflow:hidden;margin-top:28px}
+.pains div{background:#fff;padding:20px}
+.pains b{display:block;margin-bottom:6px}
+/* services */
+.svc{position:relative;padding-top:26px}
+.svc .num{position:absolute;top:16px;right:18px;font-size:1.6rem;font-weight:800;color:#dbe3ea}
+.svc .out{margin-top:12px;padding-top:10px;border-top:1px dashed var(--line);font-size:.9rem;color:var(--muted)}
+.svc .out b{color:var(--ink)}
+/* tiers */
+.tiers{display:grid;grid-template-columns:repeat(3,1fr);gap:0;margin-top:30px;align-items:end}
+.tier{color:#fff;padding:24px;border-radius:10px 10px 0 0}
+.tier h3{font-size:1.4rem;margin-bottom:4px}
+.t1{min-height:230px}.t2{background:#1f5f8b;min-height:290px}.t3{background:#173f5c;min-height:350px}
+.tier ul{padding-left:18px;margin:10px 0 0;font-size:.92rem}
+.tier .lbl{font-size:.78rem;text-transform:uppercase;letter-spacing:.07em;opacity:.8}
+/* cockpit */
+.tabs{display:flex;gap:8px;flex-wrap:wrap;margin-top:24px}
+.tabs button{font:inherit;padding:10px 18px;border-radius:999px;border:1px solid var(--line);background:#fff;cursor:pointer;font-weight:600;color:var(--ink);min-height:44px}
+.tabs button[aria-selected="true"]{background:var(--ink);color:#fff;border-color:var(--ink)}
+.cockpit{background:var(--navy);color:#fff;border-radius:12px;padding:26px;margin-top:16px}
+.cockpit .q{color:var(--sky);font-size:1.05rem;margin:0 0 18px}
+.kpis{display:grid;grid-template-columns:repeat(auto-fit,minmax(200px,1fr));gap:14px}
+.kpi{background:#1f2838;border-radius:8px;padding:16px}
+.kpi b{display:block;font-size:1.05rem;margin-bottom:4px}
+.kpi span{font-size:.88rem;color:#c3cbd8}
+.bar{height:6px;background:#2d3a50;border-radius:3px;margin-top:12px;overflow:hidden}
+.bar i{display:block;height:100%;background:var(--gold)}
+/* timeline */
+.tl{list-style:none;padding:0;margin:30px 0 0;counter-reset:s;display:grid;grid-template-columns:repeat(5,1fr);gap:14px}
+.tl li{background:#fff;border:1px solid var(--line);border-radius:10px;padding:18px;position:relative;counter-increment:s}
+.tl li:before{content:counter(s);display:flex;align-items:center;justify-content:center;width:30px;height:30px;border-radius:50%;background:var(--accent);color:#fff;font-weight:700;margin-bottom:10px}
+.tl small{display:block;font-weight:700;color:var(--accent);text-transform:uppercase;font-size:.72rem;letter-spacing:.06em}
+.road{display:grid;grid-template-columns:repeat(3,1fr);gap:18px;margin-top:28px}
+.road .card{border-top:4px solid var(--accent)}
+.road .when{font-weight:800;font-size:1.3rem;color:var(--accent)}
+table{width:100%;border-collapse:collapse;background:#fff;margin-top:24px;font-size:.92rem}
+th,td{padding:10px 12px;border-bottom:1px solid var(--line);text-align:left}
+th{background:#eef1f4}
+.tblwrap{overflow-x:auto}
+.final{background:var(--navy);color:#fff;text-align:center}
+.final .lead{color:#c3cbd8;margin:0 auto}
+.alt{background:#fff;border-top:1px solid var(--line);border-bottom:1px solid var(--line)}
+footer{max-width:1120px;margin:auto;padding:28px 20px;color:var(--muted);font-size:.88rem}
+svg text{font-family:system-ui,-apple-system,"Segoe UI",Roboto,sans-serif}
+@media(max-width:860px){.hero-grid,.tiers,.road{grid-template-columns:1fr}.pains{grid-template-columns:1fr 1fr}.tl{grid-template-columns:1fr}.tier{border-radius:10px;min-height:0!important;margin-bottom:10px}}
+.t1{background:#2f74a0}
+.mean{font-weight:600;display:block;line-height:1.35}
+.dark{background:var(--navy);color:#fff}.dark .eyebrow{color:var(--sky)}.dark .lead{color:#c3cbd8}
+.qs{display:grid;grid-template-columns:repeat(3,1fr);gap:0 36px;margin-top:26px}
+.qs div{border-top:1px solid #34425a;padding:20px 0}
+.qs b{display:block;font-size:1.16rem;line-height:1.35;margin-bottom:8px}
+.qs span{color:#c3cbd8;font-size:.93rem}
+.punch{font-size:1.25rem;font-weight:700;color:var(--gold);margin:22px 0 0}
+.svc.wide{grid-column:1/-1}
+.two{display:grid;grid-template-columns:1fr 1fr;gap:28px;margin-top:28px;align-items:stretch}
+.two>.card{overflow:hidden}.two svg{width:100%;height:auto;display:block;margin-top:14px}
+td:first-child{font-weight:600}.now{color:var(--muted)}
+.floor td{vertical-align:top}.floor td:nth-child(4){color:var(--accent);font-weight:600}
+#services .grid{grid-template-columns:repeat(3,1fr)}
+.pan{overflow-x:auto}
+@media(max-width:860px){.qs,.two,#services .grid{grid-template-columns:1fr}
+.pan svg{min-width:860px}
+.floor,.floor tbody,.floor tr,.floor td{display:block}.floor tr:first-child{display:none}
+.floor tr{padding:14px 0;border-bottom:1px solid var(--line)}.floor td{border:0;padding:3px 12px}
+.floor td:nth-child(2):before{content:"Today: ";font-weight:600}.floor td:nth-child(3):before{content:"With ZTC: ";font-weight:600}.floor td:nth-child(4):before{content:"Leadership sees: "}}
+
+nav ul a[aria-current]{color:var(--ink);font-weight:700;border-bottom:2px solid var(--gold)}
+.phead{padding:64px 0 56px}.phead h1{font-size:clamp(1.9rem,4vw,2.8rem);max-width:860px;margin-bottom:14px}.phead .lead{margin:0}
+a.card{color:var(--ink);display:block}a.card:hover{text-decoration:none;border-color:var(--accent)}
+a.card span.go{color:var(--accent);font-weight:600;display:block;margin-top:12px}
+section>.wrap>:first-child{margin-top:0}
+.steps{grid-template-columns:repeat(4,1fr)}
+.explore{grid-template-columns:repeat(3,1fr)}
+.metrics td{vertical-align:top}
+@media(max-width:860px){header{position:static}.steps,.explore{grid-template-columns:1fr}}
+.skip{position:absolute;left:-9999px;top:8px;background:var(--accent);color:#fff;padding:8px 14px;border-radius:6px;z-index:30}.skip:focus{left:12px}
+a:focus-visible,button:focus-visible{outline:2px solid var(--sky);outline-offset:2px;border-radius:3px}
+</style>
+</head>
+<body>
+<!-- TEST-ONLY:START -->
+<div id="test-banner" role="note" style="background:#8b5a1f;color:#fff;font:600 .85rem/1.4 system-ui,sans-serif;padding:8px 16px;text-align:center">TEST PREVIEW · not published · hidden from search engines. <a href="/executiveview.html" style="color:#fff;text-decoration:underline">View the live page</a></div>
+<!-- TEST-ONLY:END -->
+<a class="skip" href="#main">Skip to content</a>
+<header><nav aria-label="Main">
+  <a class="brand" href="index.html"><img src="/logo-mark.svg" width="34" height="34" alt=""><span>New England<small>Innovation Hub</small></span></a>
+  <ul>
+    <li><a href="services.html">Services</a></li>
+    <li><a href="goldenthread.html">Golden Thread</a></li>
+    <li><a href="ztcframework.html">ZTC Framework</a></li>
+    <li><a href="foryourteams.html">For Your Teams</a></li>
+    <li><a href="executiveview.html" aria-current=page>Executive View</a></li>
+    <li><a href="https://neih.technology/building-vision.html">Vision</a></li>
+    <li><a href="contact.html">Contact</a></li>
+  </ul>
+</nav></header>
+
+<main id="main">
+<section class="dark phead"><div class="wrap">
+  <div class="eyebrow">Executive command center</div>
+  <h1>One data set, four executive questions</h1>
+  <p class="lead">The same CMDB, Service Mapping and change data answers the question each executive cares about.</p>
+</div></section>
+
+<!-- COCKPIT -->
+<section id="cockpit" class="alt"><div class="wrap">
+  <div class="tabs" role="tablist">
+    <button role="tab" aria-selected="true" data-v="ceo">CEO &amp; Board</button>
+    <button role="tab" aria-selected="false" data-v="ciso">CISO</button>
+    <button role="tab" aria-selected="false" data-v="cio">CIO &amp; VP Ops</button>
+    <button role="tab" aria-selected="false" data-v="cfo">CFO</button>
+  </div>
+  <div class="cockpit" id="cp"></div>
+  <p class="muted" style="font-size:.85rem;margin-top:10px">The bars are for illustration only. Your Blind Spot Assessment sets your real baseline.</p>
+</div></section>
+
+<section><div class="wrap">
+  <div class="eyebrow">No black boxes</div>
+  <h2>What each number means</h2>
+  <p class="lead">A metric you can't define is a metric you can't defend. These are ours.</p>
+  <div class="tblwrap"><table class="metrics">
+    <tr><th>Seat</th><th>Metric</th><th>How it is measured</th></tr>
+    <tr><td>CEO &amp; Board</td><td>ZTC maturity score</td><td class="now">Share of critical business services running under enforced ZTC, ZTC² or ZTC³ policy</td></tr>
+    <tr><td>CEO &amp; Board</td><td>Crown-jewel blast radius</td><td class="now">Share of Tier-0 and Tier-1 services isolated by micro-segmentation and least privilege</td></tr>
+    <tr><td>CEO &amp; Board</td><td>Audit readiness</td><td class="now">Share of regulatory controls backed by automated, continuous evidence</td></tr>
+    <tr><td>CISO</td><td>Drift velocity and MTTR</td><td class="now">Unapproved configuration changes detected, and mean time to remediate or revert them</td></tr>
+    <tr><td>CISO</td><td>KEV exposure window</td><td class="now">Average time from CISA KEV publication to verified fix across mapped assets</td></tr>
+    <tr><td>CISO</td><td>Identity-verified change ratio</td><td class="now">Share of production changes made with just-in-time access, not standing credentials</td></tr>
+    <tr><td>CIO &amp; VP Ops</td><td>Zero-touch change rate</td><td class="now">Share of low-risk changes approved and deployed by policy, with no CAB delay</td></tr>
+    <tr><td>CIO &amp; VP Ops</td><td>Change failure rate by trust tier</td><td class="now">P1 and P2 incidents after a change, compared with its pre-change trust checks</td></tr>
+    <tr><td>CIO &amp; VP Ops</td><td>CMDB completeness</td><td class="now">Share of discovered infrastructure with a verified, unbroken ownership chain</td></tr>
+    <tr><td>CFO</td><td>Cost of non-compliance</td><td class="now">Financial exposure from end-of-life hardware, unpatched legacy systems and shadow IT</td></tr>
+    <tr><td>CFO</td><td>Audit labor saved</td><td class="now">Hours saved by automated evidence and zero-touch approvals</td></tr>
+    <tr><td>CFO</td><td>FinOps accuracy</td><td class="now">Share of spend allocated to verified CIs and mapped services</td></tr>
+  </table></div>
+</div></section>
+
+<section class="final"><div class="wrap">
+  <h2>Which of these could you report today?</h2>
+  <p class="lead">The assessment sets your real baseline for each one.</p>
+  <div class="cta-row" style="justify-content:center"><a class="btn" href="contact.html#request-info">Book a Blind Spot Assessment</a><a class="btn ghost" href="contact.html">Next: Contact</a></div>
+</div></section>
+</main>
+<footer>© NEIH Technology · New England Innovation Hub · Greater Boston Area · No cookies, no tracking · <a href="privacy.html">Privacy</a></footer>
+<script>
+const V={
+ ceo:{q:"Are our crown-jewel services protected and audit-ready?",k:[["ZTC maturity score","Critical services covered at ZTC, ZTC² and ZTC³",62],["Crown-jewel blast radius","Tier-0/1 services mapped, micro-segmented and least-privilege",55],["Audit readiness","Controls backed by continuous evidence",70]]},
+ ciso:{q:"How fast do we find and fix unauthorized change and KEV exposure?",k:[["Drift velocity and MTTR","Unapproved changes found and time to revert",48],["KEV exposure window","Time from KEV publication to verified fix on mapped services",40],["Identity-verified changes","Production changes made with just-in-time access",66]]},
+ cio:{q:"Are we moving fast and staying stable?",k:[["Zero-touch standard changes","Low-risk changes auto-approved by policy",58],["Change failure rate by trust tier","P1/P2 incidents linked to pre-change checks",35],["CMDB authoritative completeness","Discovered CIs with a verified owner and service map",72]]},
+ cfo:{q:"What is our risk-adjusted cost exposure?",k:[["Cost of non-compliance","Exposure from end-of-life hardware, unpatched systems and shadow IT",45],["Audit labor saved","Hours saved by collecting evidence automatically",64],["FinOps accuracy","Spend allocated to verified CIs and mapped services",60]]}
+};
+const cp=document.getElementById('cp');
+function show(v){const d=V[v];cp.innerHTML='<p class="q">'+d.q+'</p><div class="kpis">'+d.k.map(k=>'<div class="kpi"><b>'+k[0]+'</b><span>'+k[1]+'</span><div class="bar"><i style="width:'+k[2]+'%"></i></div></div>').join('')+'</div>';
+ document.querySelectorAll('.tabs button').forEach(b=>b.setAttribute('aria-selected',b.dataset.v===v));}
+document.querySelectorAll('.tabs button').forEach(b=>b.onclick=()=>show(b.dataset.v));
+show('ceo');
+</script>
+</body>
+</html>
