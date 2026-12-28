@@ -1,0 +1,236 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<!-- TEST-ONLY:START -->
+<meta name="robots" content="noindex, nofollow">
+<!-- TEST-ONLY:END -->
+<title>Data Protection &amp; Audit Policy | New England Innovation Hub</title>
+<meta name="description" content="How PII, PHI and cardholder data are classified, masked, retained and audited across logs, tickets and the CMDB.">
+<link rel="canonical" href="https://neih.technology/dataaudit.html">
+<link rel="icon" href="/favicon.svg" type="image/svg+xml">
+<link rel="icon" href="/favicon-32.png" sizes="32x32" type="image/png">
+<link rel="apple-touch-icon" href="/apple-touch-icon.png">
+<style>
+:root{--bg:#f7f7f5;--card:#fff;--ink:#1d2433;--muted:#5b6475;--accent:#1f5f8b;--sky:#7fb6da;--gold:#f2c14e;--line:#e3e5e8;--navy:#141b29}
+*{box-sizing:border-box}
+body{margin:0;font-family:system-ui,-apple-system,"Segoe UI",Roboto,sans-serif;color:var(--ink);background:var(--bg);line-height:1.6}
+a{color:var(--accent);text-decoration:none}a:hover{text-decoration:underline}
+header{position:sticky;top:0;background:rgba(247,247,245,.96);border-bottom:1px solid var(--line);z-index:20}
+nav{max-width:1120px;margin:auto;display:flex;justify-content:space-between;align-items:center;padding:12px 20px;gap:10px;flex-wrap:wrap}
+.brand{display:flex;align-items:center;gap:10px;font-weight:700;color:var(--ink);line-height:1.1}
+.brand small{display:block;font-weight:500;color:var(--muted);font-size:.8rem}
+nav ul{list-style:none;display:flex;gap:18px;margin:0;padding:0;flex-wrap:wrap;font-size:.95rem}
+.btn{display:inline-block;padding:11px 20px;border-radius:6px;background:var(--accent);color:#fff;font-weight:600}
+.btn:hover{text-decoration:none;opacity:.92}
+.btn.ghost{background:transparent;color:#fff;border:1px solid rgba(255,255,255,.5)}
+.wrap{max-width:1120px;margin:auto;padding:0 20px}
+section{padding:72px 0}
+.eyebrow{text-transform:uppercase;letter-spacing:.09em;font-size:.78rem;font-weight:700;color:var(--accent);margin-bottom:8px}
+h1{font-size:clamp(2rem,4.6vw,3.2rem);line-height:1.12;margin:0 0 16px}
+h2{font-size:clamp(1.5rem,3vw,2.1rem);line-height:1.2;margin:0 0 10px}
+h3{font-size:1.08rem;margin:0 0 8px}
+.lead{font-size:1.15rem;color:var(--muted);max-width:720px}
+.muted{color:var(--muted)}
+.grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(250px,1fr));gap:18px;margin-top:28px}
+.card{background:var(--card);border:1px solid var(--line);border-radius:10px;padding:22px}
+.card ul{margin:8px 0 0;padding-left:18px}.card li{margin:4px 0}
+.tag{display:inline-block;font-size:.72rem;font-weight:700;letter-spacing:.05em;padding:2px 9px;border-radius:999px;background:#eaf1f6;color:var(--accent);margin-bottom:10px}
+/* hero */
+.hero{background:var(--navy);color:#fff;padding:84px 0 72px}
+.hero .lead{color:#c3cbd8}
+.hero .eyebrow{color:var(--sky)}
+.hero-grid{display:grid;grid-template-columns:1.15fr .85fr;gap:40px;align-items:center}
+.hero-stats{display:flex;gap:30px;flex-wrap:wrap;margin-top:30px}
+.hero-stats b{display:block;font-size:1.6rem;color:var(--gold)}
+.hero-stats span{font-size:.88rem;color:#c3cbd8}
+.cta-row{display:flex;gap:12px;flex-wrap:wrap;margin-top:24px}
+/* pains */
+.pains{display:grid;grid-template-columns:repeat(4,1fr);gap:1px;background:var(--line);border:1px solid var(--line);border-radius:10px;overflow:hidden;margin-top:28px}
+.pains div{background:#fff;padding:20px}
+.pains b{display:block;margin-bottom:6px}
+/* services */
+.svc{position:relative;padding-top:26px}
+.svc .num{position:absolute;top:16px;right:18px;font-size:1.6rem;font-weight:800;color:#dbe3ea}
+.svc .out{margin-top:12px;padding-top:10px;border-top:1px dashed var(--line);font-size:.9rem;color:var(--muted)}
+.svc .out b{color:var(--ink)}
+/* tiers */
+.tiers{display:grid;grid-template-columns:repeat(3,1fr);gap:0;margin-top:30px;align-items:end}
+.tier{color:#fff;padding:24px;border-radius:10px 10px 0 0}
+.tier h3{font-size:1.4rem;margin-bottom:4px}
+.t1{min-height:230px}.t2{background:#1f5f8b;min-height:290px}.t3{background:#173f5c;min-height:350px}
+.tier ul{padding-left:18px;margin:10px 0 0;font-size:.92rem}
+.tier .lbl{font-size:.78rem;text-transform:uppercase;letter-spacing:.07em;opacity:.8}
+/* cockpit */
+.tabs{display:flex;gap:8px;flex-wrap:wrap;margin-top:24px}
+.tabs button{font:inherit;padding:10px 18px;border-radius:999px;border:1px solid var(--line);background:#fff;cursor:pointer;font-weight:600;color:var(--ink);min-height:44px}
+.tabs button[aria-selected="true"]{background:var(--ink);color:#fff;border-color:var(--ink)}
+.cockpit{background:var(--navy);color:#fff;border-radius:12px;padding:26px;margin-top:16px}
+.cockpit .q{color:var(--sky);font-size:1.05rem;margin:0 0 18px}
+.kpis{display:grid;grid-template-columns:repeat(auto-fit,minmax(200px,1fr));gap:14px}
+.kpi{background:#1f2838;border-radius:8px;padding:16px}
+.kpi b{display:block;font-size:1.05rem;margin-bottom:4px}
+.kpi span{font-size:.88rem;color:#c3cbd8}
+.bar{height:6px;background:#2d3a50;border-radius:3px;margin-top:12px;overflow:hidden}
+.bar i{display:block;height:100%;background:var(--gold)}
+/* timeline */
+.tl{list-style:none;padding:0;margin:30px 0 0;counter-reset:s;display:grid;grid-template-columns:repeat(5,1fr);gap:14px}
+.tl li{background:#fff;border:1px solid var(--line);border-radius:10px;padding:18px;position:relative;counter-increment:s}
+.tl li:before{content:counter(s);display:flex;align-items:center;justify-content:center;width:30px;height:30px;border-radius:50%;background:var(--accent);color:#fff;font-weight:700;margin-bottom:10px}
+.tl small{display:block;font-weight:700;color:var(--accent);text-transform:uppercase;font-size:.72rem;letter-spacing:.06em}
+.road{display:grid;grid-template-columns:repeat(3,1fr);gap:18px;margin-top:28px}
+.road .card{border-top:4px solid var(--accent)}
+.road .when{font-weight:800;font-size:1.3rem;color:var(--accent)}
+table{width:100%;border-collapse:collapse;background:#fff;margin-top:24px;font-size:.92rem}
+th,td{padding:10px 12px;border-bottom:1px solid var(--line);text-align:left}
+th{background:#eef1f4}
+.tblwrap{overflow-x:auto}
+.final{background:var(--navy);color:#fff;text-align:center}
+.final .lead{color:#c3cbd8;margin:0 auto}
+.alt{background:#fff;border-top:1px solid var(--line);border-bottom:1px solid var(--line)}
+footer{max-width:1120px;margin:auto;padding:28px 20px;color:var(--muted);font-size:.88rem}
+svg text{font-family:system-ui,-apple-system,"Segoe UI",Roboto,sans-serif}
+@media(max-width:860px){.hero-grid,.tiers,.road{grid-template-columns:1fr}.pains{grid-template-columns:1fr 1fr}.tl{grid-template-columns:1fr}.tier{border-radius:10px;min-height:0!important;margin-bottom:10px}}
+.t1{background:#2f74a0}
+.mean{font-weight:600;display:block;line-height:1.35}
+.dark{background:var(--navy);color:#fff}.dark .eyebrow{color:var(--sky)}.dark .lead{color:#c3cbd8}
+.qs{display:grid;grid-template-columns:repeat(3,1fr);gap:0 36px;margin-top:26px}
+.qs div{border-top:1px solid #34425a;padding:20px 0}
+.qs b{display:block;font-size:1.16rem;line-height:1.35;margin-bottom:8px}
+.qs span{color:#c3cbd8;font-size:.93rem}
+.punch{font-size:1.25rem;font-weight:700;color:var(--gold);margin:22px 0 0}
+.svc.wide{grid-column:1/-1}
+.two{display:grid;grid-template-columns:1fr 1fr;gap:28px;margin-top:28px;align-items:stretch}
+.two>.card{overflow:hidden}.two svg{width:100%;height:auto;display:block;margin-top:14px}
+td:first-child{font-weight:600}.now{color:var(--muted)}
+.floor td{vertical-align:top}.floor td:nth-child(4){color:var(--accent);font-weight:600}
+#services .grid{grid-template-columns:repeat(3,1fr)}
+.pan{overflow-x:auto}
+@media(max-width:860px){.qs,.two,#services .grid{grid-template-columns:1fr}
+.pan svg{min-width:860px}
+.floor,.floor tbody,.floor tr,.floor td{display:block}.floor tr:first-child{display:none}
+.floor tr{padding:14px 0;border-bottom:1px solid var(--line)}.floor td{border:0;padding:3px 12px}
+.floor td:nth-child(2):before{content:"Today: ";font-weight:600}.floor td:nth-child(3):before{content:"With ZTC: ";font-weight:600}.floor td:nth-child(4):before{content:"Leadership sees: "}}
+
+nav ul a[aria-current]{color:var(--ink);font-weight:700;border-bottom:2px solid var(--gold)}
+.phead{padding:64px 0 56px}.phead h1{font-size:clamp(1.9rem,4vw,2.8rem);max-width:860px;margin-bottom:14px}.phead .lead{margin:0}
+a.card{color:var(--ink);display:block}a.card:hover{text-decoration:none;border-color:var(--accent)}
+a.card span.go{color:var(--accent);font-weight:600;display:block;margin-top:12px}
+section>.wrap>:first-child{margin-top:0}
+.steps,.explore{grid-template-columns:repeat(4,1fr)}
+nav ul{gap:16px;font-size:.92rem}
+.qs{grid-template-columns:repeat(4,1fr);gap:0 28px}
+#services .grid{grid-template-columns:repeat(6,1fr)}#services .svc{grid-column:span 2}#services .svc.wide{grid-column:span 3}
+.note{font-size:.85rem;color:var(--muted);margin-top:14px;max-width:820px}
+.metrics td{vertical-align:top}
+@media(max-width:860px){header{position:static}.steps,.explore,.qs,#services .grid{grid-template-columns:1fr}#services .svc,#services .svc.wide{grid-column:auto}}
+.skip{position:absolute;left:-9999px;top:8px;background:var(--accent);color:#fff;padding:8px 14px;border-radius:6px;z-index:30}.skip:focus{left:12px}
+a:focus-visible,button:focus-visible{outline:2px solid var(--sky);outline-offset:2px;border-radius:3px}
+</style>
+</head>
+<body>
+<!-- TEST-ONLY:START -->
+<div id="test-banner" role="note" style="background:#8b5a1f;color:#fff;font:600 .85rem/1.4 system-ui,sans-serif;padding:8px 16px;text-align:center">TEST PREVIEW · not published · hidden from search engines. <a href="/dataaudit.html" style="color:#fff;text-decoration:underline">View the live page</a></div>
+<!-- TEST-ONLY:END -->
+<a class="skip" href="#main">Skip to content</a>
+<header><nav aria-label="Main">
+  <a class="brand" href="index.html"><img src="/logo-mark.svg" width="34" height="34" alt=""><span>New England<small>Innovation Hub</small></span></a>
+  <ul>
+    <li><a href="services.html">Services</a></li>
+    <li><a href="goldenthread.html">Golden Thread</a></li>
+    <li><a href="ztcframework.html">ZTC Framework</a></li>
+    <li><a href="dataaudit.html" aria-current=page>Data &amp; Audit</a></li>
+    <li><a href="foryourteams.html">For Your Teams</a></li>
+    <li><a href="executiveview.html">Executive View</a></li>
+    <li><a href="https://neih.technology/building-vision.html">Vision</a></li>
+    <li><a href="about.html">About</a></li>
+    <li><a href="contact.html">Contact</a></li>
+  </ul>
+</nav></header>
+
+<main id="main">
+<style>.pack{grid-template-columns:repeat(3,1fr)}.stack td{vertical-align:top}.stack td:nth-child(2){color:var(--muted)}.stack td .now{font-weight:400;font-size:.86rem}@media(max-width:860px){.pack{grid-template-columns:1fr}.stack,.stack tbody,.stack tr,.stack td{display:block}.stack tr:first-child{display:none}.stack tr{padding:14px 0;border-bottom:1px solid var(--line)}.stack td{border:0;padding:3px 12px}.stack td+td:before{content:attr(data-h) ": ";font-weight:600;color:var(--ink)}}</style>
+<section class="dark phead"><div class="wrap">
+  <div class="eyebrow">Data protection &amp; audit policy</div>
+  <h1>Know where sensitive data lives. Never become another copy of it.</h1>
+  <p class="lead">Regulated data hides in logs, tickets and records that nobody thinks of as customer data. We classify it, mask it at the source, and let the CMDB hold the map.</p>
+</div></section>
+
+<section><div class="wrap">
+  <div class="eyebrow">The principle</div>
+  <h2>Metadata in. Payload out.</h2>
+  <p class="lead">An auditor needs to know who did what, when and to which system. They rarely need the customer's name to prove it.</p>
+  <div class="pan" tabindex="0"><svg viewBox="0 0 1080 320" style="width:100%;height:auto;margin-top:28px" role="img" aria-label="Logs and tickets are classified and masked at the source. The CMDB receives only metadata, and an evidence store receives masked logs."><rect x="0" y="14" width="250" height="60" rx="8" fill="#fff" stroke="#cfd6de"/><text x="20" y="50" font-size="15" font-weight="600" fill="#1d2433">Database audit &amp; user logs</text><path d="M250 44 C300 44 300 158 346 158" stroke="#1f5f8b" stroke-width="2.5" fill="none"/><rect x="0" y="90" width="250" height="60" rx="8" fill="#fff" stroke="#cfd6de"/><text x="20" y="126" font-size="15" font-weight="600" fill="#1d2433">Web &amp; transaction logs</text><path d="M250 120 C300 120 300 158 346 158" stroke="#1f5f8b" stroke-width="2.5" fill="none"/><rect x="0" y="166" width="250" height="60" rx="8" fill="#fff" stroke="#cfd6de"/><text x="20" y="202" font-size="15" font-weight="600" fill="#1d2433">Firewall, VPN &amp; proxy logs</text><path d="M250 196 C300 196 300 158 346 158" stroke="#1f5f8b" stroke-width="2.5" fill="none"/><rect x="0" y="242" width="250" height="60" rx="8" fill="#fff" stroke="#cfd6de"/><text x="20" y="278" font-size="15" font-weight="600" fill="#1d2433">Tickets &amp; attachments</text><path d="M250 272 C300 272 300 158 346 158" stroke="#1f5f8b" stroke-width="2.5" fill="none"/><rect x="346" y="54" width="250" height="208" rx="12" fill="#1f5f8b"/><text x="371" y="92" font-size="17" font-weight="700" fill="#fff">Classify and mask</text><text x="371" y="114" font-size="14" fill="#eaf1f6">at the source, before it travels</text><g font-size="14" fill="#fff"><text x="371" y="152">Name:  J•••• S••••</text><text x="371" y="178">Card:  •••• •••• •••• 4417</text><text x="371" y="204">Token:  dropped</text><text x="371" y="230">Action, time, system:  kept</text></g><path d="M596 120 C640 120 640 76 684 76 M596 196 C640 196 640 240 684 240" stroke="#f2c14e" stroke-width="4" fill="none"/><rect x="684" y="8" width="396" height="136" rx="12" fill="#141b29"/><text x="708" y="42" font-size="17" font-weight="700" fill="#f2c14e">CMDB: the map</text><g font-size="14" fill="#c3cbd8"><text x="708" y="70">Data class, regulatory scope and steward</text><text x="708" y="94">Log location, retention rule, services affected</text></g><text x="708" y="124" font-size="14" font-weight="700" fill="#fff">Never the business data itself</text><rect x="684" y="172" width="396" height="136" rx="12" fill="#173f5c"/><text x="708" y="206" font-size="17" font-weight="700" fill="#fff">Evidence store: the proof</text><g font-size="14" fill="#eaf1f6"><text x="708" y="234">Masked logs, write-once, access by role</text><text x="708" y="258">Every read is logged, and retention runs on a clock</text></g><text x="708" y="288" font-size="14" font-weight="700" fill="#fff">Auditors read here, not in production</text></svg></div>
+</div></section>
+
+<section class=alt><div class="wrap">
+  <div class="eyebrow">Where it hides</div>
+  <h2>Your logs know more than you think</h2>
+  <p class="lead">Each source below touches business data. Each one needs an owner, a class and a rule.</p>
+  <div class="tblwrap"><table class="stack">
+    <tr><th>Source</th><th>What can be inside</th><th>Policies in play</th><th>How ZTC treats it</th></tr>
+    <tr><td data-h="Source">Database audit &amp; user logs</td><td data-h="What can be inside">Usernames, query text, values from customer or patient records</td><td data-h="Policies in play">PII, PHI, SOX</td><td data-h="How ZTC treats it">Record the action, mask the value. Administrators can't edit their own trail</td></tr>
+    <tr><td data-h="Source">Web server &amp; transaction logs</td><td data-h="What can be inside">IP addresses, session tokens, account numbers, form data in URLs</td><td data-h="Policies in play">PII, PCI DSS</td><td data-h="How ZTC treats it">Drop tokens and card data before the log is written, and shorten the rest</td></tr>
+    <tr><td data-h="Source">Firewall, VPN &amp; proxy logs</td><td data-h="What can be inside">IP addresses, usernames, sites visited, and rules that reveal your defenses</td><td data-h="Policies in play">PII, security policy</td><td data-h="How ZTC treats it">Limit to SecOps, log every read, and treat the rule base as confidential</td></tr>
+    <tr><td data-h="Source">Tickets &amp; attachments</td><td data-h="What can be inside">Screenshots, pasted logs, passwords, employee details</td><td data-h="Policies in play">PII, PHI, HR policy</td><td data-h="How ZTC treats it">Scan on save, redact, and restrict by role</td></tr>
+    <tr><td data-h="Source">Identity &amp; HR feeds</td><td data-h="What can be inside">Names, roles, leave and exit dates</td><td data-h="Policies in play">PII, HR policy</td><td data-h="How ZTC treats it">Take only what access decisions need</td></tr>
+    <tr><td data-h="Source">The CMDB itself</td><td data-h="What can be inside">Owners, addresses, versions and topology: a map an attacker would love</td><td data-h="Policies in play">Security policy, ISO 27001</td><td data-h="How ZTC treats it">Field-level access, full change history, and no credentials or business records</td></tr>
+  </table></div>
+</div></section>
+
+<section><div class="wrap">
+  <div class="eyebrow">Which rules apply</div>
+  <h2>One control set, many regulators</h2>
+  <p class="lead">Policies overlap more than they differ. Map each control once, then reuse the evidence.</p>
+  <div class="tblwrap"><table class="stack">
+    <tr><th>Rule</th><th>What it asks of logs and records</th><th>Evidence ZTC produces</th></tr>
+    <tr><td data-h="Rule">Privacy law and PII<br><span class="now">GDPR, CCPA, 201 CMR 17.00</span></td><td data-h="What it asks of logs and records">Collect the minimum and keep it no longer than needed. Massachusetts also expects a written security program and monitoring for unauthorized access</td><td data-h="Evidence ZTC produces">Data class and purpose on each source, with a deletion date</td></tr>
+    <tr><td data-h="Rule">PCI DSS 4.0.1</td><td data-h="What it asks of logs and records">No sensitive authentication data kept after authorization. Card numbers masked on display. Audit logs kept 12 months, with the latest three immediately available</td><td data-h="Evidence ZTC produces">Masking tests, retention checks and log access reports</td></tr>
+    <tr><td data-h="Rule">HIPAA</td><td data-h="What it asks of logs and records">Record and examine activity in systems that hold ePHI. Keep required documentation six years. The rule sets no fixed period for the logs themselves, so your policy must</td><td data-h="Evidence ZTC produces">Reviewed activity logs and a written, enforced retention rule</td></tr>
+    <tr><td data-h="Rule">SOX</td><td data-h="What it asks of logs and records">Show who changed and who accessed the systems behind financial reporting</td><td data-h="Evidence ZTC produces">Change-to-CI trail with separation of duties</td></tr>
+    <tr><td data-h="Rule">SOC 2, ISO 27001, NIST 800-53</td><td data-h="What it asks of logs and records">Log security events, protect the logs and review access</td><td data-h="Evidence ZTC produces">Continuous control checks mapped to each framework</td></tr>
+    <tr><td data-h="Rule">DORA and data sovereignty</td><td data-h="What it asks of logs and records">Know which providers and which countries hold your data and logs</td><td data-h="Evidence ZTC produces">Location and provider recorded on each CI</td></tr>
+    <tr><td data-h="Rule">Your own policies</td><td data-h="What it asks of logs and records">Legal hold, HR confidentiality, contract terms, firewall rule secrecy</td><td data-h="Evidence ZTC produces">Written as policy-as-code beside the rest</td></tr>
+  </table></div>
+  <p class="note">A plain-language summary, reviewed December 2026. It isn't legal advice. Your counsel and assessors decide which rules apply to you.</p>
+</div></section>
+
+<section class=alt><div class="wrap">
+  <div class="eyebrow">The audit policy pack</div>
+  <h2>Six policies, written once, enforced as code</h2>
+  <p class="lead">A policy nobody can test is a wish. Each of these has a check that runs, and a record that it ran.</p>
+  <div class="grid pack">
+    <div class="card"><h3>Classification</h3><span class="muted">Every CI and log source carries a data class, a regulatory scope and a named steward.</span></div>
+    <div class="card"><h3>Access</h3><span class="muted">Least privilege by role and field. Reading a sensitive log is itself logged.</span></div>
+    <div class="card"><h3>Log integrity</h3><span class="muted">Write-once storage, synchronized clocks, and no one able to edit their own trail.</span></div>
+    <div class="card"><h3>Retention &amp; disposal</h3><span class="muted">The clock follows the data class. Deletion leaves proof, not a gap.</span></div>
+    <div class="card"><h3>Access review</h3><span class="muted">Quarterly review by the data owner, with stale accounts removed.</span></div>
+    <div class="card"><h3>Legal hold &amp; incident</h3><span class="muted">Holds override deletion. Service Mapping shows which data a breach could reach.</span></div>
+  </div>
+</div></section>
+
+<section><div class="wrap">
+  <div class="eyebrow">Working with us</div>
+  <h2>The same rules apply to us</h2>
+  <p class="lead">We ask for the least we can do the job with.</p>
+  <div class="grid pack">
+    <div class="card"><h3>Read-only first</h3><span class="muted">We assess with read access, granted by you and expiring on a date you set.</span></div>
+    <div class="card"><h3>Metadata, not records</h3><span class="muted">We need to know a table holds patient data. We don't need the patients.</span></div>
+    <div class="card"><h3>Your environment</h3><span class="muted">Analysis stays inside your environment, using masked samples.</span></div>
+    <div class="card"><h3>Paper before access</h3><span class="muted">Confidentiality terms first, and a business associate agreement where PHI is within reach.</span></div>
+    <div class="card"><h3>AI sees the map only</h3><span class="muted">Agents work on masked metadata, and a named human approves every write.</span></div>
+    <div class="card"><h3>A clean exit</h3><span class="muted">Access is revoked and working copies deleted at hand-over, with a record of both.</span></div>
+  </div>
+</div></section>
+
+<section class="final"><div class="wrap">
+  <h2>Which of your logs would fail an audit today?</h2>
+  <p class="lead">A Blind Spot Assessment can include a sensitive-data check of your main log sources.</p>
+  <div class="cta-row" style="justify-content:center"><a class="btn" href="contact.html#request-info">Book a Blind Spot Assessment</a><a class="btn ghost" href="foryourteams.html">Next: For Your Teams</a></div>
+</div></section>
+</main>
+<footer>© NEIH Technology · New England Innovation Hub · Greater Boston Area · No cookies, no tracking · <a href="about.html">About</a> · <a href="faq.html">FAQ</a> · <a href="privacy.html">Privacy</a></footer>
+
+</body>
+</html>

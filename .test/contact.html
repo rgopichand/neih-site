@@ -118,10 +118,13 @@ nav ul a[aria-current]{color:var(--ink);font-weight:700;border-bottom:2px solid 
 a.card{color:var(--ink);display:block}a.card:hover{text-decoration:none;border-color:var(--accent)}
 a.card span.go{color:var(--accent);font-weight:600;display:block;margin-top:12px}
 section>.wrap>:first-child{margin-top:0}
-.steps{grid-template-columns:repeat(4,1fr)}
-.explore{grid-template-columns:repeat(3,1fr)}
+.steps,.explore{grid-template-columns:repeat(4,1fr)}
+nav ul{gap:16px;font-size:.92rem}
+.qs{grid-template-columns:repeat(4,1fr);gap:0 28px}
+#services .grid{grid-template-columns:repeat(6,1fr)}#services .svc{grid-column:span 2}#services .svc.wide{grid-column:span 3}
+.note{font-size:.85rem;color:var(--muted);margin-top:14px;max-width:820px}
 .metrics td{vertical-align:top}
-@media(max-width:860px){header{position:static}.steps,.explore{grid-template-columns:1fr}}
+@media(max-width:860px){header{position:static}.steps,.explore,.qs,#services .grid{grid-template-columns:1fr}#services .svc,#services .svc.wide{grid-column:auto}}
 .skip{position:absolute;left:-9999px;top:8px;background:var(--accent);color:#fff;padding:8px 14px;border-radius:6px;z-index:30}.skip:focus{left:12px}
 a:focus-visible,button:focus-visible{outline:2px solid var(--sky);outline-offset:2px;border-radius:3px}
   :root{--code:#0f1724}
@@ -208,9 +211,11 @@ a:focus-visible,button:focus-visible{outline:2px solid var(--sky);outline-offset
     <li><a href="services.html">Services</a></li>
     <li><a href="goldenthread.html">Golden Thread</a></li>
     <li><a href="ztcframework.html">ZTC Framework</a></li>
+    <li><a href="dataaudit.html">Data &amp; Audit</a></li>
     <li><a href="foryourteams.html">For Your Teams</a></li>
     <li><a href="executiveview.html">Executive View</a></li>
     <li><a href="https://neih.technology/building-vision.html">Vision</a></li>
+    <li><a href="about.html">About</a></li>
     <li><a href="contact.html" aria-current=page>Contact</a></li>
   </ul>
 </nav></header>
@@ -225,12 +230,13 @@ a:focus-visible,button:focus-visible{outline:2px solid var(--sky);outline-offset
 <section><div class="wrap">
   <div class="two" style="margin-top:0">
     <div class="card"><h3>What the assessment gives you</h3><ul><li>Where your CMDB and reality disagree</li><li>Service Mapping coverage for your critical services</li><li>What the gap costs, and a ranked plan to close it</li></ul></div>
-    <div class="card"><h3>A good fit if you</h3><ul><li>Don't fully trust your CMDB</li><li>Are planning a ServiceNow upgrade or migration</li><li>Have an audit coming, and evidence still to gather</li></ul></div>
+    <div class="card"><h3>A good fit if you</h3><ul><li>Don't fully trust your CMDB</li><li>Are planning a ServiceNow upgrade or migration</li><li>Have an audit coming, and evidence still to gather</li><li>Aren't sure what customer data your logs hold</li></ul></div>
   </div>
   <div class="cta-row"><a class="btn" href="#request-info" id="rfi-open">Request Information</a><a class="btn" style="background:#1d2433" href="https://www.linkedin.com/in/neih">Connect on LinkedIn</a></div>
+  <p class="note">Please don't send patient, cardholder or other sensitive data, or log extracts, through the form.</p>
 </div></section>
 </main>
-<footer>© NEIH Technology · New England Innovation Hub · Greater Boston Area · No cookies, no tracking · <a href="privacy.html">Privacy</a></footer>
+<footer>© NEIH Technology · New England Innovation Hub · Greater Boston Area · No cookies, no tracking · <a href="about.html">About</a> · <a href="faq.html">FAQ</a> · <a href="privacy.html">Privacy</a></footer>
 <dialog class="rfi" id="rfi" aria-labelledby="rfi-title">
   <form id="rfi-form" novalidate>
     <div class="rfi-head">
