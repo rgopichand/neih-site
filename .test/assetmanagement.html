@@ -1,0 +1,241 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<!-- TEST-ONLY:START -->
+<meta name="robots" content="noindex, nofollow">
+<!-- TEST-ONLY:END -->
+<title>Asset Management | New England Innovation Hub</title>
+<meta name="description" content="Hardware, software and cloud asset management joined to the CMDB, Service Mapping and ITSM, from request to certified disposal.">
+<link rel="canonical" href="https://neih.technology/assetmanagement.html">
+<link rel="icon" href="/favicon.svg" type="image/svg+xml">
+<link rel="icon" href="/favicon-32.png" sizes="32x32" type="image/png">
+<link rel="apple-touch-icon" href="/apple-touch-icon.png">
+<style>
+:root{--bg:#f7f7f5;--card:#fff;--ink:#1d2433;--muted:#5b6475;--accent:#1f5f8b;--sky:#7fb6da;--gold:#f2c14e;--line:#e3e5e8;--navy:#141b29}
+*{box-sizing:border-box}
+body{margin:0;font-family:system-ui,-apple-system,"Segoe UI",Roboto,sans-serif;color:var(--ink);background:var(--bg);line-height:1.6}
+a{color:var(--accent);text-decoration:none}a:hover{text-decoration:underline}
+header{position:sticky;top:0;background:rgba(247,247,245,.96);border-bottom:1px solid var(--line);z-index:20}
+nav{max-width:1120px;margin:auto;display:flex;justify-content:space-between;align-items:center;padding:12px 20px;gap:10px;flex-wrap:wrap}
+.brand{display:flex;align-items:center;gap:10px;font-weight:700;color:var(--ink);line-height:1.1}
+.brand small{display:block;font-weight:500;color:var(--muted);font-size:.8rem}
+nav ul{list-style:none;display:flex;gap:18px;margin:0;padding:0;flex-wrap:wrap;font-size:.95rem}
+.btn{display:inline-block;padding:11px 20px;border-radius:6px;background:var(--accent);color:#fff;font-weight:600}
+.btn:hover{text-decoration:none;opacity:.92}
+.btn.ghost{background:transparent;color:#fff;border:1px solid rgba(255,255,255,.5)}
+.wrap{max-width:1120px;margin:auto;padding:0 20px}
+section{padding:72px 0}
+.eyebrow{text-transform:uppercase;letter-spacing:.09em;font-size:.78rem;font-weight:700;color:var(--accent);margin-bottom:8px}
+h1{font-size:clamp(2rem,4.6vw,3.2rem);line-height:1.12;margin:0 0 16px}
+h2{font-size:clamp(1.5rem,3vw,2.1rem);line-height:1.2;margin:0 0 10px}
+h3{font-size:1.08rem;margin:0 0 8px}
+.lead{font-size:1.15rem;color:var(--muted);max-width:720px}
+.muted{color:var(--muted)}
+.grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(250px,1fr));gap:18px;margin-top:28px}
+.card{background:var(--card);border:1px solid var(--line);border-radius:10px;padding:22px}
+.card ul{margin:8px 0 0;padding-left:18px}.card li{margin:4px 0}
+.tag{display:inline-block;font-size:.72rem;font-weight:700;letter-spacing:.05em;padding:2px 9px;border-radius:999px;background:#eaf1f6;color:var(--accent);margin-bottom:10px}
+/* hero */
+.hero{background:var(--navy);color:#fff;padding:84px 0 72px}
+.hero .lead{color:#c3cbd8}
+.hero .eyebrow{color:var(--sky)}
+.hero-grid{display:grid;grid-template-columns:1.15fr .85fr;gap:40px;align-items:center}
+.hero-stats{display:flex;gap:30px;flex-wrap:wrap;margin-top:30px}
+.hero-stats b{display:block;font-size:1.6rem;color:var(--gold)}
+.hero-stats span{font-size:.88rem;color:#c3cbd8}
+.cta-row{display:flex;gap:12px;flex-wrap:wrap;margin-top:24px}
+/* pains */
+.pains{display:grid;grid-template-columns:repeat(4,1fr);gap:1px;background:var(--line);border:1px solid var(--line);border-radius:10px;overflow:hidden;margin-top:28px}
+.pains div{background:#fff;padding:20px}
+.pains b{display:block;margin-bottom:6px}
+/* services */
+.svc{position:relative;padding-top:26px}
+.svc .num{position:absolute;top:16px;right:18px;font-size:1.6rem;font-weight:800;color:#dbe3ea}
+.svc .out{margin-top:12px;padding-top:10px;border-top:1px dashed var(--line);font-size:.9rem;color:var(--muted)}
+.svc .out b{color:var(--ink)}
+/* tiers */
+.tiers{display:grid;grid-template-columns:repeat(3,1fr);gap:0;margin-top:30px;align-items:end}
+.tier{color:#fff;padding:24px;border-radius:10px 10px 0 0}
+.tier h3{font-size:1.4rem;margin-bottom:4px}
+.t1{min-height:230px}.t2{background:#1f5f8b;min-height:290px}.t3{background:#173f5c;min-height:350px}
+.tier ul{padding-left:18px;margin:10px 0 0;font-size:.92rem}
+.tier .lbl{font-size:.78rem;text-transform:uppercase;letter-spacing:.07em;opacity:.8}
+/* cockpit */
+.tabs{display:flex;gap:8px;flex-wrap:wrap;margin-top:24px}
+.tabs button{font:inherit;padding:10px 18px;border-radius:999px;border:1px solid var(--line);background:#fff;cursor:pointer;font-weight:600;color:var(--ink);min-height:44px}
+.tabs button[aria-selected="true"]{background:var(--ink);color:#fff;border-color:var(--ink)}
+.cockpit{background:var(--navy);color:#fff;border-radius:12px;padding:26px;margin-top:16px}
+.cockpit .q{color:var(--sky);font-size:1.05rem;margin:0 0 18px}
+.kpis{display:grid;grid-template-columns:repeat(auto-fit,minmax(200px,1fr));gap:14px}
+.kpi{background:#1f2838;border-radius:8px;padding:16px}
+.kpi b{display:block;font-size:1.05rem;margin-bottom:4px}
+.kpi span{font-size:.88rem;color:#c3cbd8}
+.bar{height:6px;background:#2d3a50;border-radius:3px;margin-top:12px;overflow:hidden}
+.bar i{display:block;height:100%;background:var(--gold)}
+/* timeline */
+.tl{list-style:none;padding:0;margin:30px 0 0;counter-reset:s;display:grid;grid-template-columns:repeat(5,1fr);gap:14px}
+.tl li{background:#fff;border:1px solid var(--line);border-radius:10px;padding:18px;position:relative;counter-increment:s}
+.tl li:before{content:counter(s);display:flex;align-items:center;justify-content:center;width:30px;height:30px;border-radius:50%;background:var(--accent);color:#fff;font-weight:700;margin-bottom:10px}
+.tl small{display:block;font-weight:700;color:var(--accent);text-transform:uppercase;font-size:.72rem;letter-spacing:.06em}
+.road{display:grid;grid-template-columns:repeat(3,1fr);gap:18px;margin-top:28px}
+.road .card{border-top:4px solid var(--accent)}
+.road .when{font-weight:800;font-size:1.3rem;color:var(--accent)}
+table{width:100%;border-collapse:collapse;background:#fff;margin-top:24px;font-size:.92rem}
+th,td{padding:10px 12px;border-bottom:1px solid var(--line);text-align:left}
+th{background:#eef1f4}
+.tblwrap{overflow-x:auto}
+.final{background:var(--navy);color:#fff;text-align:center}
+.final .lead{color:#c3cbd8;margin:0 auto}
+.alt{background:#fff;border-top:1px solid var(--line);border-bottom:1px solid var(--line)}
+footer{max-width:1120px;margin:auto;padding:28px 20px;color:var(--muted);font-size:.88rem}
+svg text{font-family:system-ui,-apple-system,"Segoe UI",Roboto,sans-serif}
+@media(max-width:860px){.hero-grid,.tiers,.road{grid-template-columns:1fr}.pains{grid-template-columns:1fr 1fr}.tl{grid-template-columns:1fr}.tier{border-radius:10px;min-height:0!important;margin-bottom:10px}}
+.t1{background:#2f74a0}
+.mean{font-weight:600;display:block;line-height:1.35}
+.dark{background:var(--navy);color:#fff}.dark .eyebrow{color:var(--sky)}.dark .lead{color:#c3cbd8}
+.qs{display:grid;grid-template-columns:repeat(3,1fr);gap:0 36px;margin-top:26px}
+.qs div{border-top:1px solid #34425a;padding:20px 0}
+.qs b{display:block;font-size:1.16rem;line-height:1.35;margin-bottom:8px}
+.qs span{color:#c3cbd8;font-size:.93rem}
+.punch{font-size:1.25rem;font-weight:700;color:var(--gold);margin:22px 0 0}
+.svc.wide{grid-column:1/-1}
+.two{display:grid;grid-template-columns:1fr 1fr;gap:28px;margin-top:28px;align-items:stretch}
+.two>.card{overflow:hidden}.two svg{width:100%;height:auto;display:block;margin-top:14px}
+td:first-child{font-weight:600}.now{color:var(--muted)}
+.floor td{vertical-align:top}.floor td:nth-child(4){color:var(--accent);font-weight:600}
+#services .grid{grid-template-columns:repeat(3,1fr)}
+.pan{overflow-x:auto}
+@media(max-width:860px){.qs,.two,#services .grid{grid-template-columns:1fr}
+.pan svg{min-width:860px}
+.floor,.floor tbody,.floor tr,.floor td{display:block}.floor tr:first-child{display:none}
+.floor tr{padding:14px 0;border-bottom:1px solid var(--line)}.floor td{border:0;padding:3px 12px}
+.floor td:nth-child(2):before{content:"Today: ";font-weight:600}.floor td:nth-child(3):before{content:"With ZTC: ";font-weight:600}.floor td:nth-child(4):before{content:"Leadership sees: "}}
+
+nav ul a[aria-current]{color:var(--ink);font-weight:700;border-bottom:2px solid var(--gold)}
+.phead{padding:64px 0 56px}.phead h1{font-size:clamp(1.9rem,4vw,2.8rem);max-width:860px;margin-bottom:14px}.phead .lead{margin:0}
+a.card{color:var(--ink);display:block}a.card:hover{text-decoration:none;border-color:var(--accent)}
+a.card span.go{color:var(--accent);font-weight:600;display:block;margin-top:12px}
+section>.wrap>:first-child{margin-top:0}
+.steps,.explore{grid-template-columns:repeat(4,1fr)}
+nav ul{gap:16px;font-size:.92rem}
+.qs{grid-template-columns:repeat(4,1fr);gap:0 28px}
+#services .grid{grid-template-columns:repeat(6,1fr)}#services .svc{grid-column:span 2}#services .svc.wide{grid-column:span 3}
+.pack3{grid-template-columns:repeat(3,1fr)}
+.note{font-size:.85rem;color:var(--muted);margin-top:14px;max-width:820px}
+.metrics td{vertical-align:top}
+@media(max-width:860px){header{position:static}.steps,.explore,.qs,.pack3,#services .grid{grid-template-columns:1fr}#services .svc,#services .svc.wide{grid-column:auto}}
+.skip{position:absolute;left:-9999px;top:8px;background:var(--accent);color:#fff;padding:8px 14px;border-radius:6px;z-index:30}.skip:focus{left:12px}
+a:focus-visible,button:focus-visible{outline:2px solid var(--sky);outline-offset:2px;border-radius:3px}
+</style>
+</head>
+<body>
+<!-- TEST-ONLY:START -->
+<div id="test-banner" role="note" style="background:#8b5a1f;color:#fff;font:600 .85rem/1.4 system-ui,sans-serif;padding:8px 16px;text-align:center">TEST PREVIEW · not published · hidden from search engines. <a href="/assetmanagement.html" style="color:#fff;text-decoration:underline">View the live page</a></div>
+<!-- TEST-ONLY:END -->
+<a class="skip" href="#main">Skip to content</a>
+<header><nav aria-label="Main">
+  <a class="brand" href="index.html"><img src="/logo-mark.svg" width="34" height="34" alt=""><span>New England<small>Innovation Hub</small></span></a>
+  <ul>
+    <li><a href="services.html">Services</a></li>
+    <li><a href="goldenthread.html">Golden Thread</a></li>
+    <li><a href="ztcframework.html">ZTC Framework</a></li>
+    <li><a href="dataaudit.html">Data &amp; Audit</a></li>
+    <li><a href="foryourteams.html" aria-current=page>For Your Teams</a></li>
+    <li><a href="executiveview.html">Executive View</a></li>
+    <li><a href="building-vision.html">Vision</a></li>
+    <li><a href="about.html">About</a></li>
+    <li><a href="contact.html">Contact</a></li>
+  </ul>
+</nav></header>
+
+<main id="main">
+<style>
+.stack td{vertical-align:top}.stack td:nth-child(2){color:var(--muted)}
+.life{list-style:none;margin:28px 0 0;padding:0;display:grid;grid-template-columns:repeat(7,1fr);gap:8px;counter-reset:l}
+.life li{background:var(--card);border:1px solid var(--line);border-top:5px solid var(--accent);border-radius:8px;padding:14px 12px;font-size:.88rem;color:var(--muted);counter-increment:l}
+.life li:nth-child(n+6){border-top-color:#b4532a}
+.life b{display:block;color:var(--ink);font-size:1rem;margin-bottom:6px}.life b:before{content:counter(l) ". ";color:var(--accent)}
+.life em{display:block;font-style:normal;margin-top:10px;padding-top:8px;border-top:1px dashed var(--line);color:var(--ink);font-size:.84rem}
+.sl{margin-top:26px;max-width:900px;display:grid;gap:12px}.sl div{display:grid;grid-template-columns:230px 1fr;gap:16px;align-items:center}
+.sl span{color:#c3cbd8;font-size:.95rem}.sl i{font-style:normal;display:block;border-radius:6px;padding:11px 14px;font-weight:700;color:#141b29;background:var(--sky);white-space:nowrap}
+@media(max-width:860px){.life{grid-template-columns:1fr}.sl div{grid-template-columns:1fr;gap:4px}
+.stack,.stack tbody,.stack tr,.stack td{display:block}.stack tr:first-child{display:none}.stack tr{padding:14px 0;border-bottom:1px solid var(--line)}.stack td{border:0;padding:3px 12px}.stack td+td:before{content:attr(data-h) ": ";font-weight:600;color:var(--ink)}}
+</style>
+<section class="dark phead"><div class="wrap">
+  <div class="eyebrow">Asset Management thread</div>
+  <h1>You can't protect, patch or depreciate what you can't find.</h1>
+  <p class="lead">Finance sees a cost. Operations sees a server. Security sees a risk. It's the same box, and it should be the same story.</p>
+</div></section>
+
+<section><div class="wrap">
+  <div class="eyebrow">Two records, one truth</div>
+  <h2>An asset is what you own. A CI is what you run.</h2>
+  <p class="lead">Merge them and both go wrong. Keep them separate and in sync, and finance and operations can finally agree.</p>
+  <div class="pan" tabindex="0"><svg viewBox="0 0 1080 300" style="width:100%;height:auto;margin-top:28px" role="img" aria-label="An asset record and a CI record for the same server, kept in sync both ways, and linked upward to the Payments service"><rect x="0" y="14" width="390" height="270" rx="12" fill="#fff" stroke="#cfd6de"/><text x="24" y="50" font-size="18" font-weight="700" fill="#8b5a1f">Asset record</text><text x="24" y="72" font-size="14" fill="#5b6475">What we own, owe and must dispose of</text><text x="24" y="110" font-size="14.5" fill="#1d2433">Purchase order and cost center</text><text x="24" y="136" font-size="14.5" fill="#1d2433">Warranty and maintenance contract</text><text x="24" y="162" font-size="14.5" fill="#1d2433">Depreciation and refresh date</text><text x="24" y="188" font-size="14.5" fill="#1d2433">Custodian and stockroom location</text><text x="24" y="214" font-size="14.5" fill="#1d2433">License entitlement</text><text x="24" y="240" font-size="14.5" fill="#1d2433">Certificate of destruction</text><rect x="690" y="14" width="390" height="270" rx="12" fill="#1f5f8b"/><text x="714" y="50" font-size="18" font-weight="700" fill="#fff">Configuration item (CI)</text><text x="714" y="72" font-size="14" fill="#eaf1f6">What is running, and what stands on it</text><text x="714" y="110" font-size="14.5" fill="#fff">Operating system and patch level</text><text x="714" y="136" font-size="14.5" fill="#fff">Address, cluster role and dependencies</text><text x="714" y="162" font-size="14.5" fill="#fff">Data class and trust tier</text><text x="714" y="188" font-size="14.5" fill="#fff">Technical owner and support group</text><text x="714" y="214" font-size="14.5" fill="#fff">Installed software</text><text x="714" y="240" font-size="14.5" fill="#fff">Service Mapping: supports Payments</text><defs><marker id="b" markerWidth="8" markerHeight="8" refX="6" refY="4" orient="auto-start-reverse"><path d="M0,0 L8,4 L0,8 z" fill="#c08a12"/></marker></defs><path d="M402 150 H678" stroke="#c08a12" stroke-width="4" marker-start="url(#b)" marker-end="url(#b)"/><text x="540" y="104" text-anchor="middle" font-size="15" font-weight="700" fill="#1d2433">One serial number</text><text x="540" y="128" text-anchor="middle" font-size="14" fill="#5b6475">joins the two</text><text x="540" y="184" text-anchor="middle" font-size="14" fill="#5b6475">A state change on one side</text><text x="540" y="204" text-anchor="middle" font-size="14" fill="#5b6475">updates the other</text></svg></div>
+</div></section>
+
+<section class=alt><div class="wrap">
+  <div class="eyebrow">Cradle to grave</div>
+  <h2>Seven phases, and a gate at every one</h2>
+  <p class="lead">An asset moves forward only when the proof is there.</p>
+  <ol class="life">
+    <li><b>Request</b>Catalog checks stock and free licenses before anyone buys<em>Gate: named requester and cost center</em></li>
+    <li><b>Procure</b>Order, contract and warranty captured once<em>Gate: model is in the standard catalog</em></li>
+    <li><b>Receive</b>Scanned at the dock by barcode or RFID<em>Gate: serial matches the order</em></li>
+    <li><b>Deploy</b>CI created and linked to its service<em>Gate: no owner, no production</em></li>
+    <li><b>Maintain</b>Patches, repairs and moves update both records<em>Gate: change record for every state change</em></li>
+    <li><b>Retire</b>Dependencies cleared, licenses returned to the pool<em>Gate: Service Mapping shows nothing left on it</em></li>
+    <li><b>Dispose</b>Data wiped, custody signed over<em>Gate: certificate filed before the record closes</em></li>
+  </ol>
+</div></section>
+
+<section><div class="wrap">
+  <div class="eyebrow">What the specialists watch</div>
+  <h2>The small print that becomes a big number</h2>
+  <p class="lead">Three disciplines, one Service Mapping view.</p>
+  <div class="grid pack3">
+    <div class="card"><h3>Hardware (HAM)</h3><span class="muted">Ghost assets still on the books. Spares nobody can find. Repairs paid for under warranty. Laptops that left with their owner.</span></div>
+    <div class="card"><h3>Software (SAM)</h3><span class="muted">Per-core rules that change when a host moves. Named users who left. Subscriptions bought twice by two departments.</span></div>
+    <div class="card"><h3>Cloud and containers</h3><span class="muted">Instances that live for an hour and bill for a month. Each needs an owner, a cost center and an end date from the moment it starts.</span></div>
+  </div>
+</div></section>
+
+<section class=alt><div class="wrap">
+  <div class="eyebrow">Inside daily work</div>
+  <h2>Where asset data earns its keep</h2>
+  <p class="lead">Nobody opens an asset record for fun. It has to show up where the decision is made.</p>
+  <div class="tblwrap"><table class="stack">
+    <tr><th>Moment</th><th>Without the thread</th><th>With the thread</th></tr>
+    <tr><td data-h="Moment">A new starter needs a laptop</td><td data-h="Without the thread">A new one is ordered while six sit in a stockroom</td><td data-h="With the thread">The catalog reserves one from stock and assigns it on issue</td></tr>
+    <tr><td data-h="Moment">A disk fails at night</td><td data-h="Without the thread">The engineer hunts for a serial number and a support line</td><td data-h="With the thread">Warranty, support tier and vendor are on the incident</td></tr>
+    <tr><td data-h="Moment">The same model keeps failing</td><td data-h="Without the thread">Each failure is a separate ticket</td><td data-h="With the thread">Problem Management sees one model, one batch, one vendor claim</td></tr>
+    <tr><td data-h="Moment">A database host is moved</td><td data-h="Without the thread">The license audit finds it a year later</td><td data-h="With the thread">The change shows the license impact before approval</td></tr>
+    <tr><td data-h="Moment">A server is retired</td><td data-h="Without the thread">It is unplugged, and keeps costing support and licenses</td><td data-h="With the thread">One change ends the contract, frees the license and wipes the disk</td></tr>
+  </table></div>
+</div></section>
+
+<section><div class="wrap">
+  <div class="eyebrow">What leaders get</div>
+  <h2>From a serial number to a board paper</h2>
+  <p class="lead">Every line below is built from records your teams already touch.</p>
+  <div class="tblwrap"><table class="stack">
+    <tr><th>Question</th><th>What answers it</th><th>Who relies on it</th></tr>
+    <tr><td data-h="Question">What does this service really cost?</td><td data-h="What answers it">Hardware, licenses, support and cloud spend, summed by Service Mapping</td><td data-h="Who relies on it">CFO, service owner</td></tr>
+    <tr><td data-h="Question">How much are we running past its support date?</td><td data-h="What answers it">End-of-life and end-of-support dates matched to live CIs</td><td data-h="Who relies on it">CIO, CISO</td></tr>
+    <tr><td data-h="Question">Would we pass a license audit today?</td><td data-h="What answers it">Entitlements compared with what discovery finds</td><td data-h="Who relies on it">CFO, legal</td></tr>
+    <tr><td data-h="Question">Can we prove that data was destroyed?</td><td data-h="What answers it">Chain of custody and certificates, filed against each asset</td><td data-h="Who relies on it">CISO, privacy, auditors</td></tr>
+  </table></div>
+</div></section>
+
+<section class="final"><div class="wrap">
+  <h2>How many assets are you paying for that no longer exist?</h2>
+  <p class="lead">The Blind Spot Assessment compares the books, the CMDB and the floor.</p>
+  <div class="cta-row" style="justify-content:center"><a class="btn" href="contact.html#request-info">Book a Blind Spot Assessment</a><a class="btn ghost" href="vendormanagement.html">Next: Vendor Management</a></div>
+</div></section>
+</main>
+<footer>© NEIH Technology · New England Innovation Hub · Greater Boston Area · No cookies, no tracking · <a href="about.html">About</a> · <a href="faq.html">FAQ</a> · <a href="privacy.html">Privacy</a></footer>
+
+</body>
+</html>

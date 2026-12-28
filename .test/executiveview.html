@@ -122,9 +122,10 @@ section>.wrap>:first-child{margin-top:0}
 nav ul{gap:16px;font-size:.92rem}
 .qs{grid-template-columns:repeat(4,1fr);gap:0 28px}
 #services .grid{grid-template-columns:repeat(6,1fr)}#services .svc{grid-column:span 2}#services .svc.wide{grid-column:span 3}
+.pack3{grid-template-columns:repeat(3,1fr)}
 .note{font-size:.85rem;color:var(--muted);margin-top:14px;max-width:820px}
 .metrics td{vertical-align:top}
-@media(max-width:860px){header{position:static}.steps,.explore,.qs,#services .grid{grid-template-columns:1fr}#services .svc,#services .svc.wide{grid-column:auto}}
+@media(max-width:860px){header{position:static}.steps,.explore,.qs,.pack3,#services .grid{grid-template-columns:1fr}#services .svc,#services .svc.wide{grid-column:auto}}
 .skip{position:absolute;left:-9999px;top:8px;background:var(--accent);color:#fff;padding:8px 14px;border-radius:6px;z-index:30}.skip:focus{left:12px}
 a:focus-visible,button:focus-visible{outline:2px solid var(--sky);outline-offset:2px;border-radius:3px}
 </style>
@@ -184,7 +185,9 @@ a:focus-visible,button:focus-visible{outline:2px solid var(--sky);outline-offset
     <tr><td>CIO &amp; VP Ops</td><td>Zero-touch change rate</td><td class="now">Share of low-risk changes approved and deployed by policy, with no CAB delay</td></tr>
     <tr><td>CIO &amp; VP Ops</td><td>Change failure rate by trust tier</td><td class="now">P1 and P2 incidents after a change, compared with its pre-change trust checks</td></tr>
     <tr><td>CIO &amp; VP Ops</td><td>CMDB completeness</td><td class="now">Share of discovered infrastructure with a verified, unbroken ownership chain</td></tr>
+    <tr><td>CIO &amp; VP Ops</td><td>Vendor and service performance</td><td class="now">Vendor response and restore times, compared with the service levels promised to customers</td></tr>
     <tr><td>CFO</td><td>Cost of non-compliance</td><td class="now">Financial exposure from end-of-life hardware, unpatched legacy systems and shadow IT</td></tr>
+    <tr><td>CFO</td><td>End-of-life debt</td><td class="now">Share of Tier-0 and Tier-1 services that depend on hardware or software past its support date, with the cost to refresh</td></tr>
     <tr><td>CFO</td><td>Audit labor saved</td><td class="now">Hours saved by automated evidence and zero-touch approvals</td></tr>
     <tr><td>CFO</td><td>FinOps accuracy</td><td class="now">Share of spend allocated to verified CIs and mapped services</td></tr>
   </table></div>
@@ -201,8 +204,8 @@ a:focus-visible,button:focus-visible{outline:2px solid var(--sky);outline-offset
 const V={
  ceo:{q:"Are our crown-jewel services protected and audit-ready?",k:[["ZTC maturity score","Critical services covered at ZTC, ZTC² and ZTC³",62],["Crown-jewel blast radius","Tier-0/1 services mapped, micro-segmented and least-privilege",55],["Audit readiness","Controls backed by continuous evidence",70]]},
  ciso:{q:"How fast do we find and fix unauthorized change and KEV exposure?",k:[["Drift velocity and MTTR","Unapproved changes found and time to revert",48],["KEV exposure window","Time from KEV publication to verified fix on mapped services",40],["Regulated-data coverage","Log sources and CIs with a data class, steward and retention rule",44],["Identity-verified changes","Production changes made with just-in-time access",66]]},
- cio:{q:"Are we moving fast and staying stable?",k:[["Zero-touch standard changes","Low-risk changes auto-approved by policy",58],["Change failure rate by trust tier","P1/P2 incidents linked to pre-change checks",35],["CMDB authoritative completeness","Discovered CIs with a verified owner and service map",72]]},
- cfo:{q:"What is our risk-adjusted cost exposure?",k:[["Cost of non-compliance","Exposure from end-of-life hardware, unpatched systems and shadow IT",45],["Audit labor saved","Hours saved by collecting evidence automatically",64],["FinOps accuracy","Spend allocated to verified CIs and mapped services",60]]}
+ cio:{q:"Are we moving fast and staying stable?",k:[["Zero-touch standard changes","Low-risk changes auto-approved by policy",58],["Change failure rate by trust tier","P1/P2 incidents linked to pre-change checks",35],["Vendor and service performance","Vendor response against the promises you made to customers",50],["CMDB authoritative completeness","Discovered CIs with a verified owner and service map",72]]},
+ cfo:{q:"What is our risk-adjusted cost exposure?",k:[["Cost of non-compliance","Exposure from end-of-life hardware, unpatched systems and shadow IT",45],["End-of-life debt","Services running on hardware or software past its support date",38],["Audit labor saved","Hours saved by collecting evidence automatically",64],["FinOps accuracy","Spend allocated to verified CIs and mapped services",60]]}
 };
 const cp=document.getElementById('cp');
 function show(v){const d=V[v];cp.innerHTML='<p class="q">'+d.q+'</p><div class="kpis">'+d.k.map(k=>'<div class="kpi"><b>'+k[0]+'</b><span>'+k[1]+'</span><div class="bar"><i style="width:'+k[2]+'%"></i></div></div>').join('')+'</div>';

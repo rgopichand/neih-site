@@ -122,9 +122,10 @@ section>.wrap>:first-child{margin-top:0}
 nav ul{gap:16px;font-size:.92rem}
 .qs{grid-template-columns:repeat(4,1fr);gap:0 28px}
 #services .grid{grid-template-columns:repeat(6,1fr)}#services .svc{grid-column:span 2}#services .svc.wide{grid-column:span 3}
+.pack3{grid-template-columns:repeat(3,1fr)}
 .note{font-size:.85rem;color:var(--muted);margin-top:14px;max-width:820px}
 .metrics td{vertical-align:top}
-@media(max-width:860px){header{position:static}.steps,.explore,.qs,#services .grid{grid-template-columns:1fr}#services .svc,#services .svc.wide{grid-column:auto}}
+@media(max-width:860px){header{position:static}.steps,.explore,.qs,.pack3,#services .grid{grid-template-columns:1fr}#services .svc,#services .svc.wide{grid-column:auto}}
 .skip{position:absolute;left:-9999px;top:8px;background:var(--accent);color:#fff;padding:8px 14px;border-radius:6px;z-index:30}.skip:focus{left:12px}
 a:focus-visible,button:focus-visible{outline:2px solid var(--sky);outline-offset:2px;border-radius:3px}
 </style>
@@ -213,8 +214,8 @@ a:focus-visible,button:focus-visible{outline:2px solid var(--sky);outline-offset
   <div class="eyebrow">Roadmap</div>
   <h2>Quick wins in 90 days, configuration truth in 12 months</h2>
   <div class="road">
-    <div class="card"><div class="when">90 days</div><h3>ZTC: Zero Trust Compliance</h3><ul><li>Blind Spot Assessment</li><li>CI ownership enforced</li><li>Sensitive data located and classified</li><li>Service Mapping for Tier-0 services</li><li>Identity and posture checks live, controls mapped</li></ul></div>
-    <div class="card"><div class="when">6 months</div><h3>ZTC²: plus Change Management</h3><ul><li>Dynamic CAB gating on Tier-0 and Tier-1</li><li>Just-in-time access for production changes</li><li>Zero-touch standard changes</li><li>Log masking and retention enforced</li><li>Executive dashboard live</li></ul></div>
+    <div class="card"><div class="when">90 days</div><h3>ZTC: Zero Trust Compliance</h3><ul><li>Blind Spot Assessment</li><li>CI ownership enforced, assets paired with CIs</li><li>Sensitive data located and classified</li><li>Service Mapping for Tier-0 services</li><li>Identity and posture checks live, controls mapped</li></ul></div>
+    <div class="card"><div class="when">6 months</div><h3>ZTC²: plus Change Management</h3><ul><li>Dynamic CAB gating on Tier-0 and Tier-1</li><li>Just-in-time access for production changes</li><li>Zero-touch standard changes</li><li>Log masking and retention enforced</li><li>Contracts and end-of-support dates linked to CIs</li><li>Executive dashboard live</li></ul></div>
     <div class="card"><div class="when">12 months</div><h3>ZTC³: plus Configuration Management</h3><ul><li>Drift telemetry feeds the policy engine</li><li>Auto-incident and auto-revert</li><li>KEV, EPSS and SBOM checks built in</li><li>Predictive blast radius, with OT and AI in scope</li></ul></div>
   </div>
 </div></section>

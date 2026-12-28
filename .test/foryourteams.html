@@ -122,9 +122,10 @@ section>.wrap>:first-child{margin-top:0}
 nav ul{gap:16px;font-size:.92rem}
 .qs{grid-template-columns:repeat(4,1fr);gap:0 28px}
 #services .grid{grid-template-columns:repeat(6,1fr)}#services .svc{grid-column:span 2}#services .svc.wide{grid-column:span 3}
+.pack3{grid-template-columns:repeat(3,1fr)}
 .note{font-size:.85rem;color:var(--muted);margin-top:14px;max-width:820px}
 .metrics td{vertical-align:top}
-@media(max-width:860px){header{position:static}.steps,.explore,.qs,#services .grid{grid-template-columns:1fr}#services .svc,#services .svc.wide{grid-column:auto}}
+@media(max-width:860px){header{position:static}.steps,.explore,.qs,.pack3,#services .grid{grid-template-columns:1fr}#services .svc,#services .svc.wide{grid-column:auto}}
 .skip{position:absolute;left:-9999px;top:8px;background:var(--accent);color:#fff;padding:8px 14px;border-radius:6px;z-index:30}.skip:focus{left:12px}
 a:focus-visible,button:focus-visible{outline:2px solid var(--sky);outline-offset:2px;border-radius:3px}
 </style>
@@ -164,12 +165,24 @@ a:focus-visible,button:focus-visible{outline:2px solid var(--sky);outline-offset
     <tr><td>System, network &amp; cloud admins</td><td class="now">Standing admin rights and long change forms</td><td>Just-in-time access that expires with the change, and standard changes that approve themselves</td><td>Identity-verified change ratio</td></tr>
     <tr><td>DevOps &amp; platform</td><td class="now">Pipelines wait on a weekly CAB</td><td>Policy-as-code gates in CI/CD, with the SBOM checked before deploy</td><td>Change velocity against failure rate</td></tr>
     <tr><td>CMDB &amp; Service Mapping</td><td class="now">Chasing owners and cleaning records by hand</td><td>Mandatory CI attributes, telemetry-verified, with maps refreshed as services change</td><td>CMDB completeness</td></tr>
-    <tr><td>Asset &amp; license (HAM/SAM)</td><td class="now">End-of-life surprises and shadow SaaS</td><td>Lifecycle, license and cloud spend tied to the same CI and its security risk</td><td>Risk-adjusted cost</td></tr>
+    <tr><td>Asset &amp; license (HAM/SAM)</td><td class="now">End-of-life surprises and shadow SaaS</td><td>Lifecycle, license and cloud spend tied to the same CI and its security risk. <a href="assetmanagement.html">See the asset thread</a></td><td>Risk-adjusted cost</td></tr>
+    <tr><td>Vendor &amp; procurement</td><td class="now">Contracts live in folders, and renewals arrive as surprises</td><td>Each contract is linked to the CIs and services it covers, and vendor outages open tickets on both sides. <a href="vendormanagement.html">See the vendor thread</a></td><td>Vendor and service performance</td></tr>
     <tr><td>SecOps &amp; vulnerability</td><td class="now">Thousands of findings, ranked by severity alone</td><td>Findings ranked by KEV, EPSS and the business service they threaten</td><td>KEV exposure window</td></tr>
     <tr><td>Database &amp; application teams</td><td class="now">Audit and transaction logs quietly fill with real customer values</td><td>Log the action, not the value. Sensitive fields are masked at the source and retention follows the data class</td><td>Regulated-data coverage</td></tr>
     <tr><td>Privacy &amp; data stewards</td><td class="now">Learn where the data was after an incident</td><td>Each CI and log source carries a data class, a steward and a retention rule</td><td>Regulated-data coverage</td></tr>
     <tr><td>GRC &amp; audit</td><td class="now">Screenshots, spreadsheets and sampling</td><td>Each check and approval mapped to its control as it happens, with personal data already masked</td><td>Audit readiness</td></tr>
   </table></div>
+</div></section>
+
+<section class="dark"><div class="wrap">
+  <div class="eyebrow">Specialists wanted</div>
+  <h2>The best person to fix the record is the one who knows the detail.</h2>
+  <p class="lead">Tools find devices. People know why a cluster fails over, which clause renews in March, and who really owns the server. ZTC gives that knowledge a place to live.</p>
+  <div class="grid pack3">
+    <a class="card" href="goldenthread.html#specialists"><h3>Find your thread</h3><span class="muted">Eighteen specialists, from server admins to HR, each traced to a boardroom number.</span><span class="go">Open →</span></a>
+    <a class="card" href="assetmanagement.html"><h3>Asset Management</h3><span class="muted">Hardware, software and cloud, from request to certified disposal.</span><span class="go">Open →</span></a>
+    <a class="card" href="vendormanagement.html"><h3>Vendor Management</h3><span class="muted">Contracts, outages and service levels, tied to the services they hold up.</span><span class="go">Open →</span></a>
+  </div>
 </div></section>
 
 <section><div class="wrap">
