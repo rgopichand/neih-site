@@ -122,9 +122,10 @@ section>.wrap>:first-child{margin-top:0}
 nav ul{gap:16px;font-size:.92rem}
 .qs{grid-template-columns:repeat(4,1fr);gap:0 28px}
 #services .grid{grid-template-columns:repeat(6,1fr)}#services .svc{grid-column:span 2}#services .svc.wide{grid-column:span 3}
+.pack3{grid-template-columns:repeat(3,1fr)}
 .note{font-size:.85rem;color:var(--muted);margin-top:14px;max-width:820px}
 .metrics td{vertical-align:top}
-@media(max-width:860px){header{position:static}.steps,.explore,.qs,#services .grid{grid-template-columns:1fr}#services .svc,#services .svc.wide{grid-column:auto}}
+@media(max-width:860px){header{position:static}.steps,.explore,.qs,.pack3,#services .grid{grid-template-columns:1fr}#services .svc,#services .svc.wide{grid-column:auto}}
 .skip{position:absolute;left:-9999px;top:8px;background:var(--accent);color:#fff;padding:8px 14px;border-radius:6px;z-index:30}.skip:focus{left:12px}
 a:focus-visible,button:focus-visible{outline:2px solid var(--sky);outline-offset:2px;border-radius:3px}
 </style>
@@ -152,7 +153,7 @@ a:focus-visible,button:focus-visible{outline:2px solid var(--sky);outline-offset
 <main id="main">
 <section class="dark phead"><div class="wrap">
   <div class="eyebrow">Services</div>
-  <h1>Eight ways we turn operations into evidence</h1>
+  <h1>Nine ways we turn operations into evidence</h1>
   <p class="lead">Start with one, or run them as a program. Each ends in an outcome your executives can measure.</p>
 </div></section>
 
@@ -177,10 +178,13 @@ a:focus-visible,button:focus-visible{outline:2px solid var(--sky);outline-offset
     <div class="card svc"><span class="num">06</span><span class="tag">SECOPS</span><h3>Vulnerability-to-Service Exposure</h3>
       <ul><li>CVE/NVD, CISA KEV and EPSS joined to the CMDB</li><li>Service Mapping ranks fixes by the business service at risk</li><li>Each fix goes to an accountable owner with a deadline</li></ul>
       <div class="out"><b>Outcome:</b> a shorter exposure window on crown-jewel services</div></div>
-    <div class="card svc wide"><span class="num">07</span><span class="tag">DATA</span><h3>Data Protection &amp; Audit Policy</h3>
+    <div class="card svc"><span class="num">07</span><span class="tag">DATA</span><h3>Data Protection &amp; Audit Policy</h3>
       <ul><li>Find PII, PHI and cardholder data hiding in logs, tickets and CMDB fields</li><li>Mask it at the source, then tag each CI with data class, retention and steward</li><li>Map access, review and retention to PCI DSS, HIPAA, SOX and privacy law</li></ul>
       <div class="out"><b>Outcome:</b> regulated data you can locate, and logs you can safely hand to an auditor. <a href="dataaudit.html">See the policies</a></div></div>
-    <div class="card svc wide"><span class="num">08</span><span class="tag">EXECUTIVE</span><h3>Executive Command Center</h3>
+    <div class="card svc"><span class="num">08</span><span class="tag">ASSET + VENDOR</span><h3>Asset &amp; Vendor Governance</h3>
+      <ul><li>Asset and CI records paired and kept in sync, from purchase order to disposal</li><li>License entitlements, contracts and end-of-support dates tied to the CIs they cover</li><li>Vendor tickets, service levels and scorecards driven by the same Service Mapping</li></ul>
+      <div class="out"><b>Outcome:</b> finance, operations and procurement reading one record. <a href="assetmanagement.html">Assets</a> · <a href="vendormanagement.html">Vendors</a></div></div>
+    <div class="card svc"><span class="num">09</span><span class="tag">EXECUTIVE</span><h3>Executive Command Center</h3>
       <ul><li>CEO, CISO, CIO and CFO scorecards drawn from the same verified data, in Power BI, Tableau, Grafana or ServiceNow</li><li>Technical drift and vulnerability exposure restated as financial risk and resilience</li></ul>
       <div class="out"><b>Outcome:</b> one set of numbers from the server rack to the boardroom</div></div>
   </div>
@@ -199,7 +203,7 @@ a:focus-visible,button:focus-visible{outline:2px solid var(--sky);outline-offset
 
 <section class="final"><div class="wrap">
   <h2>Not sure where to start?</h2>
-  <p class="lead">Start with the assessment. It tells you which of the other seven you need.</p>
+  <p class="lead">Start with the assessment. It tells you which of the other eight you need.</p>
   <div class="cta-row" style="justify-content:center"><a class="btn" href="contact.html#request-info">Book a Blind Spot Assessment</a><a class="btn ghost" href="goldenthread.html">Next: Golden Thread</a></div>
 </div></section>
 </main>
