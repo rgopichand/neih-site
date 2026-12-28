@@ -177,7 +177,7 @@ a:focus-visible,button:focus-visible{outline:2px solid var(--sky);outline-offset
     <tr><td data-h="Source">Firewall, VPN &amp; proxy logs</td><td data-h="What can be inside">IP addresses, usernames, sites visited, and rules that reveal your defenses</td><td data-h="Policies in play">PII, security policy</td><td data-h="How ZTC treats it">Limit to SecOps, log every read, and treat the rule base as confidential</td></tr>
     <tr><td data-h="Source">Tickets &amp; attachments</td><td data-h="What can be inside">Screenshots, pasted logs, passwords, employee details</td><td data-h="Policies in play">PII, PHI, HR policy</td><td data-h="How ZTC treats it">Scan on save, redact, and restrict by role</td></tr>
     <tr><td data-h="Source">Identity &amp; HR feeds</td><td data-h="What can be inside">Names, roles, leave and exit dates</td><td data-h="Policies in play">PII, HR policy</td><td data-h="How ZTC treats it">Take only what access decisions need</td></tr>
-    <tr><td data-h="Source">Retired devices &amp; media</td><td data-h="What can be inside">Whatever was on the drive the day it was unplugged</td><td data-h="Policies in play">PII, PHI, PCI DSS, NIST 800-88</td><td data-h="How ZTC treats it">Sanitize before release, keep chain of custody, file the certificate against the asset</td></tr>
+    <tr><td data-h="Source">Retired devices &amp; media</td><td data-h="What can be inside">Whatever was on the drive the day it was unplugged</td><td data-h="Policies in play">PII, PHI, PCI DSS, NIST 800-88</td><td data-h="How ZTC treats it">Sanitize before release. <a href="assetmanagement.html">See the disposal gate</a></td></tr>
     <tr><td data-h="Source">Vendor-held data</td><td data-h="What can be inside">Copies in SaaS platforms, support uploads and backups</td><td data-h="Policies in play">PII, contract terms, data sovereignty</td><td data-h="How ZTC treats it">Record what each vendor holds, where, and when it must be returned or deleted</td></tr>
     <tr><td data-h="Source">The CMDB itself</td><td data-h="What can be inside">Owners, addresses, versions and topology: a map an attacker would love</td><td data-h="Policies in play">Security policy, ISO 27001</td><td data-h="How ZTC treats it">Field-level access, full change history, and no credentials or business records</td></tr>
   </table></div>
@@ -223,7 +223,7 @@ a:focus-visible,button:focus-visible{outline:2px solid var(--sky);outline-offset
     <div class="card"><h3>Metadata, not records</h3><span class="muted">We need to know a table holds patient data. We don't need the patients.</span></div>
     <div class="card"><h3>Your environment</h3><span class="muted">Analysis stays inside your environment, using masked samples.</span></div>
     <div class="card"><h3>Paper before access</h3><span class="muted">Confidentiality terms first, and a business associate agreement where PHI is within reach.</span></div>
-    <div class="card"><h3>AI sees the map only</h3><span class="muted">Agents work on masked metadata, and a named human approves every write.</span></div>
+    <div class="card"><h3>AI sees the map only</h3><span class="muted">Agents work on masked metadata, never on the records themselves.</span></div>
     <div class="card"><h3>A clean exit</h3><span class="muted">Access is revoked and working copies deleted at hand-over, with a record of both.</span></div>
   </div>
 </div></section>
